@@ -131,12 +131,15 @@ export async function seedDatabase(options = {}) {
       `, [v.id, v.code, v.title, v.description, v.discount_type, v.discount_value, v.min_order_value, v.max_discount, v.usage_limit, v.is_flash]);
     }
 
-    // Delete any old test products SP-001..SP-007 permanently
-    await tx(`DELETE FROM products WHERE id LIKE 'SP-0%'`);
-
     // Check if real products already exist
     const prodCountRes = await tx(`SELECT COUNT(*) as count FROM products WHERE id LIKE 'PROD-%'`);
     const hasRealProducts = Number(prodCountRes.rows[0]?.count || 0) > 0;
+
+    // Refresh sample products on --sample/test seed, or remove them once real PROD-* catalog exists;
+    // do not wipe previously seeded SP-0* demo products during normal server startup.
+    if (shouldSeedSampleData || hasRealProducts) {
+      await tx(`DELETE FROM products WHERE id LIKE 'SP-0%'`);
+    }
 
     if (shouldSeedSampleData && !hasRealProducts) {
       // 4. Products & Variants & Specs & Used Devices (Only as fallback when no real products imported)
