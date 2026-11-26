@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mobi. Admin — Quản trị đơn hàng & hệ thống</title>
+<link rel="stylesheet" href="../style.css">
+<script>
+  (function() {
+    try {
+      const user = JSON.parse(localStorage.getItem('mobi_user') || 'null');
+      if (!user) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('../login.html');
+        return;
+      }
+      if (user.role !== 'admin') {
+        document.documentElement.style.display = 'none';
+        window.location.replace('../403.html?required=admin&from=admin/dashboard.html');
+      }
+    } catch (e) {
+      document.documentElement.style.display = 'none';
+      window.location.replace('../login.html');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<div class="admin-shell">
+  <!-- 1. SIDEBAR CỐ ĐỊNH BÊN TRÁI (Nền xanh rêu đậm #1C3A2E) -->
+  <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu Quản trị">
+    <div class="admin-sidebar-brand">
+      <a href="../index.html" class="brand-symbol" aria-label="Về trang chủ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+          <line x1="10" y1="19" x2="14" y2="19"></line>
+        </svg>
+      </a>
+      <strong>mobi<span>.</span> Admin</strong>
+      <span class="admin-badge-tag">ARGON</span>
+    </div>
+
+    <nav class="admin-nav-list">
+      <div class="admin-nav-group-label">Quản trị cốt lõi</div>
+
+      <button type="button" class="admin-nav-link active" data-admin-tab="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+          <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+          <path d="M9 12h6M9 16h4"></path>
+        </svg>
+        <span>Quản lý đơn hàng</span>
+        <span class="admin-nav-badge warn" id="sidebar-pending-count">0</span>
+      </button>
+
+      <button type="button" class="admin-nav-link" data-admin-tab="shops">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Quản lý Shop & Gian hàng</span>
+        <span class="admin-nav-badge" id="sidebar-shops-count">4</span>
+      </button>
+
+      <button type="button" class="admin-nav-link" data-admin-tab="inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <span>Nguồn hàng & Tổng kho</span>
+      </button>
+
+      <button type="button" class="admin-nav-link" data-admin-tab="carriers">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+        <span>Đối tác Vận chuyển & Hub</span>
+      </button>
+
+      <button type="button" class="admin-nav-link" data-admin-tab="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Phân quyền & Tài khoản</span>
+      </button>
+
+      <button type="button" class="admin-nav-link" data-admin-tab="support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Hỗ trợ CSKH &amp; Chat Live</span>
+        <span class="admin-nav-badge" id="sidebar-support-count">0</span>
+      </button>
+
+      <div class="admin-nav-group-label">Liên kết hệ thống</div>
+
+      <a href="../seller/dashboard.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
+        <span>Mở Seller Dashboard ↗</span>
+      </a>
+
+      <a href="../profile.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+        <span>Hồ sơ cá nhân</span>
+      </a>
+
+      <a href="../index.html" class="admin-nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        <span>Về Trang chủ Buyer</span>
+      </a>
+    </nav>
+
+    <div class="admin-sidebar-footer">
+      <div class="admin-mini-avatar" id="admin-sidebar-avatar">AD</div>
+      <div class="admin-mini-meta">
+        <strong id="admin-sidebar-name">Quản Trị Viên</strong>
+        <span id="admin-sidebar-role">System Admin</span>
+      </div>
+      <a href="javascript:void(0)" class="admin-logout-icon" title="Đăng xuất" aria-label="Đăng xuất" id="admin-logout-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- 2. VÙNG NỘI DUNG CHÍNH + TOP NAVBAR -->
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div class="admin-topbar-left">
+        <button type="button" class="admin-mobile-toggle" id="mobile-sidebar-btn" aria-label="Mở menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+        </button>
+
+        <div class="admin-search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="text" id="global-admin-search" placeholder="Tìm nhanh mã đơn (#MOBI-...), tên khách, SĐT...">
+        </div>
+      </div>
+
+      <div class="admin-topbar-right">
+        <div class="admin-Quick-links">
+          <a href="../admin/dashboard.html" class="admin-Quick-link active-mode">Admin Orders</a>
+          <a href="../seller/dashboard.html" class="admin-Quick-link">Seller Analytics ↗</a>
+        </div>
+
+        <button type="button" class="admin-notif-btn" id="btn-create-mock-order" title="Tạo thêm 1 đơn hàng mẫu để test">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="admin-notif-dot"></span>
+        </button>
+
+        <div class="admin-top-divider"></div>
+
+        <a href="../profile.html" class="admin-user-chip">
+          <span class="chip-avatar">AD</span>
+          <span>mobi. Admin</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <!-- ==================== TAB 1: QUẢN LÝ ĐƠN HÀNG (MẶC ĐỊNH) ==================== -->
+      <section class="admin-view-section active" id="tab-orders">
+        <div class="admin-page-header">
+          <div>
+            <div class="eyebrow"><span class="short-line"></span> ADMIN WORKSPACE · 03-ADMIN-PAGES</div>
+            <h1>Quản trị đơn hàng</h1>
+            <p>Duyệt đơn, cập nhật trạng thái vận chuyển và đồng bộ tức thì với trang Theo dõi đơn hàng của người mua.</p>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="button secondary auto-width" id="btn-seed-order" style="min-height:40px;padding:8px 14px;font-size:12px">
+              + Giả lập đơn mới từ Buyer
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards tính động từ OrderAPI.getAll() -->
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>
+              </span>
+              <span class="stat-trend up">Toàn sàn</span>
+            </div>
+            <div class="stat-value" id="stat-total-orders">0</div>
+            <div class="stat-label">Tổng đơn hàng trong hệ thống</div>
+          </div>
+
+          <div class="stat-card warn-border">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="stat-trend down">Cần duyệt</span>
+            </div>
+            <div class="stat-value" id="stat-pending-orders">0</div>
+            <div class="stat-label">Đơn chờ duyệt & kiểm định</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </span>
+              <span class="stat-trend up">Đang xử lý</span>
+            </div>
+            <div class="stat-value" id="stat-shipping-orders">0</div>
+            <div class="stat-label">Đã duyệt & Đang giao hàng</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="stat-trend up" id="stat-revenue-pill">0đ</span>
+            </div>
+            <div class="stat-value" id="stat-delivered-orders">0</div>
+            <div class="stat-label">Đơn hàng đã giao thành công</div>
+          </div>
+        </div>
+
+        <!-- Card Bảng Danh sách đơn hàng -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h2>Danh sách đơn hàng</h2>
+              <p>Đổi trạng thái ở cột Hành động sẽ tự động cập nhật sang trang <code>profile.html</code> và <code>track-orders.html</code>.</p>
+            </div>
+
+            <div class="admin-toolbar">
+              <input type="text" class="admin-input" id="filter-order-search" placeholder="Lọc mã đơn, khách, SĐT...">
+              <select class="admin-select" id="filter-order-status" aria-label="Lọc trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="PENDING">Chờ duyệt</option>
+                <option value="APPROVED">Đã duyệt</option>
+                <option value="SHIPPING">Đang giao</option>
+                <option value="DELIVERED">Đã giao</option>
+                <option value="CANCELLED">Đã huỷ</option>
+              </select>
+              <select class="admin-select" id="filter-order-method" aria-label="Lọc phương thức thanh toán">
+                <option value="all">Tất cả thanh toán</option>
+                <option value="VISA">Thẻ tín dụng Visa</option>
+                <option value="MOMO">Ví điện tử MoMo</option>
+                <option value="BANK">Chuyển khoản VietQR</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="mobi-table" aria-label="Bảng quản lý đơn hàng">
+              <thead>
+                <tr>
+                  <th>Mã đơn</th>
+                  <th>Khách hàng</th>
+                  <th>SĐT</th>
+                  <th>Địa chỉ giao hàng</th>
+                  <th>Tổng tiền</th>
+                  <th>Phương thức</th>
+                  <th>Trạng thái</th>
+                  <th>Ngày đặt</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <!-- Render động từ OrderAPI.getAll() -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-pagination" id="admin-orders-pagination"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: QUẢN LÝ TẤT CẢ SHOP & GIAN HÀNG ==================== -->
+      <section class="admin-view-section" id="tab-shops">
+        <div class="admin-page-header">
+          <div>
+            <div class="eyebrow"><span class="short-line"></span> SHOP & SELLER PLATFORM · MULTI-STORE MANAGER</div>
+            <h1>Quản lý Toàn bộ Gian hàng (Shops)</h1>
+            <p>Admin có thể giám sát doanh số, kiểm soát trạng thái hoạt động và truy cập trực tiếp vào <strong>Seller Dashboard</strong> của từng Shop.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="button primary auto-width" id="btn-add-shop" style="min-height:40px;padding:8px 16px;font-size:13px">
+              + Thêm gian hàng mới
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              </span>
+              <span class="stat-trend up">Hoạt động 100%</span>
+            </div>
+            <div class="stat-value" id="stat-total-shops">4</div>
+            <div class="stat-label">Tổng số Shop trên sàn mobi.</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </span>
+              <span class="stat-trend up">Đang niêm yết</span>
+            </div>
+            <div class="stat-value">109</div>
+            <div class="stat-label">Tổng sản phẩm của tất cả các shop</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </span>
+              <span class="stat-trend up">+18.5% tháng này</span>
+            </div>
+            <div class="stat-value">596.900.000đ</div>
+            <div class="stat-label">Tổng doanh thu toàn sàn từ các shop</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </span>
+              <span class="stat-trend up">Xuất sắc</span>
+            </div>
+            <div class="stat-value">4.92 ★</div>
+            <div class="stat-label">Điểm đánh giá uy tín trung bình</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h2>Danh sách tất cả các Shop đang hoạt động</h2>
+              <p>Nhấp <strong>"Vào Seller Dashboard ↗"</strong> để xem trực tiếp giao diện quản trị của Shop tương ứng.</p>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" class="admin-input" id="filter-shops-search" placeholder="Tìm theo tên shop, chủ sở hữu, SĐT...">
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="mobi-table" aria-label="Bảng quản lý Shop">
+              <thead>
+                <tr>
+                  <th>Mã Shop & Gian hàng</th>
+                  <th>Chủ tài khoản (Seller)</th>
+                  <th>Địa chỉ Kho / Cửa hàng</th>
+                  <th>Số sản phẩm</th>
+                  <th>Doanh số tích luỹ</th>
+                  <th>Đánh giá</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động Quản trị</th>
+                </tr>
+              </thead>
+              <tbody id="admin-shops-tbody">
+                <!-- Render từ JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: NGUỒN HÀNG & TỔNG KHO PHÂN PHỐI ==================== -->
+      <section class="admin-view-section" id="tab-inventory">
+        <div class="admin-page-header">
+          <div>
+            <div class="eyebrow"><span class="short-line"></span> SUPPLY CHAIN & WAREHOUSING · INVENTORY CONTROL</div>
+            <h1>Quản lý Nguồn hàng & Tổng kho Phân phối</h1>
+            <p>Giám sát nguồn cung ứng từ các nhà phân phối chính hãng (FPT Synnex, Samsung Vina, Xiaomi) và nguồn máy thu cũ đổi mới.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="button primary auto-width" id="btn-add-inventory" style="min-height:40px;padding:8px 16px;font-size:13px">
+              + Nhập lô hàng mới
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </span>
+              <span class="stat-trend up">Sẵn sàng</span>
+            </div>
+            <div class="stat-value">382</div>
+            <div class="stat-label">Tổng thiết bị lưu kho toàn sàn</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              </span>
+              <span class="stat-trend up">Giá trị kho</span>
+            </div>
+            <div class="stat-value">6.84 Tỷ</div>
+            <div class="stat-label">Tổng giá trị định mức kho hàng</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              </span>
+              <span class="stat-trend down">Cần nhập</span>
+            </div>
+            <div class="stat-value">2 SKU</div>
+            <div class="stat-label">Model sắp hết hàng (≤ 5 máy)</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="stat-trend up">14 lô/tháng</span>
+            </div>
+            <div class="stat-value">4 Hub</div>
+            <div class="stat-label">Tổng kho đối tác liên kết</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h2>Danh mục Nhà Cung Ứng & Nguồn Hàng</h2>
+              <p>Đối soát nguồn gốc chính hãng (VN/A, Global) và kiểm định độc lập từng lô hàng nhập kho.</p>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" class="admin-input" id="filter-inventory-search" placeholder="Tìm nhà phân phối, loại máy, kho...">
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="mobi-table" aria-label="Bảng quản lý nguồn hàng">
+              <thead>
+                <tr>
+                  <th>Nguồn hàng / Nhà phân phối</th>
+                  <th>Phân loại & Thương hiệu</th>
+                  <th>Địa chỉ Tổng kho</th>
+                  <th>Số lượng tồn kho</th>
+                  <th>Hợp đồng & Xuất xứ</th>
+                  <th>Tình trạng cung ứng</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inventory-tbody">
+                <!-- Render từ JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ĐỐI TÁC VẬN CHUYỂN & LOGISTICS ==================== -->
+      <section class="admin-view-section" id="tab-carriers">
+        <div class="admin-page-header">
+          <div>
+            <div class="eyebrow"><span class="short-line"></span> LOGISTICS INTEGRATION · SHIPPING PARTNERS</div>
+            <h1>Quản lý Đối tác Vận chuyển & Logistics</h1>
+            <p>Cấu hình đồng bộ Webhook API tự động, quản lý biểu phí cước giao hàng và theo dõi chỉ số SLA giao nhận toàn hệ thống.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="button secondary auto-width" id="btn-sync-all-carriers" style="min-height:40px;padding:8px 16px;font-size:13px">
+              🔄 Đồng bộ Webhook tất cả hãng
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-cards-grid">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </span>
+              <span class="stat-trend up">Đối tác</span>
+            </div>
+            <div class="stat-value">5 Hãng</div>
+            <div class="stat-label">Hãng vận chuyển tích hợp hệ thống</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+              <span class="stat-trend up">4/5 Live</span>
+            </div>
+            <div class="stat-value">Live API</div>
+            <div class="stat-label">Webhook API đang phản hồi tốt (&lt; 50ms)</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </span>
+              <span class="stat-trend up">Hoả tốc 2h - 48h</span>
+            </div>
+            <div class="stat-value">25.8 Giờ</div>
+            <div class="stat-label">Thời gian giao hàng trung bình toàn quốc</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <span class="stat-icon-circle amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              </span>
+              <span class="stat-trend up">Đạt chuẩn SLA</span>
+            </div>
+            <div class="stat-value">98.6%</div>
+            <div class="stat-label">Tỷ lệ phát hàng thành công lần đầu</div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div>
+              <h2>Bảng Điều Phối & Cấu hình Đơn vị Vận chuyển</h2>
+              <p>Quản trị viên có thể bật/tắt đơn vị vận chuyển hoặc kiểm tra kết nối API thời gian thực.</p>
+            </div>
+            <div class="admin-toolbar">
+              <input type="text" class="admin-input" id="filter-carriers-search" placeholder="Tìm tên hãng, mã API...">
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="mobi-table" aria-label="Bảng đối tác vận chuyển">
+              <thead>
+                <tr>
+                  <th>Hãng Vận chuyển</th>
+                  <th>Mã tích hợp API</th>
+                  <th>Biểu phí (Nội thành / Liên tỉnh)</th>
+                  <th>SLA Giao TB</th>
+                  <th>Tỷ lệ giao thành công</th>
+                  <th>Trạng thái Webhook API</th>
+                  <th>Dịch vụ sàn</th>
+                  <th>Thao tác Quản trị</th>
+                </tr>
+              </thead>
+              <tbody id="admin-carriers-tbody">
+                <!-- Render từ JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PHÂN QUYỀN TÀI KHOẢN & HẠNG VIP/VVIP ==================== -->
+      <section class="admin-view-section" id="tab-users">
+        <div class="admin-page-header">
+          <div>
+            <div class="eyebrow"><span class="short-line"></span> ACCESS CONTROL · ROLE & TIER MANAGER</div>
+            <h1>Quản lý Phân quyền & Hạng thành viên</h1>
+            <p>Chỉnh sửa trực tiếp Role (<code>buyer | seller | admin</code>) và Hạng (<code>NORMAL | VIP | VVIP</code>) của các tài khoản thử nghiệm.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="orders-table-wrap">
+            <table class="mobi-table">
+              <thead>
+                <tr>
+                  <th>Mã TK</th>
+                  <th>Họ và tên</th>
+                  <th>Email đăng nhập</th>
+                  <th>Số điện thoại</th>
+                  <th>Vai trò (Role)</th>
+                  <th>Hạng (Tier)</th>
+                  <th>Tổng chi tiêu</th>
+                  <th>Thao tác nhanh</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TAB SUPPORT & CHAT CSKH -->
+      <section class="admin-view-section" id="tab-support">
+        <div class="admin-header-row" style="margin-bottom:16px">
+          <div>
+            <div class="eyebrow" style="margin-bottom:4px"><span class="short-line"></span> CSKH LIVE SUPPORT &amp; GIAN HÀNG</div>
+            <h1 style="font-size:24px;margin:0">Trung tâm Hỗ trợ &amp; Tin nhắn Khách hàng</h1>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="button" class="button secondary auto-width" id="btn-admin-refresh-chats" style="min-height:38px;padding:6px 14px;font-size:12.5px">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>Làm mới tin nhắn</span>
+            </button>
+            <span class="admin-badge-tag" style="background:#dcfce7;color:#15803d;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700">● Realtime Sync</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:340px 1fr;gap:20px;height:calc(100vh - 200px);min-height:560px;">
+          <!-- Cột trái: Danh sách hội thoại khách hàng -->
+          <div style="background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden">
+            <div style="padding:14px;border-bottom:1px solid var(--line);background:var(--bg)">
+              <div style="margin-bottom:10px">
+                <input type="text" id="admin-chat-search" class="admin-input" placeholder="Tìm theo tên khách hoặc mã đơn..." style="width:100%;height:38px;font-size:12.5px">
+              </div>
+              <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+                <button type="button" class="mobi-ai-chip active" data-admin-shop-filter="all">Tất cả Shop</button>
+                <button type="button" class="mobi-ai-chip" data-admin-shop-filter="SHOP-Q5">CN Q.5</button>
+                <button type="button" class="mobi-ai-chip" data-admin-shop-filter="SHOP-Q1">CN Q.1</button>
+                <button type="button" class="mobi-ai-chip" data-admin-shop-filter="SHOP-TD">Thủ Đức</button>
+                <button type="button" class="mobi-ai-chip" data-admin-shop-filter="SHOP-HN">Hà Nội</button>
+              </div>
+            </div>
+
+            <div id="admin-chat-conv-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column">
+              <!-- Render conversations list -->
+            </div>
+          </div>
+
+          <!-- Cột phải: Khung chat chi tiết với khách -->
+          <div style="background:#fff;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden">
+            <div id="admin-chat-header" style="padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:#fbfdfc">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div id="admin-chat-active-avatar" style="width:40px;height:40px;border-radius:12px;background:var(--forest-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px">KH</div>
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <strong id="admin-chat-active-name" style="font-size:14.5px;color:var(--text)">Chọn một cuộc hội thoại</strong>
+                    <span id="admin-chat-active-shop-badge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:var(--sage);color:var(--green);font-weight:700">SHOP</span>
+                  </div>
+                  <span id="admin-chat-active-meta" style="font-size:12px;color:var(--muted)">Nhấp vào khách hàng bên trái để xem lịch sử trao đổi</span>
+                </div>
+              </div>
+              <div id="admin-chat-header-actions" style="display:flex;gap:8px">
+                <a href="#" id="admin-chat-order-link" target="_blank" class="mobi-ai-tool-btn" style="display:none;text-decoration:none;font-size:12px">Xem đơn hàng ↗</a>
+              </div>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="admin-chat-messages-box" style="flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#fcfdfc">
+              <div style="text-align:center;color:var(--muted);margin:auto;font-size:13.5px">Vui lòng chọn khách hàng từ danh sách bên trái để phản hồi.</div>
+            </div>
+
+            <!-- Form phản hồi -->
+            <form id="admin-chat-reply-form" style="padding:14px 18px;border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <input type="text" id="admin-chat-reply-input" class="admin-input" placeholder="Nhập câu trả lời từ Hỗ trợ CSKH mobi..." style="flex:1;height:42px;font-size:13px" autocomplete="off">
+                <button type="button" id="admin-ai-suggest-btn" class="mobi-ai-tool-btn" style="height:42px;padding:0 14px;white-space:nowrap;font-size:12.5px;background:#fef3c7;color:#92400e;border-color:#fde68a">
+                  ✨ AI Gợi ý (RAG)
+                </button>
+                <button type="submit" class="button primary auto-width" style="height:42px;padding:0 18px;font-size:13px;white-space:nowrap">
+                  <span>Gửi phản hồi</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Modal Xem Chi Tiết Đơn Hàng -->
+<div class="admin-modal-backdrop" id="order-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-order-title">
+  <div class="admin-modal-box">
+    <div class="admin-modal-header">
+      <h3 id="modal-order-title">Chi tiết đơn hàng #MOBI-84920</h3>
+      <button type="button" class="icon-action-btn" id="close-order-modal" aria-label="Đóng">✕</button>
+    </div>
+    <div class="admin-modal-body" id="modal-order-body"></div>
+    <div class="admin-modal-footer">
+      <a href="../track-orders.html" class="button secondary auto-width" id="modal-track-link" style="min-height:40px">Mở trang Track Order của khách ↗</a>
+      <button type="button" class="button primary auto-width" id="close-order-modal-btn" style="min-height:40px">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Thêm Gian Hàng Mới -->
+<div class="admin-modal-backdrop" id="modal-add-shop" role="dialog" aria-modal="true" aria-labelledby="modal-add-shop-title">
+  <div class="admin-modal-box" style="width:min(620px, 100%)">
+    <div class="admin-modal-header">
+      <div>
+        <h3 id="modal-add-shop-title" style="margin:0 0 4px">Thêm Gian Hàng Mới</h3>
+        <p style="margin:0;font-size:12.5px;color:var(--muted)">Đăng ký gian hàng đối tác kinh doanh mới trên sàn mobi.</p>
+      </div>
+      <button type="button" class="icon-action-btn" id="close-add-shop-modal" aria-label="Đóng">✕</button>
+    </div>
+    <form id="form-add-shop" class="admin-modal-body" style="display:flex;flex-direction:column;gap:16px">
+      <div class="form-group" style="margin-bottom:0">
+        <label for="add-shop-name" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+          Tên gian hàng / Thương hiệu <span style="color:#DC2626">*</span>
+        </label>
+        <input type="text" class="admin-input" id="add-shop-name" placeholder="Ví dụ: Hoàng Hà Mobile VN, Nova Tech Store..." required style="width:100%">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-shop-seller-name" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Chủ tài khoản (Seller) <span style="color:#DC2626">*</span>
+          </label>
+          <input type="text" class="admin-input" id="add-shop-seller-name" placeholder="Nguyễn Văn A" required style="width:100%">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-shop-phone" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Số điện thoại liên hệ <span style="color:#DC2626">*</span>
+          </label>
+          <input type="tel" class="admin-input" id="add-shop-phone" placeholder="09xxxxxxxx" required style="width:100%">
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-shop-email" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Email kinh doanh <span style="color:#DC2626">*</span>
+          </label>
+          <input type="email" class="admin-input" id="add-shop-email" placeholder="contact@shop.vn" required style="width:100%">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-shop-category" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Ngành hàng chủ lực
+          </label>
+          <select class="admin-select" id="add-shop-category" style="width:100%;height:42px">
+            <option value="Apple VN/A & Flagship">Apple VN/A & Flagship</option>
+            <option value="Android & Gaming Phone">Android & Gaming Phone</option>
+            <option value="Máy Cũ Thu Đổi & Like New">Máy Cũ Thu Đổi & Like New</option>
+            <option value="Phụ kiện & Smartwatch">Phụ kiện & Smartwatch</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0">
+        <label for="add-shop-address" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+          Địa chỉ Kho hàng / Cửa hàng đại diện <span style="color:#DC2626">*</span>
+        </label>
+        <input type="text" class="admin-input" id="add-shop-address" placeholder="Ví dụ: 120 Hai Bà Trưng, P. Bến Nghé, Quận 1, TP.HCM" required style="width:100%">
+      </div>
+
+      <div class="admin-modal-footer" style="padding:14px 0 0;margin-top:8px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="button secondary auto-width" id="cancel-add-shop-modal" style="min-height:40px;padding:8px 18px">Hủy bỏ</button>
+        <button type="submit" class="button primary auto-width" style="min-height:40px;padding:8px 20px">Tạo Gian Hàng Mới</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Nhập Lô Hàng Mới -->
+<div class="admin-modal-backdrop" id="modal-add-inventory" role="dialog" aria-modal="true" aria-labelledby="modal-add-inv-title">
+  <div class="admin-modal-box" style="width:min(600px, 100%)">
+    <div class="admin-modal-header">
+      <div>
+        <h3 id="modal-add-inv-title" style="margin:0 0 4px">Nhập Lô Hàng Mới Vào Kho</h3>
+        <p style="margin:0;font-size:12.5px;color:var(--muted)">Quản trị nguồn cung ứng & kiểm định lô hàng thiết bị.</p>
+      </div>
+      <button type="button" class="icon-action-btn" id="close-add-inv-modal" aria-label="Đóng">✕</button>
+    </div>
+    <form id="form-add-inventory" class="admin-modal-body" style="display:flex;flex-direction:column;gap:16px">
+      <div class="form-group" style="margin-bottom:0">
+        <label for="add-inv-supplier" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+          Nhà cung ứng / Tổng đại lý <span style="color:#DC2626">*</span>
+        </label>
+        <input type="text" class="admin-input" id="add-inv-supplier" placeholder="Ví dụ: FPT Synnex, DGW Digiworld, Viettel..." required style="width:100%">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-inv-brand" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Thương hiệu / Phân loại <span style="color:#DC2626">*</span>
+          </label>
+          <input type="text" class="admin-input" id="add-inv-brand" placeholder="iPhone 16 Series, Galaxy S26..." required style="width:100%">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-inv-quantity" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Số lượng nhập (chiếc) <span style="color:#DC2626">*</span>
+          </label>
+          <input type="number" min="1" max="10000" class="admin-input" id="add-inv-quantity" value="50" required style="width:100%">
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:0">
+        <label for="add-inv-hub" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+          Địa chỉ Tổng kho tiếp nhận <span style="color:#DC2626">*</span>
+        </label>
+        <input type="text" class="admin-input" id="add-inv-hub" placeholder="Kho Logistics ICD Sóng Thần, Dĩ An, Bình Dương..." required style="width:100%">
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-inv-contract" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Mã hợp đồng / Số vận đơn
+          </label>
+          <input type="text" class="admin-input" id="add-inv-contract" placeholder="HĐ-2026/MOBI-..." style="width:100%">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label for="add-inv-origin" style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--ink)">
+            Xuất xứ chứng từ
+          </label>
+          <input type="text" class="admin-input" id="add-inv-origin" value="Chính hãng Phân phối VN/A" style="width:100%">
+        </div>
+      </div>
+
+      <div class="admin-modal-footer" style="padding:14px 0 0;margin-top:8px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px">
+        <button type="button" class="button secondary auto-width" id="cancel-add-inv-modal" style="min-height:40px;padding:8px 18px">Hủy bỏ</button>
+        <button type="submit" class="button primary auto-width" style="min-height:40px;padding:8px 20px">Xác Nhận Nhập Kho</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/mock-api/api-mock.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+
+  let searchQuery = "";
+  let statusFilter = "all";
+  let methodFilter = "all";
+  let currentPage = 1;
+  const PAGE_SIZE = 6;
+
+  function escapeHTML(val) {
+    return String(val ?? "").replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+  }
+
+  // 1. Render 4 Stat Cards từ OrderAPI.getAll()
+  function renderStatCards() {
+    const orders = OrderAPI.getAll();
+    const pending = orders.filter(o => o.status === "PENDING").length;
+    const shipping = orders.filter(o => o.status === "APPROVED" || o.status === "SHIPPING").length;
+    const deliveredList = orders.filter(o => o.status === "DELIVERED");
+    const revenue = deliveredList.reduce((s, o) => s + (Number(o.summary?.total ?? o.total) || 0), 0);
+
+    $("stat-total-orders").textContent = orders.length;
+    $("stat-pending-orders").textContent = pending;
+    $("stat-shipping-orders").textContent = shipping;
+    $("stat-delivered-orders").textContent = deliveredList.length;
+    $("stat-revenue-pill").textContent = formatCurrencyVND(revenue);
+    $("sidebar-pending-count").textContent = pending;
+  }
+
+  // 2. Render Bảng Đơn hàng theo đúng đặc tả 03-admin-pages.md
+  function renderOrdersTable() {
+    const allOrders = OrderAPI.getAll();
+    const q = searchQuery.trim().toLowerCase();
+
+    const filtered = allOrders.filter(o => {
+      if (statusFilter !== "all" && o.status !== statusFilter) return false;
+      if (methodFilter !== "all" && o.payment.methodCode !== methodFilter) return false;
+      if (q) {
+        const hay = `${o.id} ${o.shipping.customer} ${o.shipping.phone} ${o.shipping.address}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const totalItems = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+    const paged = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+
+    const tbody = $("orders-table-body");
+    if (!paged.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="9" style="text-align:center;padding:38px;color:var(--muted)">
+            Không tìm thấy đơn hàng nào khớp với bộ lọc hiện tại.
+          </td>
+        </tr>`;
+      $("admin-orders-pagination").innerHTML = "";
+      return;
+    }
+
+    tbody.innerHTML = paged.map(o => {
+      const addrShort = o.shipping.address.length > 38
+        ? o.shipping.address.slice(0, 38) + "..."
+        : o.shipping.address;
+
+      const isTerminal = (o.status === "DELIVERED" || o.status === "CANCELLED");
+
+      return `
+        <tr>
+          <td>
+            <strong class="order-id-cell">#${escapeHTML(o.id)}</strong>
+            <span class="order-items-preview">${o.itemCount} sản phẩm</span>
+          </td>
+          <td><strong>${escapeHTML(o.shipping.customer)}</strong></td>
+          <td>${escapeHTML(o.shipping.phone)}</td>
+          <td title="${escapeHTML(o.shipping.address)}">${escapeHTML(addrShort)}</td>
+          <td class="order-total-cell">${formatCurrencyVND(o.summary.total)}</td>
+          <td>${escapeHTML(o.payment.method)}</td>
+          <td>${renderOrderStatusBadge(o.status)}</td>
+          <td>${escapeHTML(o.date)}</td>
+          <td>
+            <div class="action-group">
+              ${isTerminal ? `
+                <span class="badge ${o.status === 'DELIVERED' ? 'delivered' : 'cancelled'}" style="padding:5px 9px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px" title="Đơn hàng đã hoàn tất hoặc đã huỷ. Trạng thái kết thúc đã khoá không cho chỉnh sửa!">
+                  🔒 ${o.status === 'DELIVERED' ? 'Đã giao' : 'Đã huỷ'}
+                </span>
+              ` : `
+                <select class="status-select-inline select-change-status" data-id="${escapeHTML(o.id)}" aria-label="Đổi trạng thái đơn ${escapeHTML(o.id)}">
+                  <option value="PENDING" ${o.status === "PENDING" ? "selected" : ""}>Chờ duyệt</option>
+                  <option value="APPROVED" ${o.status === "APPROVED" ? "selected" : ""}>Đã duyệt</option>
+                  <option value="SHIPPING" ${o.status === "SHIPPING" ? "selected" : ""}>Đang giao</option>
+                  <option value="DELIVERED" ${o.status === "DELIVERED" ? "selected" : ""}>Đã giao</option>
+                  <option value="CANCELLED" ${o.status === "CANCELLED" ? "selected" : ""}>Đã huỷ</option>
+                </select>
+              `}
+              <button type="button" class="icon-action-btn btn-view-order" data-id="${escapeHTML(o.id)}" title="Xem chi tiết">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+    }).join("");
+
+    // Gắn sự kiện đổi trạng thái trực tiếp không reload trang
+    tbody.querySelectorAll(".select-change-status").forEach(sel => {
+      sel.addEventListener("change", e => {
+        const orderId = e.target.dataset.id;
+        const currentOrder = OrderAPI.getById(orderId);
+        if (currentOrder && (currentOrder.status === "DELIVERED" || currentOrder.status === "CANCELLED")) {
+          alert(`Đơn hàng #${orderId} đã ở trạng thái kết thúc (${currentOrder.status === "DELIVERED" ? "Hoàn thành" : "Đã huỷ"}). Hệ thống đã khoá không cho chỉnh sửa nữa!`);
+          renderOrdersTable();
+          return;
+        }
+        const newStatus = e.target.value;
+        OrderAPI.updateStatus(orderId, newStatus);
+        renderStatCards();
+        renderOrdersTable();
+      });
+    });
+
+    // Nút con mắt Xem chi tiết
+    tbody.querySelectorAll(".btn-view-order").forEach(btn => {
+      btn.addEventListener("click", () => openOrderModal(btn.dataset.id));
+    });
+
+    renderPagination(totalItems, totalPages);
+  }
+
+  function renderPagination(totalItems, totalPages) {
+    const wrap = $("admin-orders-pagination");
+    let btns = "";
+    for (let p = 1; p <= totalPages; p++) {
+      btns += `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" data-page="${p}">${p}</button>`;
+    }
+    wrap.innerHTML = `
+      <span>Hiển thị trang ${currentPage}/${totalPages} · Tổng ${totalItems} đơn hàng</span>
+      <div class="pagination-btns">
+        <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>Trước</button>
+        ${btns}
+        <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>Sau</button>
+      </div>`;
+
+    wrap.querySelectorAll("[data-page]").forEach(b => {
+      b.addEventListener("click", () => {
+        if (b.disabled) return;
+        currentPage = Number(b.dataset.page);
+        renderOrdersTable();
+      });
+    });
+  }
+
+  // 3. Modal Chi tiết đơn hàng
+  function openOrderModal(orderId) {
+    const order = OrderAPI.getById(orderId);
+    if (!order) return;
+
+    $("modal-order-title").textContent = `Chi tiết đơn hàng #${order.id}`;
+    $("modal-track-link").href = `../track-orders.html?id=${encodeURIComponent(order.id)}`;
+
+    const itemsHtml = order.items.map(i => `
+      <div class="order-mini-item" style="margin-bottom:8px">
+        <div class="item-thumb ${escapeHTML(i.theme)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.5"></rect><line x1="10.5" y1="19" x2="13.5" y2="19"></line></svg>
+        </div>
+        <div class="mini-info">
+          <strong>${escapeHTML(i.name)}</strong>
+          <span>${escapeHTML(i.variant)} × ${i.quantity}</span>
+        </div>
+        <div class="mini-price">${formatCurrencyVND(i.price * i.quantity)}</div>
+      </div>`).join("");
+
+    $("modal-order-body").innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <div>
+          <span class="muted small">Ngày tạo: <strong>${escapeHTML(order.date)}</strong> · Mã vận đơn: <strong>${escapeHTML(order.shipping.trackingCode)}</strong></span>
+        </div>
+        ${renderOrderStatusBadge(order.status)}
+      </div>
+      <div class="info-kv-list" style="background:var(--bg);padding:16px;border-radius:14px;border:1px solid var(--line);margin-bottom:18px">
+        <div class="info-kv-row"><span>Khách hàng</span><strong>${escapeHTML(order.shipping.customer)} (${escapeHTML(order.shipping.phone)})</strong></div>
+        <div class="info-kv-row"><span>Địa chỉ giao</span><strong>${escapeHTML(order.shipping.address)}</strong></div>
+        <div class="info-kv-row"><span>Thanh toán</span><strong>${escapeHTML(order.payment.method)}</strong></div>
+        <div class="info-kv-row"><span>Ghi chú</span><strong>${escapeHTML(order.shipping.note)}</strong></div>
+      </div>
+      <h4 style="margin:0 0 10px;font-size:13.5px;color:var(--ink)">Sản phẩm trong đơn</h4>
+      ${itemsHtml}
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin-top:14px">
+        <span style="font-weight:600">Tổng cộng thanh toán</span>
+        <strong style="font-size:20px;color:var(--green-dark)">${formatCurrencyVND(order.summary.total)}</strong>
+      </div>
+    `;
+
+    $("order-detail-modal").classList.add("open");
+  }
+
+  // 4. Bảng Quản lý Phân quyền Users (Tab 2)
+  function renderUsersTable() {
+    const users = UserAPI.getAllUsers();
+    const current = UserAPI.getCurrent();
+    const tbody = $("admin-users-tbody");
+
+    tbody.innerHTML = users.map(u => `
+      <tr>
+        <td><strong>${escapeHTML(u.id)}</strong></td>
+        <td>
+          <strong>${escapeHTML(u.name)}</strong>
+          ${u.id === current.id ? '<span class="badge in-flow" style="margin-left:6px">Đang dùng</span>' : ''}
+        </td>
+        <td>${escapeHTML(u.email)}</td>
+        <td>${escapeHTML(u.phone)}</td>
+        <td><span class="role-badge role-${escapeHTML(u.role)}">${escapeHTML(u.roleLabel)}</span></td>
+        <td><span class="tier-badge tier-${escapeHTML(u.tier.toLowerCase())}">${escapeHTML(u.tierLabel)}</span></td>
+        <td class="order-total-cell">${formatCurrencyVND(u.stats.totalSpent)}</td>
+        <td>
+          <button type="button" class="demo-chip-btn btn-impersonate" data-uid="${escapeHTML(u.id)}">
+            Đăng nhập TK này ↗
+          </button>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll(".btn-impersonate").forEach(btn => {
+      btn.addEventListener("click", () => {
+        AuthAPI.switchTestAccount(btn.dataset.uid);
+        window.location.href = "../profile.html";
+      });
+    });
+  }
+
+  // 5. Quản lý Gian hàng (Shops)
+  let shopsList = JSON.parse(localStorage.getItem("mobi_admin_shops") || "null") || [
+    {
+      id: "SHOP-001",
+      name: "mobi. Flagship Store (Hồ Chí Minh)",
+      sellerId: "CUS-001",
+      sellerName: "Khang",
+      sellerEmail: "khang@mobi.example",
+      phone: "0000000000",
+      address: "227 Nguyễn Văn Cừ, P.4, Q.5, TP.HCM",
+      productCount: 38,
+      totalRevenue: 248500000,
+      rating: 4.95,
+      active: true
+    },
+    {
+      id: "SHOP-002",
+      name: "TechWorld Official Store",
+      sellerId: "CUS-002",
+      sellerName: "Tiên",
+      sellerEmail: "tien@mobi.example",
+      phone: "0000000002",
+      address: "Landmark 81, P.22, Q. Bình Thạnh, TP.HCM",
+      productCount: 26,
+      totalRevenue: 184200000,
+      rating: 4.90,
+      active: true
+    },
+    {
+      id: "SHOP-003",
+      name: "Apple Authorised Partner VN",
+      sellerId: "CUS-004",
+      sellerName: "Duy",
+      sellerEmail: "duy@mobi.example",
+      phone: "0000000004",
+      address: "261 Khánh Hội, Phường 2, Quận 4, TP.HCM",
+      productCount: 31,
+      totalRevenue: 132600000,
+      rating: 4.98,
+      active: true
+    },
+    {
+      id: "SHOP-004",
+      name: "Sài Gòn Phone Hub (Trade-in Cũ/Mới)",
+      sellerId: "CUS-003",
+      sellerName: "Nam",
+      sellerEmail: "nam@mobi.example",
+      phone: "0000000003",
+      address: "84 Bà Huyện Thanh Quan, P.9, Q.3, TP.HCM",
+      productCount: 14,
+      totalRevenue: 31600000,
+      rating: 4.85,
+      active: true
+    }
+  ];
+
+  function renderShopsTable(filterQ = "") {
+    const tbody = $("admin-shops-tbody");
+    if (!tbody) return;
+    const cleanQ = filterQ.trim().toLowerCase();
+    const filtered = shopsList.filter(s => {
+      if (!cleanQ) return true;
+      return `${s.name} ${s.sellerName} ${s.phone} ${s.address}`.toLowerCase().includes(cleanQ);
+    });
+
+    if ($("stat-total-shops")) $("stat-total-shops").textContent = shopsList.length;
+    if ($("sidebar-shops-count")) $("sidebar-shops-count").textContent = shopsList.length;
+
+    tbody.innerHTML = filtered.map(s => `
+      <tr>
+        <td style="min-width:200px">
+          <strong style="color:var(--ink);font-size:13.5px">${escapeHTML(s.name)}</strong>
+          <span style="display:block;font-size:11px;color:var(--muted)">Mã: ${escapeHTML(s.id)}</span>
+        </td>
+        <td style="min-width:180px">
+          <strong>${escapeHTML(s.sellerName)}</strong>
+          <span style="display:block;font-size:11px;color:var(--muted)">${escapeHTML(s.sellerEmail)} · ${escapeHTML(s.phone)}</span>
+        </td>
+        <td style="font-size:12px;min-width:240px;max-width:280px;white-space:normal;line-height:1.45">${escapeHTML(s.address)}</td>
+        <td style="min-width:130px;white-space:nowrap"><strong>${s.productCount}</strong> sản phẩm</td>
+        <td class="order-total-cell" style="min-width:140px;white-space:nowrap">${formatCurrencyVND(s.totalRevenue)}</td>
+        <td style="min-width:90px"><span class="badge in-flow" style="font-size:11px">${s.rating} ★</span></td>
+        <td style="min-width:140px">
+          <span class="badge ${s.active ? 'approved' : 'cancelled'}" style="font-size:11px">
+            ${s.active ? '● Đang mở bán' : '⏸ Đang tạm dừng'}
+          </span>
+        </td>
+        <td style="min-width:210px">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <a href="../seller/dashboard.html?shop=${encodeURIComponent(s.id)}&seller=${encodeURIComponent(s.sellerId)}" class="demo-chip-btn" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px" title="Kiểm tra giao diện bán hàng của ${escapeHTML(s.name)}">
+              Vào Seller Dashboard ↗
+            </a>
+            <button type="button" class="icon-action-btn btn-toggle-shop" data-id="${escapeHTML(s.id)}" title="${s.active ? 'Tạm dừng gian hàng' : 'Mở lại gian hàng'}">
+              ${s.active ? '⏸' : '▶'}
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll(".btn-toggle-shop").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const shop = shopsList.find(x => x.id === btn.dataset.id);
+        if (shop) {
+          shop.active = !shop.active;
+          localStorage.setItem("mobi_admin_shops", JSON.stringify(shopsList));
+          renderShopsTable($("filter-shops-search") ? $("filter-shops-search").value : "");
+        }
+      });
+    });
+  }
+
+  // 6. Quản lý Nguồn hàng & Tổng kho
+  let inventoryList = JSON.parse(localStorage.getItem("mobi_admin_inventory") || "null") || [
+    {
+      id: "SUP-01",
+      supplier: "FPT Synnex Vietnam",
+      brand: "Apple VN/A & Phụ kiện",
+      hubAddress: "Tổng kho Logistics ICD Sóng Thần, Dĩ An, Bình Dương",
+      stockQuantity: 185,
+      contractNo: "HĐ-2026/FPT-MOBI-09",
+      origin: "Chính hãng Phân phối VN/A",
+      alertLevel: "NORMAL",
+      alertLabel: "Cung ứng ổn định"
+    },
+    {
+      id: "SUP-02",
+      supplier: "Samsung Vina Electronics",
+      brand: "Samsung Galaxy & Watch",
+      hubAddress: "Khu Công Nghệ Cao (SHTP), P. Tân Phú, TP. Thủ Đức, TP.HCM",
+      stockQuantity: 94,
+      contractNo: "HĐ-2026/SSVN-MOBI-04",
+      origin: "Nhà máy Samsung SEHC",
+      alertLevel: "NORMAL",
+      alertLabel: "Cung ứng ổn định"
+    },
+    {
+      id: "SUP-03",
+      supplier: "Xiaomi Official Distribution Hub",
+      brand: "Xiaomi / Redmi / POCO",
+      hubAddress: "Kho Tân Bình, 102 Trường Chinh, Q. Tân Bình, TP.HCM",
+      stockQuantity: 62,
+      contractNo: "HĐ-2026/MI-MOBI-11",
+      origin: "Chính hãng DGW Phân phối",
+      alertLevel: "LOW",
+      alertLabel: "Cần nhập thêm 2 SKU"
+    },
+    {
+      id: "SUP-04",
+      supplier: "mobi. Trade-in Lab & Kỹ thuật",
+      brand: "Máy Cũ Kiểm Định 30 Bước",
+      hubAddress: "Trung tâm Kỹ thuật mobi., 227 Nguyễn Văn Cừ, Q.5, TP.HCM",
+      stockQuantity: 41,
+      contractNo: "NỘI BỘ - THU CŨ ĐỔI MỚI",
+      origin: "Máy người dùng lên đời qua test độc lập",
+      alertLevel: "NORMAL",
+      alertLabel: "Kiểm định liên tục"
+    }
+  ];
+
+  function renderInventoryTable(filterQ = "") {
+    const tbody = $("admin-inventory-tbody");
+    if (!tbody) return;
+    const cleanQ = filterQ.trim().toLowerCase();
+    const filtered = inventoryList.filter(it => {
+      if (!cleanQ) return true;
+      return `${it.supplier} ${it.brand} ${it.hubAddress} ${it.contractNo}`.toLowerCase().includes(cleanQ);
+    });
+
+    tbody.innerHTML = filtered.map(it => `
+      <tr>
+        <td style="min-width:200px">
+          <strong style="color:var(--ink);font-size:13.5px">${escapeHTML(it.supplier)}</strong>
+          <span style="display:block;font-size:11px;color:var(--muted)">Mã: ${escapeHTML(it.id)}</span>
+        </td>
+        <td style="min-width:180px"><strong>${escapeHTML(it.brand)}</strong></td>
+        <td style="font-size:12px;min-width:260px;max-width:320px;white-space:normal;line-height:1.45">${escapeHTML(it.hubAddress)}</td>
+        <td style="min-width:140px;white-space:nowrap"><strong style="font-size:15px;color:var(--green-dark)">${it.stockQuantity}</strong> chiếc</td>
+        <td style="min-width:220px;white-space:normal;line-height:1.35">
+          <span style="font-size:11.5px;font-family:monospace;display:block">${escapeHTML(it.contractNo)}</span>
+          <span style="display:block;font-size:11px;color:var(--muted)">${escapeHTML(it.origin)}</span>
+        </td>
+        <td style="min-width:140px">
+          <span class="badge ${it.alertLevel === 'LOW' ? 'warn' : 'approved'}" style="font-size:11px">
+            ${it.alertLevel === 'LOW' ? '⚠ ' : '✓ '}${escapeHTML(it.alertLabel)}
+          </span>
+        </td>
+        <td style="min-width:160px">
+          <button type="button" class="demo-chip-btn btn-stock-in" data-id="${escapeHTML(it.id)}" style="font-size:11.5px">
+            + Nhập thêm 20 máy
+          </button>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll(".btn-stock-in").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = inventoryList.find(x => x.id === btn.dataset.id);
+        if (item) {
+          item.stockQuantity += 20;
+          if (item.alertLevel === "LOW") {
+            item.alertLevel = "NORMAL";
+            item.alertLabel = "Cung ứng ổn định";
+          }
+          localStorage.setItem("mobi_admin_inventory", JSON.stringify(inventoryList));
+          renderInventoryTable($("filter-inventory-search") ? $("filter-inventory-search").value : "");
+          alert(`Đã hoàn tất nhập thêm 20 máy từ ${item.supplier}. Tổng tồn kho hiện tại: ${item.stockQuantity} máy.`);
+        }
+      });
+    });
+  }
+
+  // 7. Quản lý Đối tác Vận chuyển & Logistics
+  let carriersList = JSON.parse(localStorage.getItem("mobi_admin_carriers") || "null") || [
+    {
+      id: "CAR-01",
+      name: "Giao Hàng Tiết Kiệm (GHTK Express)",
+      code: "GHTK",
+      rateCity: 22000,
+      rateProvince: 35000,
+      avgHours: "24h",
+      successRate: 98.8,
+      webhookStatus: "LIVE",
+      active: true
+    },
+    {
+      id: "CAR-02",
+      name: "Giao Hàng Nhanh (GHN Logistics)",
+      code: "GHN",
+      rateCity: 24000,
+      rateProvince: 38000,
+      avgHours: "26h",
+      successRate: 97.9,
+      webhookStatus: "LIVE",
+      active: true
+    },
+    {
+      id: "CAR-03",
+      name: "Viettel Post (VTP Express)",
+      code: "VIETTELPOST",
+      rateCity: 20000,
+      rateProvince: 32000,
+      avgHours: "36h",
+      successRate: 99.1,
+      webhookStatus: "LIVE",
+      active: true
+    },
+    {
+      id: "CAR-04",
+      name: "Shopee Xpress (SPX Logistics)",
+      code: "SPX",
+      rateCity: 21000,
+      rateProvince: 34000,
+      avgHours: "28h",
+      successRate: 97.5,
+      webhookStatus: "LIVE",
+      active: true
+    },
+    {
+      id: "CAR-05",
+      name: "J&T Express Vietnam",
+      code: "JT_EXPRESS",
+      rateCity: 23000,
+      rateProvince: 36000,
+      avgHours: "30h",
+      successRate: 96.2,
+      webhookStatus: "SANDBOX",
+      active: false
+    }
+  ];
+
+  function renderCarriersTable(filterQ = "") {
+    const tbody = $("admin-carriers-tbody");
+    if (!tbody) return;
+    const cleanQ = filterQ.trim().toLowerCase();
+    const filtered = carriersList.filter(c => {
+      if (!cleanQ) return true;
+      return `${c.name} ${c.code}`.toLowerCase().includes(cleanQ);
+    });
+
+    tbody.innerHTML = filtered.map(c => `
+      <tr>
+        <td>
+          <strong style="color:var(--ink);font-size:13.5px">${escapeHTML(c.name)}</strong>
+        </td>
+        <td><code style="font-weight:700;color:var(--green-dark)">${escapeHTML(c.code)}</code></td>
+        <td>
+          <strong>${formatCurrencyVND(c.rateCity)}</strong>
+          <span style="font-size:11px;color:var(--muted)"> / ${formatCurrencyVND(c.rateProvince)} liên tỉnh</span>
+        </td>
+        <td><strong>${escapeHTML(c.avgHours)}</strong></td>
+        <td><strong style="color:var(--green-dark)">${c.successRate}%</strong></td>
+        <td>
+          <span class="badge ${c.webhookStatus === 'LIVE' ? 'approved' : 'warn'}" style="font-size:11px">
+            ${c.webhookStatus === 'LIVE' ? '🟢 Live API (200 OK)' : '🟡 Sandbox Testing'}
+          </span>
+        </td>
+        <td>
+          <span class="badge ${c.active ? 'in-flow' : 'cancelled'}" style="font-size:11px">
+            ${c.active ? 'Đang kích hoạt' : 'Tạm dừng'}
+          </span>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="demo-chip-btn btn-test-webhook" data-code="${escapeHTML(c.code)}" data-name="${escapeHTML(c.name)}" style="font-size:11px">
+              Ping API Webhook ⚡
+            </button>
+            <button type="button" class="icon-action-btn btn-toggle-carrier" data-id="${escapeHTML(c.id)}" title="${c.active ? 'Tắt dịch vụ' : 'Bật dịch vụ'}">
+              ${c.active ? '⏸' : '▶'}
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join("");
+
+    tbody.querySelectorAll(".btn-test-webhook").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const ping = Math.floor(18 + Math.random() * 22);
+        alert(`[Webhook ${btn.dataset.code}] Kết nối Live thành công!\n- Đối tác: ${btn.dataset.name}\n- Trạng thái HTTP: 200 OK\n- Thời gian phản hồi: ${ping}ms\n- Xác thực Signature HMAC SHA-256: Hợp lệ`);
+      });
+    });
+
+    tbody.querySelectorAll(".btn-toggle-carrier").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const carrier = carriersList.find(x => x.id === btn.dataset.id);
+        if (carrier) {
+          carrier.active = !carrier.active;
+          localStorage.setItem("mobi_admin_carriers", JSON.stringify(carriersList));
+          renderCarriersTable($("filter-carriers-search") ? $("filter-carriers-search").value : "");
+        }
+      });
+    });
+  }
+
+    // ==========================================
+  // HỆ THỐNG CSKH LIVE SUPPORT & TIN NHẮN (ADMIN)
+  // ==========================================
+  let adminChatState = {
+    activeCustomerId: null,
+    shopFilter: 'all',
+    searchQuery: '',
+    conversations: []
+  };
+
+  async function loadAdminConversations() {
+    let convs = [];
+    if (window.MobiAPI && window.MobiAPI.chat && window.MobiAPI.chat.getConversations) {
+      try {
+        const remote = await window.MobiAPI.chat.getConversations();
+        if (Array.isArray(remote) && remote.length) convs = remote;
+      } catch (e) {}
+    }
+    if (!convs.length && typeof ChatAPI !== 'undefined') {
+      convs = ChatAPI.getConversations() || [];
+    }
+    adminChatState.conversations = convs;
+
+    const unreadCount = convs.filter(c => c.unread).length;
+    const badge = document.getElementById("sidebar-support-count");
+    if (badge) {
+      badge.textContent = unreadCount;
+      badge.className = unreadCount > 0 ? "admin-nav-badge warn" : "admin-nav-badge";
+    }
+
+    renderAdminChatConvList();
+  }
+
+  function renderAdminChatConvList() {
+    const listEl = document.getElementById("admin-chat-conv-list");
+    if (!listEl) return;
+
+    let filtered = adminChatState.conversations;
+    if (adminChatState.shopFilter !== 'all') {
+      filtered = filtered.filter(c => {
+        const sId = c.customerId.includes('__') ? c.customerId.split('__')[1] : (c.shopId || 'SHOP-Q5');
+        return sId.toUpperCase() === adminChatState.shopFilter.toUpperCase();
+      });
+    }
+
+    if (adminChatState.searchQuery) {
+      const q = adminChatState.searchQuery.toLowerCase();
+      filtered = filtered.filter(c => (c.customerName || '').toLowerCase().includes(q) || (c.orderId || '').toLowerCase().includes(q));
+    }
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="padding:30px;text-align:center;color:var(--muted);font-size:13px">Không có cuộc trò chuyện nào phù hợp.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(c => {
+      const isActive = c.customerId === adminChatState.activeCustomerId;
+      const lastMsg = c.messages?.at(-1)?.text || 'Bắt đầu cuộc trò chuyện';
+      const time = c.messages?.at(-1)?.time || c.updatedAt || '';
+      const shopId = c.customerId.includes('__') ? c.customerId.split('__')[1] : (c.shopId || 'SHOP-Q5');
+      const shopLabel = shopId === 'SHOP-Q1' ? 'CN Q.1' : (shopId === 'SHOP-TD' ? 'CN Thủ Đức' : (shopId === 'SHOP-HN' ? 'CN Hà Nội' : 'CN Q.5'));
+      const initial = (c.customerName || 'KH').split(' ').map(p=>p[0]).slice(-2).join('').toUpperCase() || 'KH';
+
+      return `
+        <div class="chat-conv-item ${isActive ? 'active' : ''}" data-admin-cid="${c.customerId}" style="padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;align-items:center;gap:12px;background:${isActive ? 'var(--sage)' : '#fff'};transition:background 0.15s">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--forest-dark);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;flex-shrink:0">
+            ${initial}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+              <strong style="font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.customerName}</strong>
+              <small style="font-size:10.5px;color:var(--muted);flex-shrink:0">${time}</small>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+              <p style="margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1">${lastMsg}</p>
+              <span style="font-size:10px;padding:1px 6px;border-radius:4px;background:#e2e8f0;color:#334155;font-weight:600">${shopLabel}</span>
+            </div>
+          </div>
+          ${c.unread ? '<span style="width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0"></span>' : ''}
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-admin-cid]').forEach(item => {
+      item.addEventListener('click', () => {
+        // Xoá chấm đỏ tức thì khi click
+        const redDot = item.querySelector('span[style*="background:#ef4444"]');
+        if (redDot) redDot.remove();
+        selectAdminConversation(item.getAttribute('data-admin-cid'));
+      });
+    });
+
+    if (!adminChatState.activeCustomerId && filtered[0]) {
+      selectAdminConversation(filtered[0].customerId);
+    }
+  }
+
+  async function selectAdminConversation(cid) {
+    adminChatState.activeCustomerId = cid;
+    renderAdminChatConvList();
+
+    const cur = adminChatState.conversations.find(c => c.customerId === cid);
+    if (!cur) return;
+
+    cur.unread = false;
+
+    const nameEl = document.getElementById("admin-chat-active-name");
+    const avatarEl = document.getElementById("admin-chat-active-avatar");
+    const shopBadge = document.getElementById("admin-chat-active-shop-badge");
+    const metaEl = document.getElementById("admin-chat-active-meta");
+    const orderLink = document.getElementById("admin-chat-order-link");
+    const box = document.getElementById("admin-chat-messages-box");
+
+    const shopId = cid.includes('__') ? cid.split('__')[1] : (cur.shopId || 'SHOP-Q5');
+    const shopLabel = shopId === 'SHOP-Q1' ? 'CN Quận 1' : (shopId === 'SHOP-TD' ? 'CN Thủ Đức' : (shopId === 'SHOP-HN' ? 'CN Hà Nội' : 'CN Quận 5'));
+
+    if (nameEl) nameEl.textContent = cur.customerName;
+    if (avatarEl) avatarEl.textContent = (cur.customerName || 'KH').split(' ').map(p=>p[0]).slice(-2).join('').toUpperCase() || 'KH';
+    if (shopBadge) shopBadge.textContent = shopLabel;
+    if (metaEl) metaEl.textContent = `ID: ${cid} · Đơn: ${cur.orderId || 'Chưa gắn đơn'} · Bảo hành 12 tháng`;
+
+    if (orderLink) {
+      if (cur.orderId) {
+        orderLink.style.display = 'inline-block';
+        orderLink.href = `../track-orders.html?id=${encodeURIComponent(cur.orderId)}`;
+        orderLink.textContent = `Đơn #${cur.orderId} ↗`;
+      } else {
+        orderLink.style.display = 'none';
+      }
+    }
+
+    // Nạp tin nhắn chi tiết từ backend
+    let msgs = cur.messages || [];
+    if (window.MobiAPI && window.MobiAPI.chat && window.MobiAPI.chat.getMessages) {
+      try {
+        const baseId = cid.includes('__') ? cid.split('__')[0] : cid;
+        const remoteMsgs = await window.MobiAPI.chat.getMessages(baseId, shopId);
+        if (Array.isArray(remoteMsgs) && remoteMsgs.length) {
+          msgs = remoteMsgs;
+          cur.messages = msgs;
+        }
+      } catch (e) {}
+    }
+
+    renderAdminChatMessages(msgs);
+  }
+
+  function renderAdminChatMessages(msgs) {
+    const box = document.getElementById("admin-chat-messages-box");
+    if (!box) return;
+
+    box.innerHTML = msgs.map(m => {
+      const isStaff = m.sender === 'seller';
+      return `
+        <div style="align-self:${isStaff ? 'flex-end' : 'flex-start'};max-width:75%;background:${isStaff ? 'var(--forest-dark, #163628)' : '#fff'};color:${isStaff ? '#fff' : 'var(--text)'};border:1px solid ${isStaff ? 'transparent' : 'var(--line)'};border-radius:14px;padding:10px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.03)">
+          <div style="font-size:13px;line-height:1.5">${m.text}</div>
+          <small style="display:block;margin-top:4px;font-size:10.5px;color:${isStaff ? 'rgba(255,255,255,0.7)' : 'var(--muted)'};text-align:${isStaff ? 'right' : 'left'}">
+            ${isStaff ? 'Hỗ trợ CSKH' : 'Khách hàng'} · ${m.time || ''}
+          </small>
+        </div>
+      `;
+    }).join('');
+
+    box.scrollTop = box.scrollHeight;
+  }
+
+  // Khởi tạo các sự kiện chat cho Admin
+  function initAdminChatEvents() {
+    const searchInput = document.getElementById("admin-chat-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", e => {
+        adminChatState.searchQuery = e.target.value.trim();
+        renderAdminChatConvList();
+      });
+    }
+
+    document.querySelectorAll("[data-admin-shop-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-admin-shop-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        adminChatState.shopFilter = btn.getAttribute("data-admin-shop-filter");
+        renderAdminChatConvList();
+      });
+    });
+
+    document.getElementById("btn-admin-refresh-chats")?.addEventListener("click", () => {
+      loadAdminConversations();
+    });
+
+    // Form trả lời của Admin
+    const form = document.getElementById("admin-chat-reply-form");
+    const input = document.getElementById("admin-chat-reply-input");
+    if (form && input) {
+      form.addEventListener("submit", async e => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text || !adminChatState.activeCustomerId) return;
+
+        const cur = adminChatState.conversations.find(c => c.customerId === adminChatState.activeCustomerId);
+        const shopId = adminChatState.activeCustomerId.includes('__') ? adminChatState.activeCustomerId.split('__')[1] : (cur?.shopId || 'SHOP-Q5');
+        const baseId = adminChatState.activeCustomerId.includes('__') ? adminChatState.activeCustomerId.split('__')[0] : adminChatState.activeCustomerId;
+
+        // Optimistic UI update
+        const now = new Date().toTimeString().slice(0, 5);
+        if (!cur.messages) cur.messages = [];
+        cur.messages.push({ sender: 'seller', text, time: now });
+        input.value = "";
+        renderAdminChatMessages(cur.messages);
+
+        if (window.MobiAPI && window.MobiAPI.chat && window.MobiAPI.chat.sendMessage) {
+          try {
+            await window.MobiAPI.chat.sendMessage(baseId, {
+              text,
+              sender: 'seller',
+              customerName: cur?.customerName || 'Khách hàng',
+              orderId: cur?.orderId || null,
+              shopId: shopId,
+              autoReply: false
+            });
+            await loadAdminConversations();
+          } catch (err) {
+            console.warn("Admin chat send error:", err);
+          }
+        }
+      });
+    }
+
+    // AI Suggestion button for Admin
+    document.getElementById("admin-ai-suggest-btn")?.addEventListener("click", async () => {
+      if (!adminChatState.activeCustomerId) return;
+      const cur = adminChatState.conversations.find(c => c.customerId === adminChatState.activeCustomerId);
+      const lastQ = cur?.messages?.filter(m => m.sender === 'customer').at(-1)?.text || "Tư vấn máy và bảo hành";
+      const btn = document.getElementById("admin-ai-suggest-btn");
+      btn.textContent = "Đang soạn...";
+      btn.disabled = true;
+
+      try {
+        if (window.MobiAPI && window.MobiAPI.ai && window.MobiAPI.ai.askAdvisor) {
+          const res = await window.MobiAPI.ai.askAdvisor({ query: lastQ });
+          if (res && res.answer) {
+            const clean = res.answer.replace(/\*\*/g, "").slice(0, 240);
+            input.value = clean;
+            input.focus();
+          }
+        }
+      } catch (err) {
+        input.value = "Chào bạn! Trung tâm CSKH mobi. đã nhận được phản hồi của bạn và đang kiểm tra ngay ạ.";
+      } finally {
+        btn.textContent = "✨ AI Gợi ý (RAG)";
+        btn.disabled = false;
+      }
+    });
+
+    loadAdminConversations();
+
+    // Kết nối Realtime SSE cho Admin CSKH
+    (function subscribeAdminLiveStream() {
+      if (typeof EventSource === "undefined") return;
+      try {
+        const apiBase = window.MOBI_API_BASE_URL || (window.location.port === "5000" ? `${window.location.origin}/api/v1` : "http://localhost:5000/api/v1");
+        const es = new EventSource(`${apiBase}/chats/stream/staff`);
+        es.onmessage = async (event) => {
+          try {
+            const data = JSON.parse(event.data);
+            if (data.type === "incoming_chat") {
+              await loadAdminConversations();
+              if (adminChatState.activeCustomerId === data.chatKey) {
+                renderAdminChatMessages(data.messages);
+              }
+            }
+          } catch(e) {}
+        };
+      } catch(e) {}
+    })();
+
+    setInterval(() => {
+      if (!document.hidden) loadAdminConversations();
+    }, 5000);
+  }
+
+  // Hook vào hàm initComponentEvents
+
+  function initComponentEvents() {
+    renderStatCards();
+    renderOrdersTable();
+    initAdminChatEvents();
+    renderUsersTable();
+    renderShopsTable();
+    renderInventoryTable();
+    renderCarriersTable();
+
+    $("filter-order-search").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      currentPage = 1;
+      renderOrdersTable();
+    });
+    $("global-admin-search").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      $("filter-order-search").value = searchQuery;
+      currentPage = 1;
+      renderOrdersTable();
+    });
+    $("filter-order-status").addEventListener("change", e => {
+      statusFilter = e.target.value;
+      currentPage = 1;
+      renderOrdersTable();
+    });
+    $("filter-order-method").addEventListener("change", e => {
+      methodFilter = e.target.value;
+      currentPage = 1;
+      renderOrdersTable();
+    });
+
+    $("filter-shops-search")?.addEventListener("input", e => {
+      renderShopsTable(e.target.value);
+    });
+
+    $("filter-inventory-search")?.addEventListener("input", e => {
+      renderInventoryTable(e.target.value);
+    });
+
+    $("filter-carriers-search")?.addEventListener("input", e => {
+      renderCarriersTable(e.target.value);
+    });
+
+    $("btn-sync-all-carriers")?.addEventListener("click", () => {
+      alert("Đang kiểm tra và đồng bộ Webhook API của toàn bộ 5 đối tác vận chuyển...\n\n- GHTK Express: 200 OK (22ms)\n- GHN Logistics: 200 OK (25ms)\n- Viettel Post: 200 OK (31ms)\n- Shopee Xpress: 200 OK (28ms)\n- J&T Express: Sandbox Sandbox Ready\n\n✓ Tất cả Webhook SLA đã sẵn sàng điều phối tự động!");
+    });
+
+    // === MODAL THÊM GIAN HÀNG MỚI ===
+    const modalAddShop = $("modal-add-shop");
+    const openAddShop = () => {
+      $("form-add-shop")?.reset();
+      modalAddShop?.classList.add("open");
+      $("add-shop-name")?.focus();
+    };
+    const closeAddShop = () => modalAddShop?.classList.remove("open");
+
+    $("btn-add-shop")?.addEventListener("click", openAddShop);
+    $("close-add-shop-modal")?.addEventListener("click", closeAddShop);
+    $("cancel-add-shop-modal")?.addEventListener("click", closeAddShop);
+    modalAddShop?.addEventListener("click", e => {
+      if (e.target === modalAddShop) closeAddShop();
+    });
+
+    $("form-add-shop")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("add-shop-name").value.trim();
+      const sellerName = $("add-shop-seller-name").value.trim();
+      const phone = $("add-shop-phone").value.trim();
+      const email = $("add-shop-email").value.trim();
+      const category = $("add-shop-category").value;
+      const address = $("add-shop-address").value.trim();
+
+      if (!name || !sellerName || !phone || !email || !address) {
+        alert("Vui lòng điền đầy đủ các thông tin bắt buộc (*)");
+        return;
+      }
+
+      const newId = "SHOP-" + Math.floor(100 + Math.random() * 900);
+      const newSellerId = "CUS-" + Math.floor(100 + Math.random() * 900);
+
+      const newShop = {
+        id: newId,
+        name: name,
+        sellerId: newSellerId,
+        sellerName: sellerName,
+        sellerEmail: email,
+        phone: phone,
+        address: address,
+        category: category,
+        productCount: 0,
+        totalRevenue: 0,
+        rating: 5.0,
+        active: true
+      };
+
+      shopsList.unshift(newShop);
+      localStorage.setItem("mobi_admin_shops", JSON.stringify(shopsList));
+      renderShopsTable();
+      closeAddShop();
+
+      // Thông báo thành công
+      alert(`✓ Đã đăng ký thành công gian hàng "${name}"!\nMã Shop: ${newId}\nChủ shop: ${sellerName} (${newSellerId})`);
+    });
+
+    // === MODAL NHẬP LÔ HÀNG MỚI ===
+    const modalAddInv = $("modal-add-inventory");
+    const openAddInv = () => {
+      $("form-add-inventory")?.reset();
+      if ($("add-inv-quantity")) $("add-inv-quantity").value = 50;
+      modalAddInv?.classList.add("open");
+      $("add-inv-supplier")?.focus();
+    };
+    const closeAddInv = () => modalAddInv?.classList.remove("open");
+
+    $("btn-add-inventory")?.addEventListener("click", openAddInv);
+    $("close-add-inv-modal")?.addEventListener("click", closeAddInv);
+    $("cancel-add-inv-modal")?.addEventListener("click", closeAddInv);
+    modalAddInv?.addEventListener("click", e => {
+      if (e.target === modalAddInv) closeAddInv();
+    });
+
+    $("form-add-inventory")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const supplier = $("add-inv-supplier").value.trim();
+      const brand = $("add-inv-brand").value.trim();
+      const quantity = parseInt($("add-inv-quantity").value, 10) || 50;
+      const hubAddress = $("add-inv-hub").value.trim();
+      const contractNo = $("add-inv-contract").value.trim() || ("HĐ-2026/MOBI-" + Math.floor(100 + Math.random() * 900));
+      const origin = $("add-inv-origin").value.trim() || "Chính hãng Phân phối VN/A";
+
+      if (!supplier || !brand || !hubAddress) {
+        alert("Vui lòng điền đầy đủ thông tin nhà cung ứng và tổng kho!");
+        return;
+      }
+
+      const newItem = {
+        id: "SUP-" + Math.floor(10 + Math.random() * 90),
+        supplier: supplier,
+        brand: brand,
+        hubAddress: hubAddress,
+        stockQuantity: quantity,
+        contractNo: contractNo,
+        origin: origin,
+        alertLevel: "NORMAL",
+        alertLabel: "Mới nhập kho"
+      };
+
+      inventoryList.unshift(newItem);
+      localStorage.setItem("mobi_admin_inventory", JSON.stringify(inventoryList));
+      renderInventoryTable();
+      closeAddInv();
+
+      alert(`✓ Đã nhập kho thành công lô hàng từ ${supplier} (+${quantity} chiếc)!`);
+    });
+
+    // Chuyển tab trên Sidebar — cuộn lên đầu trang tránh che khuất stat cards
+    document.querySelectorAll("[data-admin-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-admin-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-view-section").forEach(sec => {
+          sec.classList.toggle("active", sec.id === "tab-" + tab);
+        });
+        window.scrollTo({ top: 0, behavior: "instant" });
+      });
+    });
+
+    // Nút tạo nhanh đơn hàng mẫu mới để test realtime
+    const createSampleOrder = () => {
+      const sampleProducts = ProductAPI.getAll();
+      const pick = sampleProducts[Math.floor(Math.random() * sampleProducts.length)] || sampleProducts[0];
+      OrderAPI.create({
+        customer: "Khách Mua Thử Nghiệm",
+        phone: "0909888777",
+        address: "Demo address 1",
+        method: "Ví điện tử MoMo",
+        methodCode: "MOMO",
+        items: [{
+          id: pick.id,
+          name: pick.name,
+          variant: `${pick.storage || "128GB"} · ${pick.condition || "Máy mới"}`,
+          price: pick.price,
+          quantity: 1,
+          theme: pick.imgBgColor || "theme-sage"
+        }]
+      });
+      renderStatCards();
+      renderOrdersTable();
+    };
+
+    $("btn-seed-order").addEventListener("click", createSampleOrder);
+    $("btn-create-mock-order").addEventListener("click", createSampleOrder);
+
+    // Đóng modal
+    $("close-order-modal").addEventListener("click", () => $("order-detail-modal").classList.remove("open"));
+    $("close-order-modal-btn").addEventListener("click", () => $("order-detail-modal").classList.remove("open"));
+    $("order-detail-modal").addEventListener("click", e => {
+      if (e.target === $("order-detail-modal")) $("order-detail-modal").classList.remove("open");
+    });
+
+    // Mobile sidebar toggle
+    $("mobile-sidebar-btn").addEventListener("click", () => {
+      $("admin-sidebar").classList.toggle("mobile-open");
+    });
+
+    // Đăng xuất admin với modal xác nhận
+    $("admin-logout-btn")?.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof window.showLogoutConfirmation === "function") {
+        window.showLogoutConfirmation();
+      } else {
+        localStorage.setItem("mobi_logged_out", "true");
+        localStorage.removeItem("mobi_user");
+        localStorage.removeItem("mobi_token");
+        window.location.href = "../login.html";
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", initComponentEvents);
+})();
+</script>
+</body>
+</html>

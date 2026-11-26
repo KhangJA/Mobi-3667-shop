@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>403 — Quyền truy cập bị từ chối · mobi.</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .denied-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: radial-gradient(circle at 50% 20%, rgba(239, 68, 68, 0.08), transparent 60%), var(--bg, #f8faf9);
+    }
+
+    .denied-card {
+      max-width: 540px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 20px;
+      padding: 38px 32px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      position: relative;
+    }
+
+    .denied-icon-wrap {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      background: #fef2f2;
+      border: 2px solid #fecaca;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #dc2626;
+      font-size: 34px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.15);
+    }
+
+    .denied-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #111827;
+      margin: 0 0 8px;
+    }
+
+    .denied-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 12px;
+      background: #fee2e2;
+      color: #b91c1c;
+      margin-bottom: 12px;
+    }
+
+    .denied-desc {
+      font-size: 14.5px;
+      color: #4b5563;
+      line-height: 1.6;
+      margin: 0 0 22px;
+    }
+
+    .user-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: left;
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+
+    .user-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+
+    .user-card-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .role-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .role-tag.buyer {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .role-tag.seller {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .role-tag.admin {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .switch-section {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .switch-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #166534;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .quick-btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid #86efac;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #15803d;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .quick-btn:hover {
+      background: #dcfce7;
+      border-color: #4ade80;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="denied-wrapper">
+    <div class="denied-card">
+      <div class="denied-icon-wrap">🛡️</div>
+      <span class="denied-code">MÃ LỖI: 403 FORBIDDEN</span>
+      <h1 class="denied-title">Quyền truy cập bị từ chối</h1>
+      <p class="denied-desc" id="denied-reason-text">
+        Tài khoản hiện tại của bạn không có đủ thẩm quyền để truy cập vào phân vùng này.
+      </p>
+
+      <!-- Khối nhận diện danh tính tài khoản hiện tại -->
+      <div class="user-card" id="user-info-box">
+        <div class="user-card-row">
+          <span class="muted">👤 Người dùng:</span>
+          <strong id="user-name">Đang tải...</strong>
+        </div>
+        <div class="user-card-row">
+          <span class="muted">📧 Email đăng nhập:</span>
+          <span id="user-email">...</span>
+        </div>
+        <div class="user-card-row">
+          <span class="muted">🏷️ Vai trò hiện tại:</span>
+          <span class="role-tag buyer" id="user-role-tag">BUYER</span>
+        </div>
+        <div class="user-card-row">
+          <span class="muted">⛔ Yêu cầu quyền:</span>
+          <strong style="color:#dc2626" id="required-role-text">SELLER hoặc ADMIN</strong>
+        </div>
+      </div>
+
+      <!-- Khối Chuyển nhanh tài khoản kiểm thử quyền -->
+      <!-- <div class="switch-section">
+        <div class="switch-title">
+          <span>⚡ Chuyển nhanh tài khoản để kiểm tra phân quyền:</span>
+        </div>
+        <div class="quick-btn-grid">
+          <button type="button" class="quick-btn" onclick="quickLoginAs('khang@mobi.example', '123456', 'seller/dashboard.html')">
+            <span>🏪 Đăng nhập Khang (Người bán · Seller VIP)</span>
+            <span>Vào Kênh Người Bán ↗</span>
+          </button>
+          <button type="button" class="quick-btn" onclick="quickLoginAs('admin@mobi.example', '123456', 'admin/dashboard.html')">
+            <span>👑 Đăng nhập Admin (Quản trị hệ thống · Admin)</span>
+            <span>Vào Admin Portal ↗</span>
+          </button>
+          <button type="button" class="quick-btn" onclick="quickLoginAs('tien@mobi.example', '123456', 'profile.html')">
+            <span>🛍️ Đăng nhập Tiên (Khách mua hàng · Buyer VVIP)</span>
+            <span>Về Trang cá nhân ↗</span>
+          </button>
+        </div>
+      </div> -->
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <a href="profile.html" class="button secondary"
+          style="display:block;padding:12px;border-radius:10px;text-align:center;text-decoration:none">
+          Về trang cá nhân của tôi
+        </a>
+        <a href="index.html" style="font-size:13.5px;color:#6b7280;margin-top:4px;text-decoration:none">
+          ← Về trang chủ mobi.
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const reqRole = params.get('required') || 'seller';
+      const fromPath = params.get('from') || '';
+
+      const reqRoleEl = document.getElementById('required-role-text');
+      const reasonEl = document.getElementById('denied-reason-text');
+
+      if (reqRole === 'admin') {
+        reqRoleEl.textContent = 'ADMIN (QUẢN TRỊ VIÊN)';
+        reasonEl.innerHTML = 'Khu vực <strong>Quản trị Hệ thống</strong> chỉ cho phép tài khoản có vai trò <strong>Admin</strong>. Tài khoản của bạn không được cấp quyền này.';
+      } else if (reqRole === 'seller') {
+        reqRoleEl.textContent = 'SELLER hoặc ADMIN';
+        reasonEl.innerHTML = 'Khu vực <strong>Kênh Người Bán (Seller Center)</strong> chỉ dành cho tài khoản đối tác bán hàng đã được phê duyệt.';
+      }
+
+      try {
+        const userStr = localStorage.getItem('mobi_user');
+        if (userStr) {
+          const user = JSON.parse(userStr);
+          document.getElementById('user-name').textContent = user.name || 'Người dùng';
+          document.getElementById('user-email').textContent = user.email || 'N/A';
+          const rTag = document.getElementById('user-role-tag');
+          rTag.textContent = (user.role || 'buyer').toUpperCase();
+          rTag.className = `role-tag ${user.role || 'buyer'}`;
+        } else {
+          document.getElementById('user-name').textContent = 'Chưa đăng nhập';
+          document.getElementById('user-email').textContent = 'Khách vãng lai';
+          document.getElementById('user-role-tag').textContent = 'GUEST';
+        }
+      } catch (e) { }
+
+      window.quickLoginAs = async function (email, password, redirectUrl) {
+        try {
+          const res = await fetch('/api/v1/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          const body = await res.json();
+          if (body.success && body.data) {
+            localStorage.setItem('mobi_token', body.data.token);
+            localStorage.setItem('mobi_user', JSON.stringify({
+              id: body.data.user.id,
+              name: body.data.user.fullName || body.data.user.full_name,
+              email: body.data.user.email,
+              phone: body.data.user.phone,
+              role: body.data.user.role,
+              tier: body.data.user.tier,
+              roleLabel: body.data.user.role === 'seller' ? 'Người bán hàng' : (body.data.user.role === 'admin' ? 'Quản trị viên' : 'Khách hàng'),
+              tierLabel: body.data.user.tier
+            }));
+            window.location.href = redirectUrl;
+          } else {
+            alert('Đăng nhập thất bại: ' + (body.message || 'Lỗi kết nối'));
+          }
+        } catch (e) {
+          alert('Không thể kết nối máy chủ.');
+        }
+      };
+    })();
+  </script>
+</body>
+
+</html>

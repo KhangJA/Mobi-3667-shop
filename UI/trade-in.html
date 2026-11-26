@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Thu Cũ Đổi Mới — Lên Đời Trợ Giá Tới 2 Triệu · mobi.</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tradein-hero {
+      background: linear-gradient(135deg, rgba(20, 58, 43, 0.08) 0%, rgba(20, 58, 43, 0.02) 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .tradein-steps-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tradein-step-pill {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      cursor: default;
+    }
+    .tradein-step-pill.active {
+      border-color: var(--green);
+      background: var(--sage);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .tradein-step-pill .num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tradein-step-pill.active .num {
+      background: var(--green);
+      color: #fff;
+    }
+    .trade-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .trade-grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .trade-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .trade-card-header {
+      margin-bottom: 18px;
+    }
+    .trade-card-header h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .trade-card-header p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .trade-chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .trade-chip {
+      padding: 8px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .trade-chip:hover {
+      border-color: var(--green);
+    }
+    .trade-chip.active {
+      background: var(--sage);
+      border-color: var(--green);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .cosmetic-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+    .cosmetic-card:hover {
+      border-color: var(--green);
+    }
+    .cosmetic-card.active {
+      background: var(--sage);
+      border-color: var(--green);
+    }
+    .defect-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 12.5px;
+    }
+    .defect-item:hover {
+      border-color: #cbd5e1;
+    }
+    .defect-item.active {
+      border-color: #e11d48;
+      background: #fff1f2;
+    }
+    .trade-result-sticky {
+      position: sticky;
+      top: 85px;
+      background: var(--bg);
+      border: 2px solid var(--green);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(20, 58, 43, 0.06);
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 12.5px;
+    }
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+        <span class="brand-symbol">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <line x1="10" y1="19" x2="14" y2="19"></line>
+          </svg>
+        </span>
+        mobi<span class="brand-dot">.</span>
+      </a>
+      <span class="brand-tagline">ĐIỆN THOẠI<br>ĐÚNG NHU CẦU</span>
+
+      <form action="/san-pham" class="header-search" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="global-search" name="q" placeholder="Tìm máy lên đời: iPhone 16 Pro, S25 Ultra, Xiaomi 14T..." maxlength="100">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 12h16M14 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="header-icons">
+        <a href="login.html" class="icon-link" aria-label="Tài khoản" id="header-user-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span id="header-user-name">Đăng nhập</span>
+        </a>
+        <a href="cart.html" class="icon-link" aria-label="Giỏ hàng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="header-cart-count" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- THANH MENU ĐIỀU HƯỚNG ĐỒNG BỘ TOÀN HỆ THỐNG -->
+    <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html">Khám phá</a>
+      <a href="shop.html">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html" class="active">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+  <main class="container page-space">
+    <nav class="breadcrumbs" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a>
+      <span>/</span>
+      <span>Thu cũ đổi mới</span>
+    </nav>
+
+    <!-- BANNER HERO THU CŨ ĐỔI MỚI -->
+    <section class="tradein-hero">
+      <div style="max-width: 620px;">
+        <span class="badge in-flow" style="margin-bottom: 8px;">CHƯƠNG TRÌNH THU CŨ LÊN ĐỜI 2026</span>
+        <h1 style="margin: 0 0 10px; font-size: 26px; color: var(--text);">
+          Thu Cũ Giá Cao — Trợ Giá Lên Đời Tới <span style="color: var(--green);">2.000.000đ</span>
+        </h1>
+        <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--muted); line-height: 1.55;">
+          Quy trình thẩm định minh bạch 18 bước. Nhận báo giá trực tuyến trong 30 giây, mang máy đến bất kỳ trong 4 chi nhánh mobi. hoặc yêu cầu kỹ thuật viên đến tận nơi.
+        </p>
+        <div style="display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; color: var(--text);">
+          <span style="display: flex; align-items: center; gap: 6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Không phân biệt máy xách tay/chính hãng
+          </span>
+          <span style="display: flex; align-items: center; gap: 6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Hỗ trợ máy cấn móp, chai pin
+          </span>
+          <span style="display: flex; align-items: center; gap: 6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Trừ thẳng tiền khi mua máy mới
+          </span>
+        </div>
+      </div>
+      <div style="text-align: right;">
+        <div style="background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.03);">
+          <span style="font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px;">ƯỚC TÍNH ĐÃ THỰC HIỆN</span>
+          <strong style="font-size: 24px; color: var(--green); display: block;">14.820+</strong>
+          <span style="font-size: 11.5px; color: var(--muted);">Khách hàng tin chọn mobi.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- THANH TIẾN ĐỘ 4 BƯỚC -->
+    <div class="tradein-steps-bar">
+      <div class="tradein-step-pill active" id="pill-step-1"><span class="num">1</span> <span>Chọn máy &amp; Dung lượng</span></div>
+      <div class="tradein-step-pill" id="pill-step-2"><span class="num">2</span> <span>Đánh giá ngoại hình</span></div>
+      <div class="tradein-step-pill" id="pill-step-3"><span class="num">3</span> <span>Tình trạng pin &amp; Chức năng</span></div>
+      <div class="tradein-step-pill" id="pill-step-4"><span class="num">4</span> <span>Chọn máy muốn lên đời</span></div>
+    </div>
+
+    <div class="trade-grid-layout">
+      <!-- CỘT TRÁI: WIZARD CÁC BƯỚC THU MUA -->
+      <div>
+
+        <!-- BƯỚC 1: CHỌN MẪU MÁY CỦA BẠN -->
+        <section class="trade-card" id="step-device">
+          <div class="trade-card-header">
+            <h3>Bước 1: Chọn điện thoại bạn đang sử dụng</h3>
+            <p>Chọn hãng và mẫu máy để hệ thống lấy giá sàn tham chiếu mới nhất.</p>
+          </div>
+
+          <div style="margin-bottom: 14px;">
+            <span style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 8px;">THƯƠNG HIỆU:</span>
+            <div class="trade-chip-group" id="trade-brands-chips">
+              <button type="button" class="trade-chip active" data-brand="apple">Apple iPhone</button>
+              <button type="button" class="trade-chip" data-brand="samsung">Samsung Galaxy</button>
+              <button type="button" class="trade-chip" data-brand="xiaomi">Xiaomi / Redmi</button>
+              <button type="button" class="trade-chip" data-brand="oppo">OPPO</button>
+              <button type="button" class="trade-chip" data-brand="google">Google Pixel</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label for="trade-model-select" style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 6px;">MẪU ĐIỆN THOẠI:</label>
+            <select id="trade-model-select" class="input-control" style="font-size: 13.5px; font-weight: 600;">
+              <!-- Render động -->
+            </select>
+          </div>
+
+          <div>
+            <span style="font-size: 12px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 8px;">BỘ NHỚ (DUNG LƯỢNG):</span>
+            <div class="trade-chip-group" id="trade-storage-chips">
+              <button type="button" class="trade-chip" data-storage="64">64 GB</button>
+              <button type="button" class="trade-chip active" data-storage="128">128 GB</button>
+              <button type="button" class="trade-chip" data-storage="256">256 GB</button>
+              <button type="button" class="trade-chip" data-storage="512">512 GB</button>
+              <button type="button" class="trade-chip" data-storage="1024">1 TB</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 2: TÌNH TRẠNG NGOẠI HÌNH -->
+        <section class="trade-card" id="step-cosmetic">
+          <div class="trade-card-header">
+            <h3>Bước 2: Đánh giá độ mới ngoại hình máy</h3>
+            <p>Chọn phân loại sát nhất với tình trạng thực tế của thân máy và màn hình.</p>
+          </div>
+
+          <div class="field-grid-2" style="gap: 12px;" id="cosmetic-options">
+            <div class="cosmetic-card active" data-cosmetic="grade_a" data-factor="1.0">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="font-size: 13.5px; color: var(--text);">Loại 1: Như mới (99%)</strong>
+                <span style="font-size: 11px; font-weight: 700; color: var(--green);">100% Giá sàn</span>
+              </div>
+              <p style="margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
+                Thân máy đẹp keng, không trầy xước, màn hình không ám ố hay điểm chết.
+              </p>
+            </div>
+
+            <div class="cosmetic-card" data-cosmetic="grade_b" data-factor="0.92">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="font-size: 13.5px; color: var(--text);">Loại 2: Xước nhẹ (95%)</strong>
+                <span style="font-size: 11px; font-weight: 700; color: var(--green);">92% Giá sàn</span>
+              </div>
+              <p style="margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
+                Thân máy có vài vết xước phẩy lông mèo khó thấy, màn hình sáng đều.
+              </p>
+            </div>
+
+            <div class="cosmetic-card" data-cosmetic="grade_c" data-factor="0.82">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="font-size: 13.5px; color: var(--text);">Loại 3: Cấn viền (90%)</strong>
+                <span style="font-size: 11px; font-weight: 700; color: var(--green);">82% Giá sàn</span>
+              </div>
+              <p style="margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
+                Viền máy có vết cấn nhẹ hoặc tróc sơn viền, màn hình không nứt vỡ.
+              </p>
+            </div>
+
+            <div class="cosmetic-card" data-cosmetic="grade_d" data-factor="0.70">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <strong style="font-size: 13.5px; color: var(--text);">Loại 4: Trầy nhiều (80%)</strong>
+                <span style="font-size: 11px; font-weight: 700; color: var(--green);">70% Giá sàn</span>
+              </div>
+              <p style="margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
+                Thân máy trầy xước nhiều, lưng xước rõ, máy vẫn hoạt động đủ chức năng.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 3: PIN VÀ LỖI CHỨC NĂNG -->
+        <section class="trade-card" id="step-health">
+          <div class="trade-card-header">
+            <h3>Bước 3: Tình trạng pin &amp; Lỗi chức năng (nếu có)</h3>
+            <p>mobi. hỗ trợ thu mua cả máy chai pin hoặc có lỗi linh kiện với biểu phí rõ ràng.</p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <label for="trade-battery-range" style="font-size: 13px; font-weight: 700;">Dung lượng pin tối đa:</label>
+              <strong id="trade-battery-val" style="font-size: 14px; color: var(--green);">92% (Pin tốt)</strong>
+            </div>
+            <input type="range" id="trade-battery-range" min="60" max="100" value="92" style="width: 100%; accent-color: var(--green);">
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px;">
+              <span>60% (Chai nặng)</span>
+              <span>80% (Tiêu chuẩn bảo hành)</span>
+              <span>100% (Pin hoàn hảo)</span>
+            </div>
+          </div>
+
+          <div>
+            <span style="font-size: 12.5px; font-weight: 700; color: var(--text); display: block; margin-bottom: 8px;">
+              Kiểm tra lỗi chức năng (Chọn nếu máy có lỗi):
+            </span>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px;" id="defects-grid">
+              <label class="defect-item">
+                <input type="checkbox" data-defect="screen" data-percent="25">
+                <div>
+                  <strong>Màn hình ám / sọc nhẹ</strong>
+                  <span style="display:block;font-size:11px;color:var(--muted)">Trừ 25% giá sàn</span>
+                </div>
+              </label>
+
+              <label class="defect-item">
+                <input type="checkbox" data-defect="camera" data-percent="15">
+                <div>
+                  <strong>Camera mờ / đốm bụi</strong>
+                  <span style="display:block;font-size:11px;color:var(--muted)">Trừ 15% giá sàn</span>
+                </div>
+              </label>
+
+              <label class="defect-item">
+                <input type="checkbox" data-defect="speaker" data-percent="8">
+                <div>
+                  <strong>Loa rè / Mic nhỏ</strong>
+                  <span style="display:block;font-size:11px;color:var(--muted)">Trừ 8% giá sàn</span>
+                </div>
+              </label>
+
+              <label class="defect-item">
+                <input type="checkbox" data-defect="faceid" data-percent="20">
+                <div>
+                  <strong>Lỗi Face ID / Vân tay</strong>
+                  <span style="display:block;font-size:11px;color:var(--muted)">Trừ 20% giá sàn</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- BƯỚC 4: CHỌN MẪU MÁY MUỐN LÊN ĐỜI -->
+        <section class="trade-card" id="step-upgrade">
+          <div class="trade-card-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <h3>Bước 4: Chọn mẫu máy bạn muốn lên đời</h3>
+                <p>Nhận ngay trợ giá thêm tới 2.000.000đ khi bù tiền lấy máy mới tại mobi.</p>
+              </div>
+              <span class="badge in-flow" style="background: #fef08a; color: #854d0e; border-color: #fde047;">+ TRỢ GIÁ 1.000.000đ</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;" id="target-upgrade-grid">
+            <!-- Render động từ danh sách máy thật -->
+          </div>
+        </section>
+      </div>
+
+      <!-- CỘT PHẢI: KẾT QUẢ ĐỊNH GIÁ & TIỀN CẦN BÙ (STICKY) -->
+      <aside>
+        <div class="trade-result-sticky">
+          <span style="font-size: 11px; font-weight: 800; color: var(--green); letter-spacing: 0.05em; display: block; margin-bottom: 4px;">KẾT QUẢ ĐỊNH GIÁ TRỰC TUYẾN</span>
+          <h2 id="result-model-name" style="margin: 0 0 6px; font-size: 17px; color: var(--text);">iPhone 13 128GB</h2>
+          <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px;">
+            <strong id="result-tradein-price" style="font-size: 24px; color: var(--green);">8.650.000đ</strong>
+            <span style="font-size: 11px; color: var(--muted);">(Ước tính ±5%)</span>
+          </div>
+
+          <div style="background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 16px;">
+            <div class="breakdown-row">
+              <span style="color: var(--muted);">Giá sàn tham chiếu:</span>
+              <strong id="bd-base-price">9.800.000đ</strong>
+            </div>
+            <div class="breakdown-row">
+              <span style="color: var(--muted);">Hệ số ngoại hình:</span>
+              <span id="bd-cosmetic-factor" style="font-weight: 600;">100% (Loại 1)</span>
+            </div>
+            <div class="breakdown-row">
+              <span style="color: var(--muted);">Tình trạng pin:</span>
+              <span id="bd-battery-adjust" style="font-weight: 600; color: var(--green);">Chuẩn (Không trừ)</span>
+            </div>
+            <div class="breakdown-row">
+              <span style="color: var(--muted);">Khấu trừ lỗi chức năng:</span>
+              <span id="bd-defects-deduct" style="font-weight: 600; color: #b91c1c;">0đ</span>
+            </div>
+            <div class="breakdown-row" style="padding-top: 8px; font-weight: 700; color: var(--green);">
+              <span>Trợ giá lên đời mobi.:</span>
+              <span id="bd-tradein-bonus">+1.000.000đ</span>
+            </div>
+          </div>
+
+          <!-- PHẦN TÍNH TIỀN BÙ LÊN ĐỜI -->
+          <div id="upgrade-calc-box" style="border-top: 2px dashed var(--line); padding-top: 14px; margin-bottom: 18px;">
+            <div style="font-size: 11.5px; color: var(--muted); margin-bottom: 4px;">LÊN ĐỜI MÁY MỚI:</div>
+            <strong id="target-upgrade-name" style="font-size: 13.5px; display: block; margin-bottom: 4px;">iPhone 16 Pro 256GB</strong>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+              <span style="font-size: 12px; color: var(--muted);">Giá bán:</span>
+              <span id="target-upgrade-price" style="font-size: 13px; font-weight: 700;">24.500.000đ</span>
+            </div>
+            <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <span style="display: block; font-size: 11px; color: #065f46; font-weight: 700;">SỐ TIỀN CẦN BÙ THỰC TẾ:</span>
+                <strong id="final-out-of-pocket" style="font-size: 18px; color: #065f46;">14.850.000đ</strong>
+              </div>
+              <span style="font-size: 10.5px; font-weight: 700; color: #047857; background: #fff; padding: 3px 6px; border-radius: 6px;">Tiết kiệm 9.650K</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button type="button" class="button primary" id="btn-submit-tradein" style="width: 100%;">
+              <span>Giữ Suất Trợ Giá &amp; Đặt Lên Đời</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+            <button type="button" class="button secondary" id="btn-chat-tradein" style="width: 100%;">
+              <span>Chat Thẩm Định Với Shop</span>
+            </button>
+          </div>
+
+          <p style="font-size: 11px; color: var(--muted); text-align: center; margin: 12px 0 0; line-height: 1.4;">
+            Báo giá trực tuyến mang tính tham khảo. mobi. cam kết giữ giá trong 7 ngày khi bạn mang máy đến kiểm định.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- POPUP TOAST THÔNG BÁO -->
+  <div class="auth-status" id="trade-toast" role="status" style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:999">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="trade-toast-text">Đã ghi nhận yêu cầu thu cũ đổi mới!</span>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/mock-api/api-mock.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = id => document.getElementById(id);
+
+      // Danh mục giá sàn tham chiếu các đời máy thu mua
+      const TRADE_CATALOG = {
+        apple: [
+          { name: "iPhone 15 Pro Max", base: 19500000 },
+          { name: "iPhone 15 Pro", base: 16500000 },
+          { name: "iPhone 15", base: 12500000 },
+          { name: "iPhone 14 Pro Max", base: 15200000 },
+          { name: "iPhone 14 Pro", base: 13000000 },
+          { name: "iPhone 14", base: 9800000 },
+          { name: "iPhone 13 Pro Max", base: 12200000 },
+          { name: "iPhone 13 Pro", base: 10500000 },
+          { name: "iPhone 13", base: 8500000 },
+          { name: "iPhone 12 Pro Max", base: 9200000 },
+          { name: "iPhone 12", base: 6200000 },
+          { name: "iPhone 11", base: 4500000 }
+        ],
+        samsung: [
+          { name: "Galaxy S24 Ultra", base: 18500000 },
+          { name: "Galaxy S24 Plus / S24", base: 13000000 },
+          { name: "Galaxy S23 Ultra", base: 14500000 },
+          { name: "Galaxy S23", base: 8900000 },
+          { name: "Galaxy Z Fold 5", base: 16000000 },
+          { name: "Galaxy Z Flip 5", base: 9500000 },
+          { name: "Galaxy A55 / A54", base: 4800000 }
+        ],
+        xiaomi: [
+          { name: "Xiaomi 14 / 14 Ultra", base: 12000000 },
+          { name: "Xiaomi 13T Pro", base: 7800000 },
+          { name: "Redmi Note 13 Pro+", base: 4900000 }
+        ],
+        oppo: [
+          { name: "OPPO Find N3 / Flip", base: 14000000 },
+          { name: "OPPO Reno 11 Pro", base: 6800000 },
+          { name: "OPPO Reno 10", base: 4500000 }
+        ],
+        google: [
+          { name: "Google Pixel 8 Pro", base: 11500000 },
+          { name: "Google Pixel 8", base: 8500000 },
+          { name: "Google Pixel 7 Pro", base: 6800000 }
+        ]
+      };
+
+      // Danh mục máy mới lên đời tại mobi.
+      const TARGET_UPGRADES = [
+        { id: "iphone-16-pro", name: "iPhone 16 Pro 256GB (Mới 100%)", price: 24500000, bonus: 1500000, img: "./images/duy/iphone-16-pro.png" },
+        { id: "galaxy-s25-ultra", name: "Galaxy S25 Ultra 256GB (Mới 100%)", price: 26900000, bonus: 2000000, img: "./images/duy/s25-ultra.jpg" },
+        { id: "xiaomi-14t", name: "Xiaomi 14T Pro 5G (Mới 100%)", price: 13990000, bonus: 1000000, img: "./images/duy/xiaomi-14t.png" },
+        { id: "galaxy-s26", name: "Samsung Galaxy S26 5G (Mới 100%)", price: 18900000, bonus: 1200000, img: "./images/duy/s26.jpg" }
+      ];
+
+      // State hiện tại của bộ tính giá
+      let currentBrand = "apple";
+      let currentModel = TRADE_CATALOG.apple[8]; // Default: iPhone 13
+      let currentStorage = 128;
+      let cosmeticFactor = 1.0;
+      let cosmeticLabel = "100% (Loại 1)";
+      let batteryVal = 92;
+      let selectedDefects = new Set();
+      let targetUpgrade = TARGET_UPGRADES[0];
+
+      function formatMoney(amount) {
+        return Math.round(Number(amount || 0)).toLocaleString("vi-VN") + "đ";
+      }
+
+      function populateModels() {
+        const select = $("trade-model-select");
+        const list = TRADE_CATALOG[currentBrand] || [];
+        select.innerHTML = list.map(m => `<option value="${m.name}">${m.name}</option>`).join("");
+        currentModel = list[0];
+      }
+
+      function renderTargetUpgrades() {
+        const grid = $("target-upgrade-grid");
+        grid.innerHTML = TARGET_UPGRADES.map(t => {
+          const isActive = t.id === targetUpgrade.id;
+          return `
+            <div class="cosmetic-card ${isActive ? 'active' : ''}" data-target-id="${t.id}" style="text-align:center;padding:12px 8px">
+              <img src="${t.img}" alt="${t.name}" style="width:54px;height:54px;object-fit:cover;margin:0 auto 8px;border-radius:8px">
+              <strong style="font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)">${t.name}</strong>
+              <span style="font-size:12px;font-weight:700;color:var(--green);display:block;margin:2px 0">${formatMoney(t.price)}</span>
+              <span style="display:inline-block;font-size:10.5px;font-weight:700;color:#047857;background:#ecfdf5;padding:2px 6px;border-radius:4px">Trợ giá +${formatMoney(t.bonus)}</span>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-target-id]").forEach(card => {
+          card.addEventListener("click", () => {
+            const id = card.getAttribute("data-target-id");
+            targetUpgrade = TARGET_UPGRADES.find(t => t.id === id) || TARGET_UPGRADES[0];
+            renderTargetUpgrades();
+            calculateAndRender();
+          });
+        });
+      }
+
+      function calculateAndRender() {
+        // 1. Tính giá cơ sở theo dung lượng
+        let base = currentModel ? currentModel.base : 8000000;
+        if (currentStorage === 256) base += 800000;
+        else if (currentStorage === 512) base += 1600000;
+        else if (currentStorage === 1024) base += 2500000;
+        else if (currentStorage === 64) base -= 500000;
+
+        // 2. Nhân hệ số ngoại hình
+        let estimate = base * cosmeticFactor;
+
+        // 3. Trừ hao pin nếu < 80%
+        let batteryDeduct = 0;
+        let batteryText = "Chuẩn (Không trừ)";
+        if (batteryVal < 80) {
+          batteryDeduct = base * 0.08;
+          batteryText = "-8% (Hỗ trợ thay pin)";
+        } else if (batteryVal < 85) {
+          batteryDeduct = base * 0.04;
+          batteryText = "-4% (Pin hơi yếu)";
+        }
+        estimate -= batteryDeduct;
+
+        // 4. Trừ lỗi chức năng
+        let totalDefectPercent = 0;
+        selectedDefects.forEach(p => { totalDefectPercent += Number(p); });
+        const defectDeduct = base * (totalDefectPercent / 100);
+        estimate -= defectDeduct;
+
+        if (estimate < 1000000) estimate = 1000000;
+
+        // Làm tròn 50.000đ
+        estimate = Math.round(estimate / 50000) * 50000;
+
+        // 5. Cộng trợ giá lên đời
+        const bonus = targetUpgrade.bonus || 1000000;
+        const totalTradeInCredit = estimate + bonus;
+        const finalOutOfPocket = Math.max(0, targetUpgrade.price - totalTradeInCredit);
+
+        // Hiển thị ra giao diện
+        $("result-model-name").textContent = `${currentModel ? currentModel.name : "Điện thoại"} ${currentStorage}GB`;
+        $("result-tradein-price").textContent = formatMoney(estimate);
+        $("bd-base-price").textContent = formatMoney(base);
+        $("bd-cosmetic-factor").textContent = cosmeticLabel;
+        $("bd-battery-adjust").textContent = batteryText;
+        $("bd-defects-deduct").textContent = defectDeduct > 0 ? `-${formatMoney(defectDeduct)}` : "0đ";
+        $("bd-tradein-bonus").textContent = `+${formatMoney(bonus)}`;
+
+        $("target-upgrade-name").textContent = targetUpgrade.name;
+        $("target-upgrade-price").textContent = formatMoney(targetUpgrade.price);
+        $("final-out-of-pocket").textContent = formatMoney(finalOutOfPocket);
+      }
+
+      function bindEvents() {
+        // Đổi Brand
+        document.querySelectorAll("#trade-brands-chips [data-brand]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#trade-brands-chips [data-brand]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentBrand = btn.getAttribute("data-brand");
+            populateModels();
+            calculateAndRender();
+          });
+        });
+
+        // Đổi Model
+        $("trade-model-select").addEventListener("change", (e) => {
+          const list = TRADE_CATALOG[currentBrand] || [];
+          currentModel = list.find(m => m.name === e.target.value) || list[0];
+          calculateAndRender();
+        });
+
+        // Đổi Storage
+        document.querySelectorAll("#trade-storage-chips [data-storage]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#trade-storage-chips [data-storage]").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentStorage = Number(btn.getAttribute("data-storage"));
+            calculateAndRender();
+          });
+        });
+
+        // Đổi Ngoại hình
+        document.querySelectorAll("#cosmetic-options .cosmetic-card").forEach(card => {
+          card.addEventListener("click", () => {
+            document.querySelectorAll("#cosmetic-options .cosmetic-card").forEach(c => c.classList.remove("active"));
+            card.classList.add("active");
+            cosmeticFactor = parseFloat(card.getAttribute("data-factor"));
+            cosmeticLabel = `${Math.round(cosmeticFactor * 100)}% (${card.querySelector('strong').textContent.split(':')[0]})`;
+            calculateAndRender();
+          });
+        });
+
+        // Đổi Pin range
+        $("trade-battery-range").addEventListener("input", (e) => {
+          batteryVal = Number(e.target.value);
+          const quality = batteryVal >= 90 ? "Pin hoàn hảo" : (batteryVal >= 80 ? "Pin tốt" : "Pin chai cần thay");
+          $("trade-battery-val").textContent = `${batteryVal}% (${quality})`;
+          calculateAndRender();
+        });
+
+        // Checkbox lỗi
+        document.querySelectorAll("#defects-grid input[type='checkbox']").forEach(cb => {
+          cb.addEventListener("change", () => {
+            cb.closest('.defect-item').classList.toggle('active', cb.checked);
+            selectedDefects.clear();
+            document.querySelectorAll("#defects-grid input[type='checkbox']:checked").forEach(c => {
+              selectedDefects.add(c.getAttribute('data-percent'));
+            });
+            calculateAndRender();
+          });
+        });
+
+        // Nút đặt lịch lên đời
+        $("btn-submit-tradein").addEventListener("click", () => {
+          const toast = $("trade-toast");
+          $("trade-toast-text").textContent = `Đã lưu hồ sơ định giá! Mã ưu đãi Trade-in TRADE-${Math.floor(1000 + Math.random() * 9000)} đã được thêm vào ví của bạn.`;
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 3500);
+        });
+
+        // Nút chat với Shop
+        $("btn-chat-tradein").addEventListener("click", () => {
+          const modelStr = `${currentModel ? currentModel.name : "Điện thoại"} ${currentStorage}GB (Ngoại hình: ${cosmeticLabel}, Pin: ${batteryVal}%)`;
+          if (typeof window.openMobiShopChat === "function") {
+            window.openMobiShopChat("SHOP-Q5", `Chào shop, mình muốn thu cũ đổi mới chiếc ${modelStr} để lên đời ${targetUpgrade.name}. Shop tư vấn giúp mình nhé!`, false);
+          } else {
+            window.location.href = `shop.html?tradein=${encodeURIComponent(modelStr)}`;
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        populateModels();
+        renderTargetUpgrades();
+        bindEvents();
+        calculateAndRender();
+      });
+    })();
+  </script>
+</body>
+
+</html>

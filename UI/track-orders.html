@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theo dõi đơn hàng — mobi.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-main">
+    <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+      <span class="brand-symbol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+          <line x1="10" y1="19" x2="14" y2="19"></line>
+        </svg>
+      </span>
+      mobi<span class="brand-dot">.</span>
+    </a>
+    <div class="nav-spacer"></div>
+    <div class="header-icons">
+      <a href="profile.html" class="icon-link" aria-label="Tài khoản">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+        <span id="header-user-name">Tài khoản</span>
+      </a>
+      <a href="cart.html" class="icon-link" aria-label="Giỏ hàng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-count" id="header-cart-count">0</span>
+      </a>
+    </div>
+  </div>
+    <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html">Khám phá</a>
+      <a href="shop.html">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html" class="active">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+<main class="container page-space">
+  <nav class="breadcrumbs" aria-label="Đường dẫn">
+    <a href="index.html">Trang chủ</a>
+    <span>/</span>
+    <a href="profile.html">Tài khoản</a>
+    <span>/</span>
+    <span id="breadcrumb-order-id">Theo dõi đơn hàng</span>
+  </nav>
+
+  <!-- Card Header + Timeline ngang 4 mốc -->
+  <section class="track-header-card" aria-label="Tiến độ đơn hàng">
+    <div class="track-top-bar">
+      <div>
+        <div class="track-order-title">
+          <h1 id="order-id-heading">#MOBI-84920</h1>
+          <span id="order-status-badge"></span>
+        </div>
+        <div class="track-meta-sub">
+          <span>Ngày đặt: <strong id="order-date">—</strong></span>
+          <span>·</span>
+          <span>Phương thức: <strong id="order-method">—</strong></span>
+          <span>·</span>
+          <span>Mã vận đơn: <strong id="order-tracking-code">—</strong></span>
+        </div>
+      </div>
+
+      <div>
+        <!-- Ô tra cứu nhanh các mã đơn mẫu -->
+        <form class="track-search-inline" id="lookup-form">
+          <input type="text" id="lookup-input" placeholder="Nhập mã đơn (VD: MOBI-73105)" aria-label="Tra cứu mã đơn hàng">
+          <button type="submit">Tra cứu</button>
+        </form>
+        <div class="quick-order-chips" style="font-size:12px;color:var(--muted)">
+          <span>Định dạng mã: <strong>#MOBI-xxxxx</strong> (được gửi trong email &amp; mục Đơn hàng của tôi)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline ngang 4 mốc: Đã đặt đơn -> Shop đã duyệt -> Đang giao hàng -> Hoàn thành -->
+    <div class="track-timeline" id="track-timeline"></div>
+  </section>
+
+  <!-- BẢNG ĐIỀU KHIỂN QUẢN LÝ ĐƠN HÀNG DÀNH CHO SELLER & ADMIN -->
+  <section class="seller-track-control-card" id="seller-action-panel" style="display:none" aria-label="Bảng thao tác của Seller"></section>
+
+  <!-- 2 Card thông tin bên dưới Timeline -->
+  <div class="track-lower-grid">
+
+    <!-- Cột trái: Card Thông tin giao hàng & Nhật ký hành trình -->
+    <section class="profile-card">
+      <div class="profile-card-header" style="margin-bottom:16px">
+        <div>
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Thông tin giao hàng
+          </h2>
+        </div>
+      </div>
+
+      <div class="info-kv-list">
+        <div class="info-kv-row">
+          <span>Người nhận</span>
+          <strong id="ship-customer">—</strong>
+        </div>
+        <div class="info-kv-row">
+          <span>Số điện thoại</span>
+          <strong id="ship-phone">—</strong>
+        </div>
+        <div class="info-kv-row">
+          <span>Địa chỉ nhận hàng</span>
+          <strong id="ship-address">—</strong>
+        </div>
+        <div class="info-kv-row">
+          <span>Đơn vị vận chuyển</span>
+          <strong id="ship-carrier">—</strong>
+        </div>
+        <div class="info-kv-row">
+          <span>Ghi chú giao hàng</span>
+          <strong id="ship-note">—</strong>
+        </div>
+      </div>
+
+      <div class="activity-log-list" id="activity-log-list">
+        <!-- Lịch sử hành trình chi tiết -->
+      </div>
+    </section>
+
+    <!-- Cột phải: Card Chi tiết sản phẩm & Tổng tiền -->
+    <section class="profile-card">
+      <div class="profile-card-header" style="margin-bottom:16px">
+        <div>
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+              <line x1="10" y1="19" x2="14" y2="19"></line>
+            </svg>
+            Chi tiết sản phẩm & Tổng tiền
+          </h2>
+        </div>
+      </div>
+
+      <div class="order-mini-list" id="track-items-list" style="max-height:none;margin-bottom:18px"></div>
+
+      <div class="summary-rows">
+        <div><span>Tạm tính</span><span id="track-subtotal">0đ</span></div>
+        <div><span>Giảm giá voucher</span><span class="discount" id="track-discount">-0đ</span></div>
+        <div><span>Phí vận chuyển</span><span class="free" id="track-shipping-fee">Miễn phí</span></div>
+      </div>
+
+      <div class="summary-total">
+        <span>Tổng thanh toán</span>
+        <strong id="track-total">0đ</strong>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="profile.html" class="button secondary" style="flex:1">← Lịch sử đơn hàng</a>
+        <a href="index.html" class="button primary" style="flex:1">Tiếp tục mua sắm</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="./js/api.js"></script>
+<script src="./js/mock-api/api-mock.js"></script>
+<script src="./js/pages/track-order.js"></script>
+</body>
+</html>

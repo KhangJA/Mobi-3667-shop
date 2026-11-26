@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bảo Hành &amp; Tiêu Chuẩn Kiểm Định 18 Bước · mobi.</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .support-hero {
+      background: linear-gradient(135deg, var(--forest-dark, #163628) 0%, var(--green, #235d45) 100%);
+      color: #fff;
+      padding: 48px 0 56px;
+      margin-bottom: 32px;
+      border-radius: 2px 2px;
+    }
+
+    .support-hero h1 {
+      font-size: 2.2rem;
+      margin: 0 0 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .support-hero p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.05rem;
+      max-width: 680px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .support-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .metric-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #fff;
+    }
+
+    .metric-value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 4px;
+    }
+
+    .warranty-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .warranty-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .warranty-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green);
+      background: var(--sage);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .warranty-card h3 {
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .warranty-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.15s ease;
+    }
+
+    .step-item:hover {
+      border-color: var(--green);
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--sage);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .step-content p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .faq-accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      background: #fbfdfc;
+    }
+
+    .faq-answer {
+      padding: 0 20px 16px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+      display: none;
+      border-top: 1px dashed var(--line);
+      margin-top: -4px;
+      padding-top: 14px;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    .faq-item.active .faq-toggle-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-toggle-icon {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .imei-lookup-box {
+      background: var(--sage);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+        <span class="brand-symbol">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <line x1="10" y1="19" x2="14" y2="19"></line>
+          </svg>
+        </span>
+        mobi<span class="brand-dot">.</span>
+      </a>
+      <span class="brand-tagline">ĐIỆN THOẠI<br>ĐÚNG NHU CẦU</span>
+
+      <form action="/san-pham" class="header-search" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="global-search" name="q" placeholder="Tìm sản phẩm, chính sách, tra cứu IMEI..." maxlength="100">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 12h16M14 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="header-actions" style="display: inline-block;">
+        <a href="cart.html" class="action-btn cart-btn" aria-label="Giỏ hàng">
+          <span class="action-btn-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="badge" id="cart-count">0</span>
+          </span>
+          <span class="action-label">Giỏ hàng</span>
+        </a>
+
+        <div id="user-nav-slot">
+          <a href="login.html" class="action-btn">
+            <span class="action-btn-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="action-label">Tài khoản</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html">Khám phá</a>
+      <a href="shop.html">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html" class="active">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+  <section class="support-hero">
+    <div class="container">
+      <div style="max-width: 800px;">
+        <span
+          style="display:inline-flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; background:rgba(255,255,255,0.18); padding:5px 12px; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Cam kết dịch vụ chuẩn mực
+        </span>
+        <h1 style="color: white;">Bảo Hành &amp; Tiêu Chuẩn Kiểm Định</h1>
+        <p>100% điện thoại tại mobi. đều trải qua quy trình kiểm định nghiêm ngặt 18 bước phần cứng &amp; phần mềm. Đảm
+          bảo máy zin chuẩn chỉ, không dính tài khoản ẩn, bảo hành trọn diện 12 tháng.</p>
+
+        <div class="support-metrics">
+          <div class="metric-card">
+            <div class="metric-value">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              30 Ngày
+            </div>
+            <div class="metric-label">1-đổi-1 miễn phí nếu lỗi nhà sản xuất</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              12 Tháng
+            </div>
+            <div class="metric-label">Bảo hành toàn diện cả nguồn &amp; màn hình</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              18 Bước
+            </div>
+            <div class="metric-label">Quy trình thẩm định máy chuẩn kỹ thuật</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Tra cứu bảo hành điện tử nhanh -->
+    <div class="imei-lookup-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <h2 style="margin:0 0 6px; font-size:1.3rem;">Tra cứu Bảo Hành Điện Tử &amp; Hồ Sơ Máy</h2>
+          <p style="margin:0; font-size:0.9rem; color:var(--muted);">Nhập số IMEI (15 số) hoặc Mã đơn hàng (#MOBI-xxxxx)
+            để kiểm tra thời hạn bảo hành còn lại</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; width:100%; max-width:490px;">
+          <div style="display:flex; gap:10px; width:100%;">
+            <input type="text" id="imei-input" placeholder="Ví dụ: 356891094829102 hoặc #MOBI-35725"
+              onkeydown="if(event.key==='Enter') lookupWarranty()"
+              style="flex:1; padding:10px 14px; border:1px solid var(--line); border-radius:10px; font-size:0.9rem;">
+            <button class="btn btn-primary" onclick="lookupWarranty()" style="white-space:nowrap; padding:10px 18px;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                style="vertical-align:middle; margin-right:4px;">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Tra cứu
+            </button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:0.8rem; color:var(--muted);">
+            <span>Thử nhanh:</span>
+            <button type="button" class="test-chip" onclick="fillAndLookup('356891094829102')" style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 9px; font-size:0.78rem; cursor:pointer; color:#15803d; font-weight:600;">IMEI Còn hạn</button>
+            <button type="button" class="test-chip" onclick="fillAndLookup('#MOBI-35725')" style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 9px; font-size:0.78rem; cursor:pointer; color:#15803d; font-weight:600;">#MOBI-35725</button>
+            <button type="button" class="test-chip" onclick="fillAndLookup('352849102847591')" style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 9px; font-size:0.78rem; cursor:pointer; color:#b45309; font-weight:600;">IMEI Hết hạn</button>
+            <button type="button" class="test-chip" onclick="fillAndLookup('#MOBI-10024')" style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 9px; font-size:0.78rem; cursor:pointer; color:#b45309; font-weight:600;">#MOBI-10024</button>
+            <button type="button" class="test-chip" onclick="fillAndLookup('#M')" style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:3px 9px; font-size:0.78rem; cursor:pointer; color:#b91c1c; font-weight:600;">Mã "#M" lỗi</button>
+          </div>
+        </div>
+      </div>
+      <div id="lookup-result"
+        style="display:none; margin-top:20px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px;">
+      </div>
+    </div>
+
+    <!-- 3 Cột Chính Sách Bảo Hành -->
+    <h2 style="font-size:1.4rem; margin-bottom:16px;">Chính Sách Hậu Mãi &amp; Quyền Lợi Khách Hàng</h2>
+    <div class="warranty-cards-grid">
+      <div class="warranty-card">
+        <span class="warranty-card-badge">Đổi mới linh hoạt</span>
+        <h3>1-Đổi-1 Trong 30 Ngày</h3>
+        <p>Bất kỳ lỗi phát sinh từ phần cứng (mainboard, camera, nguồn, micro, sóng) do nhà sản xuất sẽ được đổi ngay
+          máy tương đương hoặc nâng cấp model khác hoàn toàn miễn phí.</p>
+      </div>
+
+      <div class="warranty-card">
+        <span class="warranty-card-badge">Toàn diện 12 tháng</span>
+        <h3>Bảo Hành Cả Nguồn &amp; Màn Hình</h3>
+        <p>Không như các cửa hàng khác loại trừ linh kiện đắt tiền, mobi. bảo hành toàn bộ gồm cả cảm ứng, nguồn,
+          camera, Face ID/vân tay và pin tụt chai bất thường.</p>
+      </div>
+
+      <div class="warranty-card">
+        <span class="warranty-card-badge">Trọn đời phần mềm</span>
+        <h3>Hỗ Trợ Trọn Đời Máy</h3>
+        <p>Miễn phí cài đặt phần mềm, fix lỗi hệ thống, vệ sinh máy và dán lại cường lực trọn đời. Cam kết không dính
+          máy khóa mạng (lock) hay máy bị khóa quản lý từ xa (MDM).</p>
+      </div>
+    </div>
+
+    <!-- Tiêu Chuẩn Kiểm Định 18 Bước -->
+    <div
+      style="background:var(--bg); border:1px solid var(--line); border-radius:20px; padding:28px; margin-bottom:40px;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:8px;">
+        <h2 style="font-size:1.4rem; margin:0;">Tiêu Chuẩn Kiểm Định 18 Bước Tại mobi.</h2>
+        <span style="font-size:0.85rem; color:var(--muted);">Quy trình kiểm tra khắt khe trước khi xuất xưởng giao đến
+          tay khách hàng</span>
+      </div>
+
+      <div class="step-grid">
+        <div class="step-item">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Ngoại quan &amp; Khung vỏ</h4>
+            <p>Kiểm tra độ cấn móp, trầy xước, độ phẳng của sườn kim loại và ron kính lưng.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Màn hình &amp; TrueTone</h4>
+            <p>Kiểm tra điểm chết pixel, độ phủ màu, tần số quét 120Hz và tính năng TrueTone zin.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Cảm ứng đa điểm</h4>
+            <p>Vẽ lưới toàn màn hình kiểm tra điểm chết cảm ứng, nhận diện 10 ngón tay mượt mà.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h4>Camera &amp; Chống rung OIS</h4>
+            <p>Chụp đủ các tiêu cự (UltraWide, Wide, Tele), kiểm tra chống rung quang học OIS và lấy nét.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h4>Thấu kính Camera</h4>
+            <p>Soi kính lúp kiểm tra không có hạt bụi lọt vào trong thấu kính làm mờ ảnh chụp.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">06</div>
+          <div class="step-content">
+            <h4>Mainboard &amp; CPU/GPU</h4>
+            <p>Chạy Geekbench stress test 15 phút, nhiệt độ ổn định, không sụt nguồn hoặc reset ngẫu nhiên.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">07</div>
+          <div class="step-content">
+            <h4>Dung lượng Pin Thực Tế</h4>
+            <p>Đo dung lượng thực tế qua cổng kỹ thuật, đảm bảo độ chai pin &lt; 15% (Health &gt;= 85%).</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">08</div>
+          <div class="step-content">
+            <h4>Cổng sạc &amp; Sạc nhanh PD</h4>
+            <p>Kiểm tra chân sạc Type-C / Lightning, nhận sạc nhanh công suất tối đa và sạc ngược không dây.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">09</div>
+          <div class="step-content">
+            <h4>Face ID / Vân tay dưới màn</h4>
+            <p>Nhận diện khuôn mặt 3D Face ID hoặc vân tay siêu âm hoạt động tức thì trong mọi điều kiện.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">10</div>
+          <div class="step-content">
+            <h4>Loa Kép Stereo</h4>
+            <p>Test dải tần âm thanh trầm bổng hai loa trên &amp; dưới, không rè âm lượng tối đa 100%.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">11</div>
+          <div class="step-content">
+            <h4>Hệ thống 3 Micro lọc ồn</h4>
+            <p>Ghi âm mic thoại dưới, mic quay phim sau và mic lọc ồn trên đỉnh máy khi gọi video.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">12</div>
+          <div class="step-content">
+            <h4>Sóng 5G &amp; Cuộc gọi VoLTE</h4>
+            <p>Thử nghiệm 2 SIM vật lý / eSIM, sóng mạng 5G NR bắt nhanh và cuộc gọi trong trẻo.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">13</div>
+          <div class="step-content">
+            <h4>Wi-Fi 6E &amp; Bluetooth 5.3</h4>
+            <p>Đo băng thông Wi-Fi 5GHz/6GHz tối đa, kết nối tai nghe không dây không trễ giật tín hiệu.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">14</div>
+          <div class="step-content">
+            <h4>NFC &amp; Apple Pay / Google Pay</h4>
+            <p>Quét thẻ thanh toán chạm không tiếp xúc và kết nối phụ kiện thông minh chuẩn xác.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">15</div>
+          <div class="step-content">
+            <h4>Cảm biến Tiệm cận &amp; La bàn</h4>
+            <p>Tắt màn hình khi áp tai nghe máy, định vị GPS vệ tinh sai số dưới 3 mét.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">16</div>
+          <div class="step-content">
+            <h4>Kiểm tra Ron Kháng Nước</h4>
+            <p>Đo áp suất Barometer trong khoang máy, đảm bảo ron cao su niêm phong còn áp suất zin.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">17</div>
+          <div class="step-content">
+            <h4>Tài khoản iCloud &amp; Knox Clean</h4>
+            <p>Khôi phục cài đặt gốc, kích hoạt sạch sẽ không dính tài khoản ẩn hay cấm cước nhà mạng.</p>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <div class="step-num">18</div>
+          <div class="step-content">
+            <h4>Dán tem &amp; Đóng gói Tiêu Chuẩn</h4>
+            <p>Vệ sinh cồn diệt khuẩn 90 độ, dán tem bảo hành niêm phong ốc và đóng hộp chống sốc chuyên dụng.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Câu Hỏi Thường Gặp (FAQ) -->
+    <h2 style="font-size:1.4rem; margin-bottom:16px;">Câu Hỏi Thường Gặp (FAQ)</h2>
+    <div class="faq-accordion">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Thời gian xử lý bảo hành khi máy gặp sự cố là bao lâu?</span>
+          <svg class="faq-toggle-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          mobi. cam kết xử lý bảo hành tối đa trong <strong>48 giờ làm việc</strong>. Trong 30 ngày đầu, máy lỗi phần
+          cứng sẽ được đổi ngay máy khác tại cửa hàng. Nếu máy cần lưu lại kiểm tra kỹ thuật trên 48 giờ, mobi. sẽ cấp
+          miễn phí một máy tương đương để quý khách sử dụng tạm thời.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Sự khác biệt giữa máy Like New 99% và máy Mới 100% tại mobi.?</span>
+          <svg class="faq-toggle-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          Máy Mới 100% là sản phẩm nguyên hộp chưa kích hoạt (Active) hoặc bảo hành chính hãng. Máy Like New 99% là máy
+          đã qua sử dụng lướt, ngoại hình đẹp như mới không cấn móp, linh kiện nguyên bản 100% và đã vượt qua đủ 18 bước
+          kiểm định kỹ thuật kèm bảo hành 12 tháng tại mobi.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>mobi. có hỗ trợ gửi bảo hành từ xa qua chuyển phát nhanh không?</span>
+          <svg class="faq-toggle-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          Có. Khách hàng ở các tỉnh thành ngoài TP.HCM có thể gửi máy về các chi nhánh của mobi. thông qua Viettel Post
+          hoặc GHN. mobi. sẽ hỗ trợ <strong>100% chi phí vận chuyển 2 chiều</strong> cho mọi trường hợp sản phẩm còn
+          trong thời hạn bảo hành.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Tôi muốn đổi sang dòng máy khác sau khi mua có được không?</span>
+          <svg class="faq-toggle-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-answer">
+          Hoàn toàn được. Trong vòng 15 ngày đầu tiên kể từ ngày nhận hàng, nếu quý khách muốn đổi sang màu khác hoặc
+          nâng cấp lên model cao cấp hơn, mobi. hỗ trợ thu đổi theo giá bán hiện tại và chỉ tính phần chênh lệch mà
+          không mất phí phạt.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4 class="brand">mobi.</h4>
+        <p class="muted">Hệ thống phân phối điện thoại chính hãng và máy kiểm định 18 bước uy tín hàng đầu.</p>
+      </div>
+      <div>
+        <h4>Hệ Thống Gian Hàng</h4>
+        <p class="muted">CN Quận 5: 227 Nguyễn Văn Cừ, Q.5, TP.HCM</p>
+        <p class="muted">CN Quận 1: 120 Trần Hưng Đạo, Q.1, TP.HCM</p>
+        <p class="muted">CN Thủ Đức: 45 Võ Văn Ngân, TP.Thủ Đức</p>
+        <p class="muted">CN Tân Bình: 382 Cộng Hòa, Q.Tân Bình</p>
+      </div>
+      <div>
+        <h4>Dịch Vụ</h4>
+        <p><a href="trade-in.html">Thu cũ đổi mới</a></p>
+        <p><a href="vouchers.html">Kho Voucher &amp; Ưu đãi</a></p>
+        <p><a href="compare.html">So sánh điện thoại</a></p>
+        <p><a href="support.html">Quy trình kiểm định 18 bước</a></p>
+      </div>
+      <div>
+        <h4>Hỗ Trợ &amp; Liên Hệ</h4>
+        <p class="muted">Hotline kỹ thuật: 1900 6868</p>
+        <p class="muted">Email: support@mobi.example</p>
+        <p class="muted">Giờ làm việc: 08:30 - 21:30 (Cả CN &amp; Lễ)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/mock-api/api-mock.js"></script>
+  <script>
+    function toggleFaq(el) {
+      const parent = el.closest('.faq-item');
+      parent.classList.toggle('active');
+    }
+
+    function fillAndLookup(code) {
+      const input = document.getElementById('imei-input');
+      if (input) {
+        input.value = code;
+        lookupWarranty();
+      }
+    }
+
+    async function lookupWarranty() {
+      const input = document.getElementById('imei-input');
+      const val = (input ? input.value : '').trim();
+      const res = document.getElementById('lookup-result');
+      if (!res) return;
+
+      if (!val) {
+        res.style.display = 'block';
+        res.innerHTML = `
+          <div style="display:flex; align-items:center; gap:12px; background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 18px; color:#991b1b;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">Vui lòng nhập mã tra cứu!</div>
+              <div style="font-size:0.85rem; margin-top:2px;">Nhập 15 số IMEI của điện thoại hoặc Mã đơn hàng dạng <strong>#MOBI-xxxxx</strong>.</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      res.style.display = 'block';
+      res.innerHTML = `
+        <div style="display:flex; align-items:center; gap:12px; padding:16px; color:var(--muted); font-size:0.9rem;">
+          <svg style="animation:spin 1s linear infinite;" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="2" x2="12" y2="6"></line>
+            <line x1="12" y1="18" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+            <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="6" y2="12"></line>
+            <line x1="18" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+            <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+          </svg>
+          <div>Đang kết nối hệ thống mobi. Cloud để tra cứu hồ sơ bảo hành...</div>
+        </div>
+      `;
+
+      try {
+        let result = null;
+        if (typeof MobiAPI !== 'undefined' && MobiAPI.warranty && typeof MobiAPI.warranty.lookup === 'function') {
+          result = await MobiAPI.warranty.lookup(val);
+        } else {
+          const apiBase = window.MOBI_API_BASE_URL || (window.location.port === '5000' ? `${window.location.origin}/api/v1` : 'http://localhost:5000/api/v1');
+          const response = await fetch(`${apiBase}/warranty/lookup?query=${encodeURIComponent(val)}`);
+          result = await response.json();
+        }
+
+        // Case 1: INVALID CODE (like "#M" or malformed)
+        if (!result.success && result.status === 'INVALID') {
+          res.innerHTML = `
+            <div style="border:1px solid #fecaca; background:#fff5f5; border-radius:12px; padding:18px;">
+              <div style="display:flex; align-items:flex-start; gap:12px;">
+                <div style="width:38px; height:38px; border-radius:50%; background:#fee2e2; color:#dc2626; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="15" y1="9" x2="9" y2="15"></line>
+                    <line x1="9" y1="9" x2="15" y2="15"></line>
+                  </svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-weight:700; color:#b91c1c; font-size:1.05rem; margin-bottom:4px;">Mã tra cứu không hợp lệ</div>
+                  <div style="font-size:0.9rem; color:#7f1d1d; line-height:1.5;">${result.message || 'Mã tra cứu không đúng định dạng.'}</div>
+                  <div style="margin-top:10px; padding:10px 14px; background:#fff; border-radius:8px; border:1px dashed #fca5a5; font-size:0.85rem; color:#991b1b;">
+                    <strong>💡 Hướng dẫn kiểm tra mã chính xác:</strong>
+                    <div style="margin-top:4px;">• <strong>Số IMEI (15 số):</strong> Bấm <code>*#06#</code> trên bàn phím gọi điện thoại, hoặc xem ở mặt lưng vỏ hộp máy.</div>
+                    <div style="margin-top:3px;">• <strong>Mã đơn hàng:</strong> Dạng <code>#MOBI-xxxxx</code> (xem trong mục Đơn hàng tại <a href="profile.html" style="color:#b91c1c; font-weight:600; text-decoration:underline;">Tài khoản của tôi</a>).</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Case 2: NOT FOUND
+        if (!result.success || result.status === 'NOT_FOUND') {
+          res.innerHTML = `
+            <div style="border:1px solid #fed7aa; background:#fffaf5; border-radius:12px; padding:18px;">
+              <div style="display:flex; align-items:flex-start; gap:12px;">
+                <div style="width:38px; height:38px; border-radius:50%; background:#ffedd5; color:#ea580c; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-weight:700; color:#c2410c; font-size:1.05rem; margin-bottom:4px;">Không tìm thấy hồ sơ thiết bị</div>
+                  <div style="font-size:0.9rem; color:#9a3412; line-height:1.5;">${result.message || 'Không tìm thấy hồ sơ bảo hành cho mã này.'}</div>
+                  <div style="margin-top:10px; font-size:0.85rem; color:#7c2d12;">
+                    Nếu quý khách vừa nhận máy trong vòng 24h, hệ thống bảo hành điện tử có thể đang trong tiến trình đồng bộ. Vui lòng thử lại sau hoặc liên hệ Hotline hỗ trợ <strong>1900 6868</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const data = result.data || {};
+
+        // Case 3: EXPIRED WARRANTY
+        if (result.status === 'EXPIRED') {
+          res.innerHTML = `
+            <div style="border:1px solid #fcd34d; background:#fffdf5; border-radius:14px; padding:18px;">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+                <div style="width:40px; height:40px; border-radius:50%; background:#fef3c7; color:#d97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-weight:700; color:#92400e; font-size:1.1rem;">Hồ sơ máy: ĐÃ HẾT HẠN BẢO HÀNH CHÍNH THỨC</div>
+                  <div style="font-size:0.88rem; color:#b45309;">
+                    Mã tra cứu: <strong>${data.code || val.toUpperCase()}</strong> • Trạng thái: <span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:12px; font-weight:700; font-size:0.8rem;">Đã hết hạn (${data.daysOverdue || 0} ngày trước)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:#ffffff; border:1px solid #fde68a; border-radius:10px; padding:14px; font-size:0.9rem; line-height:1.7; color:#1f2937; margin-bottom:14px;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:8px;">
+                  <div>• <strong>Sản phẩm:</strong> <span style="color:#111827; font-weight:600;">${data.productName}</span></div>
+                  <div>• <strong>Phiên bản:</strong> ${data.color} - ${data.storage} (${data.condition})</div>
+                  <div>• <strong>Ngày kích hoạt / Mua:</strong> ${data.purchaseDate}</div>
+                  <div>• <strong>Ngày hết hạn:</strong> <span style="color:#dc2626; font-weight:700;">${data.warrantyEndDate}</span> (Quá hạn ${data.daysOverdue} ngày)</div>
+                  <div>• <strong>Gói bảo hành ban đầu:</strong> ${data.warrantyType}</div>
+                  <div>• <strong>Tình trạng pin:</strong> ${data.batteryHealth}</div>
+                </div>
+              </div>
+
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:12px 16px; font-size:0.86rem; color:#166534; line-height:1.6;">
+                <div style="font-weight:700; display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                  Chính sách Hậu Mãi Trọn Đời mobi. Care vẫn áp dụng:
+                </div>
+                <div>• Miễn phí 100% dịch vụ vệ sinh máy, dán cường lực và hỗ trợ phần mềm/fix lỗi trọn đời tại mọi chi nhánh.</div>
+                <div>• Hỗ trợ <strong>giảm ngay 15%</strong> chi phí sửa chữa, thay thế linh kiện chính hãng nếu máy phát sinh sự cố.</div>
+                <div>• Hỗ trợ chương trình <strong>Thu Cũ Đổi Mới (Trade-in)</strong> trợ giá thêm đến 10% khi quý khách nâng cấp lên đời máy mới.</div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // Case 4: ACTIVE WARRANTY (Còn hạn bảo hành)
+        res.innerHTML = `
+          <div style="border:1px solid #bbf7d0; background:#f0fdf4; border-radius:14px; padding:18px;">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+              <div style="width:40px; height:40px; border-radius:50%; background:#dcfce7; color:#15803d; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; flex-shrink:0;">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+              </div>
+              <div>
+                <div style="font-weight:700; color:#14532d; font-size:1.15rem;">Thiết bị hợp lệ: CÒN HẠN BẢO HÀNH CHÍNH HÃNG</div>
+                <div style="font-size:0.88rem; color:#166534;">
+                  Mã tra cứu: <strong>${data.code || val.toUpperCase()}</strong> • Trạng thái: <span style="background:#bbf7d0; color:#14532d; padding:2px 8px; border-radius:12px; font-weight:700; font-size:0.8rem;">Còn hiệu lực (${data.daysRemaining} ngày)</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:#ffffff; border:1px solid #dcfce7; border-radius:10px; padding:16px; font-size:0.9rem; line-height:1.75; color:#1f2937;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px;">
+                <div>• <strong>Tên thiết bị:</strong> <span style="color:#0f172a; font-weight:700;">${data.productName}</span></div>
+                <div>• <strong>Phiên bản:</strong> ${data.color} - ${data.storage} (${data.condition})</div>
+                <div>• <strong>Thời hạn bảo hành:</strong> <span style="color:#15803d; font-weight:700;">Đến ngày ${data.warrantyEndDate} (Còn ${data.daysRemaining} ngày)</span></div>
+                <div>• <strong>Ngày kích hoạt / Mua:</strong> ${data.purchaseDate}</div>
+                <div>• <strong>Gói dịch vụ:</strong> ${data.warrantyType} (1-đổi-1 trong ${data.returnPeriodDays} ngày đầu)</div>
+                <div>• <strong>Trạng thái kiểm định:</strong> <span style="color:#15803d; font-weight:600;">${data.inspectionStatus}</span></div>
+                <div>• <strong>Sức khỏe Pin:</strong> ${data.batteryHealth}</div>
+                <div>• <strong>Chủ sở hữu:</strong> ${data.customerName} (${data.customerPhone})</div>
+              </div>
+              <div style="margin-top:12px; padding-top:10px; border-top:1px solid #e2e8f0; font-size:0.85rem; color:#475569;">
+                📍 <strong>Trung tâm tiếp nhận bảo hành:</strong> ${data.serviceCenters} (Hotline kỹ thuật: 1900 6868).
+              </div>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        res.innerHTML = `
+          <div style="border:1px solid #fecaca; background:#fff5f5; border-radius:12px; padding:16px; color:#991b1b;">
+            <div style="font-weight:700; margin-bottom:4px;">Không thể kết nối đến máy chủ tra cứu</div>
+            <div style="font-size:0.88rem;">${err.message || 'Vui lòng kiểm tra lại kết nối mạng hoặc thử lại sau.'}</div>
+          </div>
+        `;
+      }
+    }
+
+    // Update cart count & user state an toan
+    document.addEventListener('DOMContentLoaded', function () {
+      let count = 0;
+      try {
+        const local = JSON.parse(localStorage.getItem('mobi_cart') || localStorage.getItem('cart') || '[]');
+        if (Array.isArray(local)) {
+          count = local.reduce((sum, item) => sum + (Number(item.qty || item.quantity) || 1), 0);
+        }
+      } catch (e) {}
+      const countEl = document.getElementById('cart-count');
+      if (countEl) countEl.textContent = count;
+
+      let user = null;
+      try {
+        user = (typeof UserAPI !== 'undefined' && UserAPI.getCurrent()) || (typeof AuthAPI !== 'undefined' && AuthAPI.getCurrentUser()) || JSON.parse(localStorage.getItem('mobi_user') || 'null');
+      } catch (e) {}
+
+      const slot = document.getElementById('user-nav-slot');
+      if (slot && user && (user.name || user.email)) {
+        slot.innerHTML = `
+          <a href="profile.html" class="action-btn">
+            <span class="action-btn-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <span class="action-label">${user.name || 'Tài khoản'}</span>
+          </a>
+        `;
+      }
+    });
+  </script>
+</body>
+
+</html>

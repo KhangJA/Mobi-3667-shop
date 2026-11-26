@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>
+  // Chặn truy cập trang đăng ký nếu người dùng ĐANG ĐĂNG NHẬP
+  (function checkAlreadyLoggedIn() {
+    try {
+      const raw = localStorage.getItem("mobi_user");
+      const isLoggedOut = localStorage.getItem("mobi_logged_out") === "true";
+      if (raw && !isLoggedOut) {
+        const user = JSON.parse(raw);
+        if (user && user.email) {
+          const target = user.role === "admin" ? "admin/dashboard.html" : (user.role === "seller" ? "seller/dashboard.html" : "profile.html");
+          document.documentElement.style.display = "none";
+          window.location.replace(target);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đăng ký tài khoản — mobi.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="membership-page">
+
+  <!-- Top Navigation Bar -->
+  <header class="membership-top-bar">
+    <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+      <span class="brand-symbol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+          <line x1="10" y1="19" x2="14" y2="19"></line>
+        </svg>
+      </span>
+      mobi<span class="brand-dot">.</span>
+    </a>
+    <div>
+      <span style="font-size:13.5px;color:#64748b;margin-right:8px">Đã có tài khoản?</span>
+      <a href="login.html" style="font-weight:700">Đăng nhập ngay →</a>
+    </div>
+  </header>
+
+  <main class="membership-main">
+
+    <!-- STEP 1: CHỌN LOẠI TÀI KHOẢN (BUYER HOẶC SELLER CÁ NHÂN / DOANH NGHIỆP) -->
+    <section id="step-select-type">
+      <div class="membership-header">
+        <div class="membership-logo-symbol">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1b4d3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <line x1="10" y1="19" x2="14" y2="19"></line>
+          </svg>
+        </div>
+        <h1>Membership Registration</h1>
+        <p>Welcome to <span class="brand-accent">mobi.</span>! Nền tảng mua bán điện thoại & thiết bị công nghệ minh bạch</p>
+      </div>
+
+      <div class="membership-card-grid">
+        
+        <!-- CARD 1: BUYER (KHÁCH HÀNG CÁ NHÂN) -->
+        <article class="reg-choice-card">
+          <div class="reg-top-bar buyer-bar"></div>
+          <div class="reg-card-body">
+            <h2 class="reg-card-title buyer-title">Buyer</h2>
+            <div class="reg-card-slogan">BE A MOBI MEMBER TODAY!</div>
+            <p class="reg-card-desc">
+              Nhận voucher ưu đãi độc quyền, tích điểm nâng hạng VIP / VVIP, bảo hành điện tử chính hãng và theo dõi chi tiết kiểm định máy.
+            </p>
+
+            <div class="buyer-hero-box">
+              <div class="buyer-icon-circle">
+                <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <div class="buyer-badge-check">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+              </div>
+
+              <button type="button" class="btn-sign-buyer" id="btn-select-buyer">
+                <span>Đăng ký Buyer</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: SELLER (NHÀ BÁN HÀNG - CÁ NHÂN & DOANH NGHIỆP) -->
+        <article class="reg-choice-card">
+          <div class="reg-top-bar seller-bar"></div>
+          <div class="reg-card-body">
+            <h2 class="reg-card-title seller-title">Seller</h2>
+            <div class="reg-card-slogan">Want to Sell on mobi.?</div>
+            <p class="reg-card-desc">
+              Hệ thống quản lý đơn hàng & tồn kho thông minh, kỹ thuật viên kiểm định độc lập, tiếp cận hàng triệu khách hàng công nghệ toàn quốc!
+            </p>
+
+            <!-- SUB-OPTIONS CÁ NHÂN VS DOANH NGHIỆP (KHUNG ĐỎ CHUẨN MOCKUP) -->
+            <div class="seller-subgrid">
+              
+              <!-- CÁ NHÂN -->
+              <div class="seller-subcard">
+                <div class="seller-sub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </div>
+                <h3 class="seller-sub-title">Individual</h3>
+                <p class="seller-sub-text">Người bán cá nhân bán máy cũ, máy lướt, không cần Giấy phép ĐKKD.</p>
+                <button type="button" class="btn-sign-seller" id="btn-select-seller-indiv">Đăng ký Cá nhân</button>
+              </div>
+
+              <!-- DOANH NGHIỆP -->
+              <div class="seller-subcard">
+                <div class="seller-sub-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
+                    <path d="M6 12H4a2 2 0 0 0-2 2v8"></path>
+                    <path d="M18 9h2a2 2 0 0 1 2 2v11"></path>
+                    <path d="M10 6h4"></path>
+                    <path d="M10 10h4"></path>
+                    <path d="M10 14h4"></path>
+                    <path d="M10 18h4"></path>
+                  </svg>
+                </div>
+                <h3 class="seller-sub-title">Business</h3>
+                <p class="seller-sub-text">Cửa hàng lớn, chuỗi bán lẻ, doanh nghiệp có Giấy phép ĐKKD & MST.</p>
+                <button type="button" class="btn-sign-seller" id="btn-select-seller-biz">Đăng ký Doanh nghiệp</button>
+              </div>
+
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- STEP 2: FORM ĐIỀN THÔNG TIN CHI TIẾT TƯƠNG ỨNG MỤC ĐÍCH -->
+    <section id="step-register-form" style="display:none">
+      <div class="reg-form-shell">
+        
+        <div class="reg-form-header">
+          <button type="button" class="reg-back-link" id="btn-back-to-types">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Quay lại chọn loại tài khoản
+          </button>
+          <div id="form-badge-wrap">
+            <span class="reg-role-badge buyer" id="form-role-badge">BUYER</span>
+          </div>
+          <h2 id="form-main-title" style="font-size:24px;font-weight:800;color:#0f172a;margin:0 0 6px">Tạo tài khoản Khách hàng</h2>
+          <p id="form-sub-title" style="font-size:14px;color:#64748b;margin:0">Hoàn tất các thông tin bên dưới để bắt đầu trải nghiệm mua sắm minh bạch cùng mobi.</p>
+        </div>
+
+        <div class="auth-status" id="auth-status" role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="auth-status-msg">Đăng ký thành công! Đang thiết lập tài khoản...</span>
+        </div>
+
+        <form id="membership-form" novalidate>
+          <input type="hidden" id="reg-selected-role" value="buyer">
+          <input type="hidden" id="reg-selected-seller-type" value="">
+
+          <!-- NHÓM FIELD DÀNH RIÊNG CHO SELLER DOANH NGHIỆP -->
+          <div id="group-business-specific" style="display:none">
+            <div class="reg-section-divider">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4"/></svg>
+              Thông tin Doanh nghiệp / Hộ kinh doanh
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field" id="field-company-name">
+                <label class="field-label" for="reg-company-name">Tên Công ty / Doanh nghiệp *</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="reg-company-name" placeholder="Công ty TNHH Công Nghệ Minh Phát">
+                </div>
+                <div class="field-error" id="err-company-name"><span>Vui lòng nhập tên công ty hoặc hộ kinh doanh</span></div>
+              </div>
+
+              <div class="form-field" id="field-tax-code">
+                <label class="field-label" for="reg-tax-code">Mã số thuế (MST) *</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="reg-tax-code" placeholder="0312345678">
+                </div>
+                <div class="field-error" id="err-tax-code"><span>Mã số thuế phải từ 10 đến 14 chữ số</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NHÓM FIELD GIAN HÀNG (CẢ 2 LOẠI SELLER) -->
+          <div id="group-seller-common" style="display:none">
+            <div class="reg-section-divider">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+              Thông tin Gian hàng & Nhận diện
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field" id="field-shop-name">
+                <label class="field-label" for="reg-shop-name">Tên Gian hàng / Tên Shop hiển thị *</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="reg-shop-name" placeholder="Ví dụ: mobi. Pro Store Quận 5">
+                </div>
+                <div class="field-error" id="err-shop-name"><span>Vui lòng nhập tên gian hàng (tối thiểu 3 ký tự)</span></div>
+              </div>
+
+              <div class="form-field" id="field-id-card">
+                <label class="field-label" for="reg-id-card" id="lbl-id-card">Số CCCD / CMND chủ shop *</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="reg-id-card" placeholder="Số CCCD 12 chữ số">
+                </div>
+                <div class="field-error" id="err-id-card"><span>Vui lòng nhập CCCD hợp lệ (9 hoặc 12 số)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- THÔNG TIN NGƯỜI ĐẠI DIỆN / TÀI KHOẢN CHÍNH (DÙNG CHO TẤT CẢ) -->
+          <div class="reg-section-divider">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span id="title-account-sec">Thông tin Tài khoản & Đăng nhập</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field" id="field-name">
+              <label class="field-label" for="reg-name" id="lbl-name">Họ và tên *</label>
+              <div class="input-wrap">
+                <input class="input-control" type="text" id="reg-name" placeholder="Nguyễn Văn An" autocomplete="name">
+              </div>
+              <div class="field-error" id="err-name"><span>Vui lòng nhập họ và tên</span></div>
+            </div>
+
+            <div class="form-field" id="field-phone">
+              <label class="field-label" for="reg-phone">Số điện thoại *</label>
+              <div class="input-wrap">
+                <input class="input-control" type="tel" id="reg-phone" placeholder="0901 234 567" autocomplete="tel">
+              </div>
+              <div class="field-error" id="err-phone"><span>Vui lòng nhập số điện thoại 10 số</span></div>
+            </div>
+          </div>
+
+          <div class="form-field" id="field-email">
+            <label class="field-label" for="reg-email">Địa chỉ Email (Dùng đăng nhập) *</label>
+            <div class="input-wrap">
+              <input class="input-control" type="email" id="reg-email" placeholder="ban@example.com" autocomplete="email">
+            </div>
+            <div class="field-error" id="err-email"><span>Vui lòng nhập địa chỉ email hợp lệ</span></div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-field" id="field-password">
+              <label class="field-label" for="reg-password">Mật khẩu *</label>
+              <div class="input-wrap password-wrap">
+                <input class="input-control" type="password" id="reg-password" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password">
+                <button type="button" class="toggle-pw" data-target="reg-password">Hiện</button>
+              </div>
+              <div class="field-error" id="err-password"><span>Mật khẩu phải từ 8 ký tự trở lên</span></div>
+            </div>
+
+            <div class="form-field" id="field-confirm">
+              <label class="field-label" for="reg-confirm">Xác nhận mật khẩu *</label>
+              <div class="input-wrap password-wrap">
+                <input class="input-control" type="password" id="reg-confirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password">
+                <button type="button" class="toggle-pw" data-target="reg-confirm">Hiện</button>
+              </div>
+              <div class="field-error" id="err-confirm"><span>Mật khẩu không khớp</span></div>
+            </div>
+          </div>
+
+          <!-- THÔNG TIN TÀI KHOẢN NGÂN HÀNG & KHO HÀNG (DÀNH CHO SELLER) -->
+          <div id="group-seller-bank" style="display:none">
+            <div class="reg-section-divider">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              Tài khoản ngân hàng quyết toán & Kho lấy hàng
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field" id="field-bank-name">
+                <label class="field-label" for="reg-bank-name">Ngân hàng thụ hưởng *</label>
+                <div class="input-wrap">
+                  <select class="input-control" id="reg-bank-name">
+                    <option value="Vietcombank">Vietcombank</option>
+                    <option value="MB Bank">MB Bank (Quân Đội)</option>
+                    <option value="Techcombank">Techcombank</option>
+                    <option value="ACB">ACB (Á Châu)</option>
+                    <option value="VPBank">VPBank</option>
+                    <option value="BIDV">BIDV</option>
+                    <option value="VietinBank">VietinBank</option>
+                    <option value="TPBank">TPBank</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field" id="field-bank-acc">
+                <label class="field-label" for="reg-bank-acc">Số tài khoản nhận tiền *</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="reg-bank-acc" placeholder="Số tài khoản ngân hàng">
+                </div>
+                <div class="field-error" id="err-bank-acc"><span>Vui lòng nhập số tài khoản ngân hàng</span></div>
+              </div>
+            </div>
+
+            <div class="form-field" id="field-warehouse">
+              <label class="field-label" for="reg-warehouse">Địa chỉ kho / Nơi gửi hàng cho Shipper *</label>
+              <div class="input-wrap">
+                <input class="input-control" type="text" id="reg-warehouse" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, tỉnh/TP">
+              </div>
+              <div class="field-error" id="err-warehouse"><span>Vui lòng nhập địa chỉ lấy hàng</span></div>
+            </div>
+          </div>
+
+          <!-- ĐỊA CHỈ NHẬN HÀNG (DÀNH CHO BUYER) -->
+          <div id="group-buyer-address">
+            <div class="form-field" id="field-address">
+              <label class="field-label" for="reg-address">Địa chỉ nhận hàng mặc định (Tuỳ chọn)</label>
+              <div class="input-wrap">
+                <input class="input-control" type="text" id="reg-address" placeholder="Ví dụ: 227 Nguyễn Văn Cừ, Phường 4, Quận 5, TP.HCM">
+              </div>
+            </div>
+          </div>
+
+          <!-- ĐIỀU KHOẢN -->
+          <div class="form-field" id="field-terms" style="margin-top:16px">
+            <label class="terms-label" for="reg-terms">
+              <input type="checkbox" id="reg-terms">
+              <span id="terms-desc">Tôi đồng ý với <a href="#dieu-khoan" onclick="event.preventDefault()">Điều khoản sử dụng</a> và Chính sách bảo mật của mobi.</span>
+            </label>
+            <div class="field-error" id="err-terms">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Vui lòng đồng ý với Điều khoản sử dụng</span>
+            </div>
+          </div>
+
+          <div style="margin-top:24px">
+            <button type="submit" class="button primary" id="btn-submit-reg" style="width:100%;padding:14px;font-size:15px;font-weight:700">
+              <span id="submit-btn-text">Hoàn tất đăng ký Khách hàng</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/mock-api/api-mock.js"></script>
+  <script>
+    function escapeHTML(str) {
+      const d = document.createElement("div");
+      d.textContent = str || "";
+      return d.innerHTML;
+    }
+
+    // Đã có guard chặn tức thì trong <head>. Khối code này chạy khi người dùng chưa đăng nhập.
+
+    // State quản lý luồng đăng ký
+    let currentAccountType = 'buyer'; // 'buyer' | 'seller-indiv' | 'seller-biz'
+
+    const stepSelect = document.getElementById('step-select-type');
+    const stepForm = document.getElementById('step-register-form');
+
+    const formBadge = document.getElementById('form-role-badge');
+    const formTitle = document.getElementById('form-main-title');
+    const formSubtitle = document.getElementById('form-sub-title');
+    const submitBtnText = document.getElementById('submit-btn-text');
+    const termsDesc = document.getElementById('terms-desc');
+
+    const groupBiz = document.getElementById('group-business-specific');
+    const groupSellerCommon = document.getElementById('group-seller-common');
+    const groupSellerBank = document.getElementById('group-seller-bank');
+    const groupBuyerAddress = document.getElementById('group-buyer-address');
+
+    // Chuyển sang form theo loại tài khoản
+    function selectType(type) {
+      currentAccountType = type;
+      stepSelect.style.display = 'none';
+      stepForm.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Reset errors
+      document.querySelectorAll('.is-error').forEach(el => el.classList.remove('is-error', 'shake'));
+
+      if (type === 'buyer') {
+        document.getElementById('reg-selected-role').value = 'buyer';
+        document.getElementById('reg-selected-seller-type').value = '';
+
+        formBadge.className = 'reg-role-badge buyer';
+        formBadge.textContent = 'BUYER · KHÁCH HÀNG';
+        formTitle.textContent = 'Tạo tài khoản Khách hàng';
+        formSubtitle.textContent = 'Bắt đầu mua sắm điện thoại chính hãng, lưu giỏ hàng và tích điểm thăng hạng VIP.';
+        submitBtnText.textContent = 'Hoàn tất đăng ký Khách hàng';
+        termsDesc.innerHTML = 'Tôi đồng ý với <a href="#dieu-khoan" onclick="event.preventDefault()">Điều khoản sử dụng</a> và Chính sách bảo mật của mobi.';
+
+        groupBiz.style.display = 'none';
+        groupSellerCommon.style.display = 'none';
+        groupSellerBank.style.display = 'none';
+        groupBuyerAddress.style.display = 'block';
+        document.getElementById('lbl-name').textContent = 'Họ và tên *';
+      } else if (type === 'seller-indiv') {
+        document.getElementById('reg-selected-role').value = 'seller';
+        document.getElementById('reg-selected-seller-type').value = 'INDIVIDUAL';
+
+        formBadge.className = 'reg-role-badge seller';
+        formBadge.textContent = 'SELLER · NGƯỜI BÁN CÁ NHÂN';
+        formTitle.textContent = 'Đăng ký Người bán cá nhân';
+        formSubtitle.textContent = 'Mở gian hàng bán máy cũ, máy lướt độc lập. Không yêu cầu Giấy phép ĐKKD doanh nghiệp.';
+        submitBtnText.textContent = 'Đăng ký Gian hàng Cá nhân';
+        termsDesc.innerHTML = 'Tôi cam kết thông tin cá nhân trung thực và tuân thủ <a href="#quy-che" onclick="event.preventDefault()">Quy chế người bán cá nhân</a> trên mobi.';
+
+        groupBiz.style.display = 'none';
+        groupSellerCommon.style.display = 'block';
+        groupSellerBank.style.display = 'block';
+        groupBuyerAddress.style.display = 'none';
+        document.getElementById('lbl-id-card').textContent = 'Số CCCD / CMND chủ shop (Xác minh TMĐT) *';
+        document.getElementById('lbl-name').textContent = 'Họ và tên chủ shop / Người đại diện *';
+      } else if (type === 'seller-biz') {
+        document.getElementById('reg-selected-role').value = 'seller';
+        document.getElementById('reg-selected-seller-type').value = 'BUSINESS';
+
+        formBadge.className = 'reg-role-badge seller';
+        formBadge.textContent = 'SELLER · DOANH NGHIỆP / HỘ KINH DOANH';
+        formTitle.textContent = 'Đăng ký Đối tác Doanh nghiệp';
+        formSubtitle.textContent = 'Dành cho công ty, chuỗi bán lẻ, đại lý uỷ quyền có Giấy phép ĐKKD & Mã số thuế.';
+        submitBtnText.textContent = 'Đăng ký Đối tác Doanh nghiệp';
+        termsDesc.innerHTML = 'Tôi cam kết tư cách pháp nhân hợp lệ và tuân thủ <a href="#chinh-sach-doi-tac" onclick="event.preventDefault()">Hợp đồng đại lý & Quy chế đối tác</a> của mobi.';
+
+        groupBiz.style.display = 'block';
+        groupSellerCommon.style.display = 'block';
+        groupSellerBank.style.display = 'block';
+        groupBuyerAddress.style.display = 'none';
+        document.getElementById('lbl-id-card').textContent = 'Số CCCD người đại diện pháp luật *';
+        document.getElementById('lbl-name').textContent = 'Họ và tên Người đại diện pháp luật *';
+      }
+    }
+
+    // Nút quay lại chọn loại tài khoản
+    document.getElementById('btn-back-to-types').addEventListener('click', () => {
+      stepForm.style.display = 'none';
+      stepSelect.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-select-buyer').addEventListener('click', () => selectType('buyer'));
+    document.getElementById('btn-select-seller-indiv').addEventListener('click', () => selectType('seller-indiv'));
+    document.getElementById('btn-select-seller-biz').addEventListener('click', () => selectType('seller-biz'));
+
+    // Toggle Ẩn/Hiện Mật khẩu
+    document.querySelectorAll(".toggle-pw").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isPw = input.type === "password";
+        input.type = isPw ? "text" : "password";
+        btn.textContent = isPw ? "Ẩn" : "Hiện";
+      });
+    });
+
+    function triggerError(fieldId, errId, msg) {
+      const field = document.getElementById(fieldId);
+      if (!field) return;
+      const errSpan = document.querySelector("#" + errId + " span");
+      if (errSpan && msg) errSpan.textContent = msg;
+      field.classList.remove("shake");
+      void field.offsetWidth;
+      field.classList.add("is-error", "shake");
+    }
+
+    function clearError(fieldId) {
+      const field = document.getElementById(fieldId);
+      if (field) field.classList.remove("is-error", "shake");
+    }
+
+    // Auto-clear error khi gõ
+    [
+      "company-name", "tax-code", "shop-name", "id-card",
+      "name", "email", "phone", "password", "confirm",
+      "bank-acc", "warehouse", "terms"
+    ].forEach(k => {
+      const el = document.getElementById("reg-" + k);
+      if (el) {
+        el.addEventListener("input", () => clearError("field-" + k));
+        el.addEventListener("change", () => clearError("field-" + k));
+      }
+    });
+
+    // Xử lý Submit Form Đăng ký
+    document.getElementById("membership-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let ok = true;
+
+      const role = document.getElementById('reg-selected-role').value;
+      const sellerType = document.getElementById('reg-selected-seller-type').value;
+
+      const name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const phone = document.getElementById("reg-phone").value.replace(/\s+/g, "");
+      const pw = document.getElementById("reg-password").value;
+      const confirm = document.getElementById("reg-confirm").value;
+      const terms = document.getElementById("reg-terms").checked;
+
+      // Validate chung
+      if (name.length < 2) {
+        triggerError("field-name", "err-name", "Vui lòng nhập họ và tên đầy đủ");
+        ok = false;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        triggerError("field-email", "err-email", "Vui lòng nhập địa chỉ email hợp lệ");
+        ok = false;
+      }
+      if (!/^(0|\+84)[0-9]{9}$/.test(phone)) {
+        triggerError("field-phone", "err-phone", "Vui lòng nhập số điện thoại hợp lệ (10 số)");
+        ok = false;
+      }
+      if (pw.length < 8) {
+        triggerError("field-password", "err-password", "Mật khẩu phải từ 8 ký tự trở lên");
+        ok = false;
+      }
+      if (!confirm || pw !== confirm) {
+        document.getElementById("field-password").classList.add("is-error");
+        triggerError("field-confirm", "err-confirm", "Mật khẩu xác nhận không khớp");
+        ok = false;
+      }
+      if (!terms) {
+        triggerError("field-terms", "err-terms", "Vui lòng đồng ý với Điều khoản của mobi.");
+        ok = false;
+      }
+
+      // Validate Doanh nghiệp
+      let companyName = "";
+      let taxCode = "";
+      if (currentAccountType === 'seller-biz') {
+        companyName = document.getElementById("reg-company-name").value.trim();
+        taxCode = document.getElementById("reg-tax-code").value.trim().replace(/\s+/g, "");
+        if (companyName.length < 3) {
+          triggerError("field-company-name", "err-company-name", "Vui lòng nhập tên công ty hoặc hộ kinh doanh");
+          ok = false;
+        }
+        if (!/^[0-9]{10,14}$/.test(taxCode)) {
+          triggerError("field-tax-code", "err-tax-code", "Mã số thuế phải từ 10 đến 14 chữ số");
+          ok = false;
+        }
+      }
+
+      // Validate Seller (cả cá nhân và doanh nghiệp)
+      let shopName = "";
+      let idCard = "";
+      let bankName = "";
+      let bankAcc = "";
+      let warehouse = "";
+      if (role === 'seller') {
+        shopName = document.getElementById("reg-shop-name").value.trim();
+        idCard = document.getElementById("reg-id-card").value.trim().replace(/\s+/g, "");
+        bankName = document.getElementById("reg-bank-name").value;
+        bankAcc = document.getElementById("reg-bank-acc").value.trim();
+        warehouse = document.getElementById("reg-warehouse").value.trim();
+
+        if (shopName.length < 3) {
+          triggerError("field-shop-name", "err-shop-name", "Vui lòng nhập tên gian hàng (từ 3 ký tự)");
+          ok = false;
+        }
+        if (!/^[0-9]{9,12}$/.test(idCard)) {
+          triggerError("field-id-card", "err-id-card", "Vui lòng nhập số CCCD/CMND hợp lệ (9 hoặc 12 số)");
+          ok = false;
+        }
+        if (bankAcc.length < 6) {
+          triggerError("field-bank-acc", "err-bank-acc", "Vui lòng nhập số tài khoản ngân hàng nhận tiền");
+          ok = false;
+        }
+        if (warehouse.length < 5) {
+          triggerError("field-warehouse", "err-warehouse", "Vui lòng nhập địa chỉ kho hoặc nơi lấy hàng");
+          ok = false;
+        }
+      }
+
+      const buyerAddress = document.getElementById("reg-address")?.value.trim() || "";
+
+      if (!ok) return;
+
+      const submitBtn = document.getElementById("btn-submit-reg");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>Đang khởi tạo tài khoản...</span>";
+
+      const payload = {
+        name,
+        email,
+        phone,
+        password: pw,
+        role: role,
+        sellerType: sellerType || null,
+        shopName: shopName || companyName || null,
+        idCardNumber: idCard || null,
+        taxCode: taxCode || null,
+        bankAccount: bankAcc || null,
+        bankName: bankName || null,
+        warehouseAddress: warehouse || null,
+        address: role === 'buyer' ? buyerAddress : warehouse
+      };
+
+      try {
+        let newUser = null;
+        if (window.MobiAPI && window.MobiAPI.auth) {
+          newUser = await window.MobiAPI.auth.register(payload);
+        } else if (typeof AuthAPI !== 'undefined' && AuthAPI.register) {
+          newUser = await AuthAPI.register(payload);
+        }
+
+        // Cập nhật mobi_users trong localStorage để đồng bộ mock
+        try {
+          const users = JSON.parse(localStorage.getItem('mobi_users') || '[]');
+          if (newUser && !users.some(u => u.email.toLowerCase() === newUser.email.toLowerCase())) {
+            users.push(newUser);
+            localStorage.setItem('mobi_users', JSON.stringify(users));
+          }
+        } catch (e) {}
+
+        const statusBox = document.getElementById("auth-status");
+        const statusMsg = document.getElementById("auth-status-msg");
+        statusBox.classList.add("show");
+
+        if (role === 'seller') {
+          statusMsg.textContent = `Chúc mừng bạn! Gian hàng "${shopName || name}" đã tạo thành công. Đang chuyển hướng vào Kênh người bán...`;
+          setTimeout(() => {
+            window.location.href = "seller/dashboard.html";
+          }, 1200);
+        } else {
+          statusMsg.textContent = `Đăng ký thành công! Chào mừng ${name} đến với mobi. Đang chuyển sang trang đăng nhập...`;
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1200);
+        }
+
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<span>${submitBtnText.textContent}</span> <span aria-hidden="true">→</span>`;
+        triggerError("field-email", "err-email", err.message || "Đăng ký không thành công. Email có thể đã tồn tại.");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>
+  // Chặn truy cập trang đăng nhập nếu người dùng ĐANG ĐĂNG NHẬP
+  // Bắt buộc phải bấm Đăng xuất ở tài khoản hiện tại thì mới được vào login để đổi tài khoản
+  (function checkAlreadyLoggedIn() {
+    try {
+      const raw = localStorage.getItem("mobi_user");
+      const isLoggedOut = localStorage.getItem("mobi_logged_out") === "true";
+      if (raw && !isLoggedOut) {
+        const user = JSON.parse(raw);
+        if (user && user.email) {
+          const target = user.role === "admin" ? "admin/dashboard.html" : (user.role === "seller" ? "seller/dashboard.html" : "profile.html");
+          document.documentElement.style.display = "none";
+          window.location.replace(target);
+        }
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đăng nhập — mobi.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="login-split">
+  <!-- Cột trái: Brand / Storytelling Panel -->
+  <aside class="brand-panel" aria-label="Giới thiệu thương hiệu mobi.">
+    <div class="brand-top">
+      <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+        <span class="brand-symbol">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <line x1="10" y1="19" x2="14" y2="19"></line>
+          </svg>
+        </span>
+        mobi<span class="brand-dot">.</span>
+      </a>
+      <span class="brand-tag">WORKSPACE<br>ĐIỆN THOẠI ĐÚNG NHU CẦU</span>
+    </div>
+
+    <div class="brand-story">
+      <div class="eyebrow"><span class="eyebrow-line"></span> CHỌN ĐÚNG MÁY. DÙNG LÂU DÀI.</div>
+      <h2>Chiếc máy hợp bạn, <em>một khoảng lặng vừa đủ.</em></h2>
+      <p>Thông số tách bạch với tình trạng thực tế. Lưu lại lựa chọn của bạn và theo dõi đơn hàng minh bạch từ đầu đến cuối.</p>
+    </div>
+
+    <div class="layered-showcase" aria-hidden="true">
+      <div class="decor-orb"></div>
+      <div class="decor-ring"></div>
+      <div class="card-stack">
+        <div class="stack-card card-back">
+          <span class="check-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6.5" y="2" width="11" height="20" rx="3"></rect><path d="M10 5h4M11 19h2"></path></svg>
+          </span>
+          <div class="stack-meta">
+            <strong>Hồ sơ máy cũ độc lập</strong>
+            <span>Pin · Ngoại hình · Lịch sử kiểm tra</span>
+          </div>
+        </div>
+        <div class="stack-card card-front">
+          <span class="check-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </span>
+          <div class="stack-meta">
+            <strong>Minh bạch thông tin</strong>
+            <span>Giá · Thông số · Tình trạng</span>
+          </div>
+          <span class="stack-pill">VERIFIED</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cột phải: Form Panel -->
+  <section class="form-panel">
+    <div class="form-shell">
+      <div class="top-nav-row">
+        <a href="index.html">← Quay về trang chủ</a>
+        <span>Bản mẫu Tuần 1</span>
+      </div>
+
+      <div class="form-eyebrow">01 / ĐĂNG NHẬP</div>
+      <h1>Chào mừng trở lại.</h1>
+      <p class="form-subtitle">Đăng nhập để tiếp tục trải nghiệm mua sắm của bạn tại mobi.</p>
+
+      <div class="auth-status" id="auth-status" role="status">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="auth-status-text">Đăng nhập thành công! Đang chuyển hướng...</span>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-field" id="field-email">
+          <label class="field-label" for="email">Địa chỉ email</label>
+          <div class="input-wrap">
+            <input class="input-control" type="email" id="email" name="email" placeholder="ban@example.com" autocomplete="email">
+          </div>
+          <div class="field-error" id="err-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Vui lòng nhập email</span>
+          </div>
+        </div>
+
+        <div class="form-field" id="field-password">
+          <label class="field-label" for="password">Mật khẩu</label>
+          <div class="input-wrap password-wrap">
+            <input class="input-control" type="password" id="password" name="password" placeholder="Nhập mật khẩu của bạn" autocomplete="current-password">
+            <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Hiện mật khẩu">Hiện</button>
+          </div>
+          <div class="field-error" id="err-password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>Vui lòng nhập mật khẩu</span>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <a href="forgot-password.html" class="forgot-link">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="button primary">
+          <span>Đăng nhập</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <!-- Dải nút chọn nhanh Tài khoản Test Role & Tier -->
+        <div class="demo-switcher-card" style="margin-top:20px;padding:12px 14px">
+          <div class="demo-switcher-title" style="width:100%;margin-bottom:4px">
+            <span>Đăng nhập nhanh (Demo Role & Tier):</span>
+          </div>
+          <div class="demo-switcher-Controls">
+            <button type="button" class="demo-chip-btn" data-demo-email="khang@mobi.example">Khang · Seller VIP</button>
+            <button type="button" class="demo-chip-btn" data-demo-email="tien@mobi.example">Tiên · Buyer VVIP</button>
+            <button type="button" class="demo-chip-btn" data-demo-email="nam@mobi.example">Nam · Buyer Normal</button>
+            <button type="button" class="demo-chip-btn" data-demo-email="duy@mobi.example">Duy · Buyer SVVIP</button>
+            <button type="button" class="demo-chip-btn" data-demo-email="admin@mobi.example">Admin</button>
+          </div>
+        </div>
+
+        <p class="switch-auth">
+          Chưa có tài khoản? <a href="register.html">Tạo tài khoản</a>
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="./js/api.js"></script>
+<script src="./js/mock-api/api-mock.js"></script>
+<script>
+function escapeHTML(str) {
+  const d = document.createElement("div");
+  d.textContent = str || "";
+  return d.innerHTML;
+}
+
+// Đã có guard chặn tức thì trong <head>. Khối code này chạy khi người dùng chưa đăng nhập.
+
+const emailInput = document.getElementById("email");
+const pwInput = document.getElementById("password");
+const toggleBtn = document.getElementById("toggle-pw");
+
+toggleBtn?.addEventListener("click", () => {
+  const isPw = pwInput.type === "password";
+  pwInput.type = isPw ? "text" : "password";
+  toggleBtn.textContent = isPw ? "Ẩn" : "Hiện";
+});
+
+function triggerError(fieldId, errId, msg) {
+  const field = document.getElementById(fieldId);
+  const errSpan = document.querySelector("#" + errId + " span");
+  if (errSpan && msg) errSpan.textContent = msg;
+  field.classList.remove("shake");
+  void field.offsetWidth;
+  field.classList.add("is-error", "shake");
+}
+
+function clearError(fieldId) {
+  document.getElementById(fieldId).classList.remove("is-error", "shake");
+}
+
+emailInput?.addEventListener("input", () => clearError("field-email"));
+pwInput?.addEventListener("input", () => clearError("field-password"));
+
+// Nút chọn nhanh tài khoản demo
+document.querySelectorAll("[data-demo-email]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    emailInput.value = btn.dataset.demoEmail;
+    pwInput.value = "123456";
+    clearError("field-email");
+    clearError("field-password");
+    document.getElementById("login-form").requestSubmit();
+  });
+});
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  let ok = true;
+  const emailVal = emailInput.value.trim();
+  const pwVal = pwInput.value.trim();
+
+  if (!emailVal) {
+    triggerError("field-email", "err-email", "Vui lòng nhập email hoặc tên tài khoản");
+    ok = false;
+  }
+
+  if (!pwVal) {
+    triggerError("field-password", "err-password", "Vui lòng nhập mật khẩu");
+    ok = false;
+  }
+
+  if (!ok) return;
+
+  try {
+    const user = await AuthAPI.login(emailVal, pwVal);
+    const statusBox = document.getElementById("auth-status");
+    const statusText = document.getElementById("auth-status-text");
+
+    const roleName = user.role === 'admin' ? 'Quản trị viên (Admin)' : (user.role === 'seller' ? 'Người bán hàng (Seller)' : 'Khách hàng (Buyer)');
+    statusText.textContent = `Xin chào ${user.name} (${roleName} · Hạng ${user.tier})! Đã lưu phiên đăng nhập, đang chuyển hướng...`;
+    statusBox.classList.add("show");
+
+    setTimeout(() => {
+      if (user.role === 'admin') {
+        window.location.href = "admin/dashboard.html";
+      } else if (user.role === 'seller') {
+        window.location.href = "seller/dashboard.html";
+      } else {
+        window.location.href = "profile.html";
+      }
+    }, 700);
+  } catch (err) {
+    triggerError("field-password", "err-password", err.message || "Email hoặc mật khẩu không chính xác");
+  }
+});
+</script>
+</body>
+</html>

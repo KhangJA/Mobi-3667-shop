@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hệ thống Gian hàng &amp; Đối tác — mobi.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="./js/api.js"></script>
+</head>
+
+<body>
+
+  <div class="demo-strip">
+    <div class="container strip-inner">
+      <span><i class="status-dot"></i> HỆ THỐNG ĐA GIAN HÀNG CHÍNH HÃNG · CHỌN SHOP ĐỂ XEM MÁY &amp; CHAT TRỰC TIẾP</span>
+      <a href="compare.html">Đặt máy lên bàn cân so sánh <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+        <span class="brand-symbol">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+            <line x1="10" y1="19" x2="14" y2="19"></line>
+          </svg>
+        </span>
+        <span>mobi<span class="brand-dot">.</span></span>
+      </a>
+      <span class="brand-tagline">HỆ THỐNG<br>GIAN HÀNG</span>
+
+      <form id="shop-header-search-form" class="header-search" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <input id="shop-header-search-input" placeholder="Tìm tên máy trong gian hàng đang xem (VD: iPhone 16, S25, Xiaomi)...">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 12h16M14 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </form>
+
+      <div class="header-icons">
+        <a href="index.html#catalog" class="icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Danh mục</span>
+        </a>
+        <a href="compare.html" class="icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path>
+          </svg>
+          <span>So sánh</span>
+        </a>
+        <a href="profile.html" class="icon-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span>Tài khoản</span>
+        </a>
+        <a href="cart.html" class="icon-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+      <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html">Khám phá</a>
+      <a href="shop.html" class="active">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+  <main class="container page-space">
+    <nav class="breadcrumbs" aria-label="Đường dẫn">
+      <a href="index.html">Trang chủ</a>
+      <span>/</span>
+      <span>Hệ thống Gian hàng (Shops)</span>
+      <span>/</span>
+      <strong id="shop-breadcrumb-current" style="color:var(--text)">Đang tải gian hàng...</strong>
+    </nav>
+
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">CHỌN GIAN HÀNG ĐỐI TÁC &amp; CHI NHÁNH CHÍNH HÃNG</div>
+        <h1 style="margin:0;font-size:28px">Khám phá Gian hàng &amp; Chat trực tiếp cùng từng Shop</h1>
+      </div>
+      <span class="muted small">Bấm chọn 1 trong 4 Gian hàng bên dưới để xem danh mục máy riêng và trò chuyện với quản lý phụ trách</span>
+    </div>
+
+    <!-- 1. THANH CHUYỂN ĐỔI GIỮA 4 GIAN HÀNG (SHOP SWITCHER) -->
+    <section class="shop-switcher-strip" id="shop-switcher-list" aria-label="Danh sách các gian hàng mobi.">
+    </section>
+
+    <!-- 2. HỒ SƠ CHI TIẾT GIAN HÀNG ĐANG CHỌN (SHOP HERO BANNER) -->
+    <section class="shop-hero-banner" id="shop-hero-card">
+      <div class="shop-hero-top">
+        <div style="display:flex;align-items:flex-start;gap:16px;max-width:680px">
+          <div class="seller-avatar-lg" style="width:62px;height:62px;font-size:20px;border-radius:16px;flex-shrink:0">
+            <span id="shop-hero-avatar">Q5</span>
+            <i class="seller-online-dot" title="Đang trực tuyến"></i>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+              <h2 id="shop-hero-name" style="margin:0;font-size:22px;color:var(--text)">mobi. Flagship Center — CN Quận 5</h2>
+              <span class="status-badge status-delivered" id="shop-hero-badge" style="font-size:10.5px;padding:4px 10px">OFFICIAL FLAGSHIP STORE</span>
+            </div>
+            <p id="shop-hero-specialty" style="margin:0 0 6px;font-size:13.5px;color:var(--text);font-weight:600"></p>
+            <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">
+              <span id="shop-hero-manager">Phụ trách: <strong>Nguyễn Thành Khang</strong></span>
+              <span id="shop-hero-warehouse">Kho: 227 Nguyễn Văn Cừ, Q.5, TP.HCM</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="button primary auto-width" id="btn-hero-chat-shop" style="min-height:42px;padding:10px 18px;display:inline-flex;align-items:center;gap:8px">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="btn-hero-chat-label">Chat ngay với Shop này</span>
+          </button>
+          <a href="profile.html#sec-chat" id="link-hero-profile-chat" class="button secondary auto-width" style="min-height:42px;padding:10px 16px;display:inline-flex;align-items:center;gap:7px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+            </svg>
+            <span>Mở hộp thư tại Hồ sơ</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="shop-hero-metrics">
+        <div class="shop-metric-box">
+          <span>Điểm đánh giá Gian hàng</span>
+          <strong id="shop-metric-rating">4.9 / 5.0 (142 đánh giá)</strong>
+        </div>
+        <div class="shop-metric-box">
+          <span>Tỷ lệ phản hồi Chat</span>
+          <strong id="shop-metric-response">99% (Trong 5 phút)</strong>
+        </div>
+        <div class="shop-metric-box">
+          <span>Sản phẩm đang kinh doanh</span>
+          <strong id="shop-metric-count">8 mẫu máy sẵn kho</strong>
+        </div>
+        <div class="shop-metric-box">
+          <span>Chính sách Kiểm định &amp; Bảo hành</span>
+          <strong>18 bước độc lập · 1-đổi-1 30 ngày</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BỘ LỌC TRONG GIAN HÀNG CỦA SHOP -->
+    <section class="shop-filter-bar" aria-label="Bộ lọc sản phẩm trong gian hàng">
+      <div class="table-toolbar" id="shop-condition-tabs" style="margin:0">
+        <button type="button" class="active" data-shop-filter="all">Tất cả máy của Shop</button>
+        <button type="button" data-shop-filter="flash">Đang Flash Sale</button>
+        <button type="button" data-shop-filter="new">Máy mới 100% Nguyên seal</button>
+        <button type="button" data-shop-filter="used">Máy cũ Kiểm định 18 bước</button>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <input type="search" id="shop-inline-search" placeholder="Lọc nhanh tên máy trong Shop..." style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;min-width:210px;background:var(--bg)">
+        <select id="shop-sort-select" style="padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;background:var(--bg);color:var(--text)">
+          <option value="default">Sắp xếp: Nổi bật tại Shop</option>
+          <option value="price-asc">Giá: Thấp đến Cao</option>
+          <option value="price-desc">Giá: Cao đến Thấp</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 4. LƯỚI SẢN PHẨM CỦA SHOP ĐANG CHỌN -->
+    <section id="shop-products-container">
+      <div class="shop-product-grid" id="shop-products-grid"></div>
+    </section>
+  </main>
+
+  <script src="./js/mock-api/api-mock.js"></script>
+  <script>
+    (() => {
+      "use strict";
+      const $ = id => document.getElementById(id);
+
+      let activeShopId = new URLSearchParams(window.location.search).get("shop") || window.MobiShopRegistry.getActiveShopId();
+      let currentFilter = "all";
+      let currentSearch = "";
+      let currentSort = "default";
+      let shopProductsCache = [];
+
+      function formatVND(n) {
+        return Math.round(Number(n) || 0).toLocaleString("vi-VN") + "đ";
+      }
+
+      function syncCartCountBadge() {
+        try {
+          const cart = JSON.parse(localStorage.getItem("mobi_cart") || "[]");
+          const total = cart.reduce((s, i) => s + (Number(i.quantity || i.qty) || 1), 0);
+          if ($("header-cart-count")) $("header-cart-count").textContent = total;
+        } catch (e) {}
+      }
+
+      function renderShopSwitcher() {
+        const listEl = $("shop-switcher-list");
+        if (!listEl) return;
+        const shops = window.MobiShopRegistry.getAll();
+        listEl.innerHTML = shops.map(s => {
+          const isActive = s.id === activeShopId;
+          return `
+            <button type="button" class="shop-switch-card ${isActive ? 'active' : ''}" data-select-shop="${s.id}">
+              <div class="mobi-shop-avatar-sm" style="width:42px;height:42px;font-size:14px;border-radius:11px">
+                ${s.avatarText}
+              </div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+                  <strong style="font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s.shortName}</strong>
+                  <span style="font-size:11px;font-weight:700;color:var(--green)">${s.rating} ★</span>
+                </div>
+                <span style="display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${s.manager}</span>
+                <span style="display:inline-block;margin-top:4px;font-size:10.5px;color:var(--green);font-weight:600">${isActive ? '● Đang xem gian hàng này' : 'Bấm để xem gian hàng →'}</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-select-shop]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const nextId = btn.getAttribute("data-select-shop");
+            selectShop(nextId);
+          });
+        });
+      }
+
+      async function selectShop(shopId) {
+        const shop = window.MobiShopRegistry.setActiveShopId(shopId);
+        activeShopId = shop.id;
+
+        const url = new URL(window.location.href);
+        url.searchParams.set("shop", shop.id);
+        window.history.replaceState({}, "", url.toString());
+
+        renderShopSwitcher();
+
+        $("shop-breadcrumb-current").textContent = shop.name;
+        $("shop-hero-avatar").textContent = shop.avatarText;
+        $("shop-hero-name").textContent = shop.name;
+        $("shop-hero-badge").textContent = shop.verifiedBadge || "OFFICIAL STORE";
+        $("shop-hero-specialty").textContent = shop.specialty;
+        $("shop-hero-manager").innerHTML = `Phụ trách kiểm định: <strong>${shop.manager}</strong>`;
+        $("shop-hero-warehouse").textContent = `Địa chỉ kho: ${shop.warehouse}`;
+        $("btn-hero-chat-label").textContent = `Chat ngay với ${shop.shortName}`;
+        $("link-hero-profile-chat").href = `profile.html?shop=${encodeURIComponent(shop.id)}#sec-chat`;
+        $("shop-metric-rating").textContent = `${shop.rating} / 5.0 (${shop.reviewCount} đánh giá)`;
+        $("shop-metric-response").textContent = shop.responseRate;
+
+        const grid = $("shop-products-grid");
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:36px;text-align:center;color:var(--muted)">Đang tải danh mục sản phẩm của <strong>${shop.name}</strong>...</div>`;
+
+        shopProductsCache = await window.MobiShopRegistry.getProductsForShop(shop.id);
+        $("shop-metric-count").textContent = `${shopProductsCache.length} dòng máy sẵn kho`;
+
+        renderShopProducts();
+      }
+
+      function renderShopProducts() {
+        const shop = window.MobiShopRegistry.getById(activeShopId);
+        const grid = $("shop-products-grid");
+        if (!grid) return;
+
+        let list = [...shopProductsCache];
+
+        if (currentFilter === "flash") {
+          list = list.filter(p => p.isFlashSale);
+        } else if (currentFilter === "new") {
+          list = list.filter(p => p.condition !== "used");
+        } else if (currentFilter === "used") {
+          list = list.filter(p => p.condition === "used");
+        }
+
+        if (currentSearch.trim()) {
+          const q = currentSearch.trim().toLowerCase();
+          list = list.filter(p => `${p.name} ${p.brand || ''} ${p.storage_gb || ''}gb`.toLowerCase().includes(q));
+        }
+
+        if (currentSort === "price-asc") {
+          list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+        } else if (currentSort === "price-desc") {
+          list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+        }
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div style="grid-column:1/-1;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:40px 20px;text-align:center">
+              <h3 style="margin:0 0 6px;font-size:17px">Không tìm thấy sản phẩm khớp bộ lọc tại ${shop.shortName}</h3>
+              <p class="muted small" style="margin:0 0 14px">Hãy thử chuyển sang tab "Tất cả máy của Shop" hoặc hỏi trực tiếp Quản lý Gian hàng qua khung Chat.</p>
+              <button type="button" class="button secondary auto-width" id="btn-reset-shop-filter">Xem tất cả máy của Shop</button>
+            </div>
+          `;
+          $("btn-reset-shop-filter")?.addEventListener("click", () => {
+            currentFilter = "all";
+            currentSearch = "";
+            if ($("shop-inline-search")) $("shop-inline-search").value = "";
+            document.querySelectorAll("#shop-condition-tabs button").forEach(b => b.classList.toggle("active", b.dataset.shopFilter === "all"));
+            renderShopProducts();
+          });
+          return;
+        }
+
+        grid.innerHTML = list.map(p => {
+          const isUsed = p.condition === "used";
+          const price = Number(p.price || 0);
+          const oldPrice = Number(p.oldPrice || Math.round(price * 1.15));
+          const discountPct = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 12;
+          const thumb = p.image || p.thumbnail_url || "./images/duy/iphone-16-pro.png";
+          const ram = p.ram_gb || 8;
+          const rom = p.storage_gb || 256;
+
+          return `
+            <article class="shop-prod-card">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px">
+                  <span class="badge ${isUsed ? 'used' : ''}" style="font-size:10.5px;padding:3px 8px">
+                    ${isUsed ? `Máy cũ · Pin ${p.battery_health || 95}% (${p.unit_code || 'DEMO'})` : 'Máy mới 100% · Nguyên seal'}
+                  </span>
+                  ${p.isFlashSale
+                    ? `<span style="background:#ea580c;color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:6px">FLASH -${discountPct}%</span>`
+                    : `<span class="sale-discount-pill">-${discountPct}%</span>`
+                  }
+                </div>
+
+                <a href="san-pham.html?slug=${encodeURIComponent(p.slug || p.id)}&shop=${encodeURIComponent(shop.id)}" style="display:flex;align-items:center;justify-content:center;height:165px;background:var(--bg);border-radius:12px;margin-bottom:12px;padding:12px;border:1px solid var(--line)">
+                  <img src="${thumb}" alt="${p.name}" style="max-height:140px;max-width:100%;object-fit:contain" loading="lazy" referrerpolicy="no-referrer">
+                </a>
+
+                <div style="font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px">
+                  ${(p.brand || 'Chính hãng').toUpperCase()} · ${ram}GB RAM / ${rom}GB
+                </div>
+                <h3 style="margin:0 0 8px;font-size:16.5px">
+                  <a href="san-pham.html?slug=${encodeURIComponent(p.slug || p.id)}&shop=${encodeURIComponent(shop.id)}" style="color:var(--text);text-decoration:none">${p.name}</a>
+                </h3>
+
+                <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">
+                  <strong style="font-size:18px;color:${p.isFlashSale ? '#ea580c' : 'var(--green)'}">${formatVND(price)}</strong>
+                  <span style="font-size:12px;color:var(--muted);text-decoration:line-through">${formatVND(oldPrice)}</span>
+                </div>
+
+                <div style="font-size:11.5px;color:var(--muted);padding:7px 10px;background:var(--bg);border-radius:8px;margin-bottom:12px;border:1px solid var(--line)">
+                  Sẵn hàng tại <strong>${shop.shortName}</strong> (${p.stock || 8} máy)
+                </div>
+              </div>
+
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <button type="button" class="button secondary" data-ask-prod="${p.name}" data-ask-price="${formatVND(price)}" style="flex:1;min-height:36px;padding:6px 10px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                  <span>Chat hỏi máy</span>
+                </button>
+                <button type="button" class="button primary" data-add-prod-id="${p.id}" data-add-prod-slug="${p.slug || p.id}" data-add-prod-name="${p.name}" data-add-prod-price="${price}" data-add-prod-cond="${p.condition || 'new'}" data-add-prod-rom="${rom}" data-add-prod-ram="${ram}" style="flex:1;min-height:36px;padding:6px 10px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:5px">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                  <span>Thêm giỏ</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        // Gắn sự kiện Chat hỏi máy cụ thể với đúng Shop đang xem
+        grid.querySelectorAll("[data-ask-prod]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const pName = btn.getAttribute("data-ask-prod");
+            const pPrice = btn.getAttribute("data-ask-price");
+            if (typeof window.openMobiShopChat === "function") {
+              window.openMobiShopChat(
+                shop.id,
+                `Chào ${shop.shortName}, mình đang xem gian hàng và muốn hỏi chi tiết về chiếc ${pName} (giá ${pPrice}). Máy hiện có sẵn giao ngay không ạ?`,
+                true
+              );
+            }
+          });
+        });
+
+        // Gắn sự kiện Thêm vào giỏ từ Gian hàng
+        grid.querySelectorAll("[data-add-prod-id]").forEach(btn => {
+          btn.addEventListener("click", async () => {
+            const pid = btn.getAttribute("data-add-prod-id");
+            if (window.MobiCartGuard && !window.MobiCartGuard.canTrigger("shop_add_" + pid, 800)) return;
+
+            const item = {
+              productId: pid,
+              slug: btn.getAttribute("data-add-prod-slug"),
+              name: btn.getAttribute("data-add-prod-name"),
+              price: Number(btn.getAttribute("data-add-prod-price") || 0),
+              quantity: 1,
+              condition: btn.getAttribute("data-add-prod-cond") || "new",
+              storageGb: Number(btn.getAttribute("data-add-prod-rom") || 256),
+              ramGb: Number(btn.getAttribute("data-add-prod-ram") || 8),
+              shopId: shop.id,
+              shopName: shop.name
+            };
+
+            try {
+              const localCart = JSON.parse(localStorage.getItem("mobi_cart") || "[]");
+              const idx = localCart.findIndex(i => (i.slug === item.slug || i.productId === item.productId) && i.condition === item.condition);
+              if (idx >= 0) {
+                localCart[idx].quantity = Math.min(10, (Number(localCart[idx].quantity) || 1) + 1);
+              } else {
+                localCart.push(item);
+              }
+              localStorage.setItem("mobi_cart", JSON.stringify(localCart));
+              syncCartCountBadge();
+            } catch (e) {}
+
+            if (window.MobiAPI && window.MobiAPI.cart) {
+              window.MobiAPI.cart.addItem(item).catch(() => {});
+            }
+
+            const orig = btn.innerHTML;
+            btn.innerHTML = `<span>Đã thêm ✓</span>`;
+            setTimeout(() => { btn.innerHTML = orig; }, 1200);
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof syncGlobalAuthHeader === "function") syncGlobalAuthHeader();
+        syncCartCountBadge();
+
+        selectShop(activeShopId);
+
+        $("btn-hero-chat-shop")?.addEventListener("click", () => {
+          const shop = window.MobiShopRegistry.getById(activeShopId);
+          if (typeof window.openMobiShopChat === "function") {
+            window.openMobiShopChat(shop.id, "", false);
+          }
+        });
+
+        document.querySelectorAll("#shop-condition-tabs button").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#shop-condition-tabs button").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentFilter = btn.getAttribute("data-shop-filter");
+            renderShopProducts();
+          });
+        });
+
+        $("shop-inline-search")?.addEventListener("input", (e) => {
+          currentSearch = e.target.value || "";
+          renderShopProducts();
+        });
+
+        $("shop-header-search-form")?.addEventListener("submit", (e) => {
+          e.preventDefault();
+          currentSearch = $("shop-header-search-input")?.value || "";
+          if ($("shop-inline-search")) $("shop-inline-search").value = currentSearch;
+          renderShopProducts();
+        });
+
+        $("shop-sort-select")?.addEventListener("change", (e) => {
+          currentSort = e.target.value || "default";
+          renderShopProducts();
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

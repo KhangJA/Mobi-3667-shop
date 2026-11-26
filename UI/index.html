@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>mobi. — Điện thoại đúng nhu cầu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="index.html" class="brand" aria-label="mobi. - Trang chủ">
+        <span class="brand-symbol">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6.5" y="2" width="11" height="20" rx="3"></rect>
+            <path d="M10 5h4M11 19h2"></path>
+          </svg>
+        </span>
+        <span>mobi<span class="brand-dot">.</span></span>
+      </a>
+      <span class="brand-tagline">ĐIỆN THOẠI<br>ĐÚNG NHU CẦU</span>
+
+      <form action="/san-pham" class="header-search" role="search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 4.5 4.5"></path>
+        </svg>
+        <label class="sr-only" for="global-search">Tìm điện thoại</label>
+        <input id="global-search" name="q" placeholder="Bạn đang tìm chiếc điện thoại nào?" maxlength="100">
+        <button type="submit" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16M14 6l6 6-6 6"></path>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Cụm icon Tài khoản + Giỏ hàng đồng bộ từ cart.html -->
+      <div class="header-icons">
+        <a href="login.html" class="icon-link" aria-label="Tài khoản" id="header-user-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5"></circle>
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+          </svg>
+          <span id="header-user-name">Đăng nhập</span>
+        </a>
+        <a href="cart.html" class="icon-link" aria-label="Giỏ hàng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html" class="active">Khám phá</a>
+      <a href="shop.html">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="short-line"></span> CHỌN ĐÚNG MÁY. DÙNG LÂU DÀI.</div>
+        <h1>Điện thoại hợp bạn.<br><span>Không chỉ hợp giá.</span></h1>
+        <p>Khám phá theo ngân sách, nhu cầu và tình trạng máy.<br class="desktop-only"> Thông tin rõ ràng, để mỗi lựa
+          chọn đều có cơ sở.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/san-pham">
+            Khám phá điện thoại
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 12h16M14 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="text-link" href="#catalog">
+            Tìm theo nhu cầu
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-disclaimer"><span class="tiny-dot"></span> Giao diện thử nghiệm · Không phải website bán hàng
+          thật</div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orb orb-outer"></div>
+        <div class="orb orb-inner"></div>
+        <span class="hero-label">A LITTLE MORE YOU.</span>
+        <div class="phone-art theme-sage phone-art-hero" aria-hidden="true">
+          <div class="device device-back">
+            <div class="camera-cluster"><i></i><i></i><i></i><b></b></div>
+            <span class="device-mark">m.</span>
+          </div>
+          <div class="device device-front">
+            <div class="screen-wave wave-one"></div>
+            <div class="screen-wave wave-two"></div>
+            <div class="screen-wave wave-three"></div>
+            <div class="island"></div>
+          </div>
+          <div class="device-shadow"></div>
+        </div>
+        <div class="floating-note">
+          <span class="mini-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 4 4L19 6"></path>
+            </svg>
+          </span>
+          <div>
+            <strong>Thông tin rõ ràng</strong>
+            <span>Giá · Thông số · Tình trạng</span>
+          </div>
+        </div>
+        <span class="art-caption">HÌNH MINH HỌA</span>
+      </div>
+    </section>
+
+    <section class="container value-strip" aria-label="Định hướng trải nghiệm">
+      <div>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16M4 17h16"></path>
+          <circle cx="9" cy="7" r="2.5"></circle>
+          <circle cx="15" cy="17" r="2.5"></circle>
+        </svg>
+        <span><strong>Chọn theo nhu cầu</strong><small>Bộ lọc đơn giản, dễ bắt đầu</small></span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6.5" y="2" width="11" height="20" rx="3"></rect>
+          <path d="M10 5h4M11 19h2"></path>
+        </svg>
+        <span><strong>Hiểu chiếc máy bạn chọn</strong><small>Thông số và tình trạng tách riêng</small></span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"></path>
+          <path d="m8.5 12 2.5 2.5 4.5-5"></path>
+        </svg>
+        <span><strong>Minh bạch từ đầu</strong><small>Không dùng đánh giá hay ưu đãi giả</small></span>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top: 28px; margin-bottom: 10px;" aria-label="Săn Flash Sale Giờ Vàng">
+      <div class="flash-sale-banner" id="flash-sale-banner">
+        <div class="flash-sale-head">
+          <div class="flash-sale-title-group">
+            <span class="flash-bolt-badge">⚡ FLASH SALE GIỜ VÀNG</span>
+            <div>
+              <strong style="font-size: 16.5px; display: block; color: #1c3528;">Săn Deal Công Nghệ — Giảm Tới 18% + Tặng Voucher 300K</strong>
+              <span style="font-size: 12.5px; color: #285f45;">Chạm áp dụng mã <strong>FLASH300K</strong> tại Giỏ hàng để giảm thêm 300.000₫</span>
+            </div>
+          </div>
+          <div class="flash-countdown" aria-label="Thời gian kết thúc Flash Sale">
+            <span>Kết thúc sau:</span>
+            <span class="flash-timer-box" id="fs-hours">03</span>:
+            <span class="flash-timer-box" id="fs-mins">45</span>:
+            <span class="flash-timer-box" id="fs-secs">19</span>
+          </div>
+        </div>
+        <div class="flash-sale-grid" id="flash-sale-grid"></div>
+      </div>
+    </section>
+
+    <section class="container catalog-section" id="catalog">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">DANH MỤC SẢN PHẨM CHÍNH HÃNG</div>
+          <h2>Tìm chiếc máy dành cho bạn</h2>
+          <p>Sản phẩm và giá bán được đồng bộ trực tiếp từ cơ sở dữ liệu mobi.</p>
+        </div>
+        <span class="section-marker">01 / KHÁM PHÁ</span>
+      </div>
+
+      <div class="catalog-layout">
+        <aside class="filter-panel" aria-label="Bộ lọc sản phẩm">
+          <div class="filter-title">
+            <strong>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16M4 17h16"></path>
+                <circle cx="9" cy="7" r="2.5"></circle>
+                <circle cx="15" cy="17" r="2.5"></circle>
+              </svg>
+              Bộ lọc
+            </strong>
+            <button class="link-button">Đặt lại</button>
+          </div>
+
+          <label class="field-label" for="catalog-query">Tìm theo tên</label>
+          <div class="filter-search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.5 4.5"></path>
+            </svg>
+            <input id="catalog-query" value="" placeholder="Tên máy, dung lượng..." maxlength="100">
+          </div>
+
+          <label class="field-label" for="brand-filter">Thương hiệu</label>
+          <select id="brand-filter">
+            <option value="all">Tất cả thương hiệu</option>
+            <option>Samsung</option>
+            <option>Apple</option>
+            <option>Xiaomi</option>
+            <option>OPPO</option>
+            <option>Google</option>
+          </select>
+
+          <label class="field-label" for="budget-filter">Ngân sách</label>
+          <select id="budget-filter">
+            <option value="all">Tất cả mức giá</option>
+            <option value="under5">Dưới 5 triệu</option>
+            <option value="5to10">Từ 5 đến 10 triệu</option>
+            <option value="over10">Trên 10 triệu</option>
+          </select>
+
+          <fieldset class="need-fieldset">
+            <legend>Bạn ưu tiên điều gì?</legend>
+            <label class="need-option selected">
+              <input type="radio" name="need" value="all" checked>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16M4 17h16"></path>
+                <circle cx="9" cy="7" r="2.5"></circle>
+                <circle cx="15" cy="17" r="2.5"></circle>
+              </svg>
+              <span>Tất cả nhu cầu</span>
+            </label>
+            <label class="need-option">
+              <input type="radio" name="need" value="everyday">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6.5" y="2" width="11" height="20" rx="3"></rect>
+                <path d="M10 5h4M11 19h2"></path>
+              </svg>
+              <span>Dùng hằng ngày</span>
+            </label>
+            <label class="need-option">
+              <input type="radio" name="need" value="photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 6 9.5 3h5L16 6h4v14H4V6z"></path>
+                <circle cx="12" cy="12.5" r="3.5"></circle>
+              </svg>
+              <span>Chụp ảnh</span>
+            </label>
+            <label class="need-option">
+              <input type="radio" name="need" value="game">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10c3 0 5 11 2 12-1 .4-4-3-4-3H9s-3 3.4-4 3C2 18 4 7 7 7Z"></path>
+                <path d="M7 11v4M5 13h4M16 11h.1M18 14h.1"></path>
+              </svg>
+              <span>Chơi game</span>
+            </label>
+          </fieldset>
+
+          <div class="filter-note">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+            </svg>
+            <p>Bộ lọc theo dữ liệu mẫu.<br>Chưa sử dụng AI tư vấn.</p>
+          </div>
+        </aside>
+
+        <div class="catalog-results">
+          <!-- KHỐI HỆ THỐNG 4 GIAN HÀNG CHÍNH HÃNG & ĐỐI TÁC (CHỌN SHOP ĐỂ XEM MÁY & CHAT) -->
+          <div style="background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+              <div>
+                <strong style="font-size:14px;color:var(--text);display:flex;align-items:center;gap:7px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                  Hệ thống Gian hàng (Shop) Chính hãng &amp; Đối tác Kiểm định
+                </strong>
+                <span style="font-size:12px;color:var(--muted)">Chọn một Shop để xem riêng danh mục máy của Shop đó hoặc bấm Chat trực tiếp với Quản lý Shop</span>
+              </div>
+              <a href="shop.html" style="font-size:12px;font-weight:700;color:var(--green);text-decoration:underline">Xem toàn bộ 4 Gian hàng ↗</a>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+              <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--text);display:block">CN Quận 5 (Flagship Center)</strong>
+                  <span style="font-size:11px;color:var(--muted)">QL: Nguyễn Thành Khang · 4.9/5.0</span>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <a href="shop.html?shop=SHOP-Q5" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;text-decoration:none">Xem Shop ↗</a>
+                  <button type="button" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;background:var(--green);color:#fff;border-color:var(--green)" onclick="window.openMobiShopChat && window.openMobiShopChat('SHOP-Q5')">Chat Shop</button>
+                </div>
+              </div>
+              <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--text);display:block">CN Quận 1 (Apple &amp; Pixel)</strong>
+                  <span style="font-size:11px;color:var(--muted)">QL: Phạm Minh Tuấn · 4.9/5.0</span>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <a href="shop.html?shop=SHOP-Q1" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;text-decoration:none">Xem Shop ↗</a>
+                  <button type="button" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;background:var(--green);color:#fff;border-color:var(--green)" onclick="window.openMobiShopChat && window.openMobiShopChat('SHOP-Q1')">Chat Shop</button>
+                </div>
+              </div>
+              <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--text);display:block">CN Thủ Đức (Gaming &amp; Pin)</strong>
+                  <span style="font-size:11px;color:var(--muted)">QL: Lê Hoàng Bảo · 4.8/5.0</span>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <a href="shop.html?shop=SHOP-TD" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;text-decoration:none">Xem Shop ↗</a>
+                  <button type="button" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;background:var(--green);color:#fff;border-color:var(--green)" onclick="window.openMobiShopChat && window.openMobiShopChat('SHOP-TD')">Chat Shop</button>
+                </div>
+              </div>
+              <div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+                <div>
+                  <strong style="font-size:12.5px;color:var(--text);display:block">CN Hà Nội (Cầu Giấy Hub)</strong>
+                  <span style="font-size:11px;color:var(--muted)">QL: Trần Thu Hà · 4.9/5.0</span>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <a href="shop.html?shop=SHOP-HN" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;text-decoration:none">Xem Shop ↗</a>
+                  <button type="button" class="mobi-ai-tool-btn" style="flex:1;justify-content:center;background:var(--green);color:#fff;border-color:var(--green)" onclick="window.openMobiShopChat && window.openMobiShopChat('SHOP-HN')">Chat Shop</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="tabs" aria-label="Tình trạng máy">
+              <button type="button" aria-pressed="true" class="active">Tất cả</button>
+              <button type="button" aria-pressed="false">Máy mới</button>
+              <button type="button" aria-pressed="false">Máy cũ</button>
+              <button type="button" aria-pressed="false">Đang Sale</button>
+            </div>
+            <label class="sort-label">
+              <span>Sắp xếp</span>
+              <select aria-label="Sắp xếp sản phẩm">
+                <option value="default">Mặc định</option>
+                <option value="price-asc">Giá tăng dần</option>
+                <option value="price-desc">Giá giảm dần</option>
+              </select>
+            </label>
+          </div>
+
+          <p class="result-count" aria-live="polite">12 lựa chọn <span>· Hình ảnh và dữ liệu mẫu</span></p>
+          <div class="product-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand">mobi<span class="brand-dot">.</span></a>
+        <p>Chọn đúng nhu cầu.<br>Hiểu rõ trước khi chọn.</p>
+      </div>
+      <div>
+        <h3>Khám phá</h3>
+        <a href="/san-pham">Danh mục điện thoại</a>
+        <a href="/san-pham?condition=used">Máy đã qua sử dụng</a>
+      </div>
+      <div>
+        <h3>Tài khoản & Mua sắm</h3>
+        <a href="login.html">Đăng nhập</a>
+        <a href="register.html">Đăng ký</a>
+        <a href="cart.html">Giỏ hàng (0)</a>
+        <a href="checkout.html">Thanh toán mẫu</a>
+      </div>
+      <div class="footer-note">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"></path>
+          <path d="m8.5 12 2.5 2.5 4.5-5"></path>
+        </svg>
+        <p>Đây là bản phát triển. Tên máy, giá và thông số mẫu không đại diện cho hàng hóa thực tế.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>mobi. / WEEK 01 FOUNDATION</span>
+      <span>Không thu tiền · Không nhận đơn · Không có cam kết bán hàng</span>
+    </div>
+  </footer>
+
+  <dialog id="preview-dialog" aria-labelledby="preview-dialog-title">
+    <div class="dialog-header">
+      <span id="preview-dialog-title">BẢN XEM HTML</span>
+      <button type="button" class="close-button" aria-label="Đóng cửa sổ">✕</button>
+    </div>
+    <div id="dialog-body" class="dialog-content"></div>
+  </dialog>
+
+  <!-- Modal Popup Thêm Vào Giỏ Hàng Thành Công (Chống spam & hiển thị rõ ràng thông tin sản phẩm) -->
+  <div id="index-cart-modal" class="cart-modal-backdrop" aria-hidden="true" onclick="if(event.target===this) closeIndexCartModal()">
+    <div class="cart-modal-card" style="max-width: 480px; padding: 24px; text-align: center; border-radius: 18px;">
+      <div style="width: 52px; height: 52px; border-radius: 50%; background: #dcfce7; color: #15803d; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h3 style="font-size: 19px; margin: 0 0 6px; color: #0f172a; font-weight: 700;">Đã thêm vào giỏ hàng!</h3>
+      <p style="font-size: 13.5px; color: #64748b; margin: 0 0 16px;">Sản phẩm đã được lưu và đồng bộ với cơ sở dữ liệu giỏ hàng.</p>
+      
+      <div id="index-cart-modal-preview" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; text-align: left; margin-bottom: 16px;">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div id="index-cart-modal-status" style="font-size: 13px; color: #475569; background: #f1f5f9; padding: 8px 14px; border-radius: 8px; margin-bottom: 20px; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+        <span>Số lượng trong giỏ: <strong id="index-modal-cart-qty">1</strong></span>
+        <span>Tạm tính: <strong id="index-modal-cart-total" style="color: #166534">0đ</strong></span>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="button secondary" style="flex: 1; padding: 11px 14px; font-size: 13.5px; font-weight: 600;" onclick="closeIndexCartModal()">Tiếp tục xem máy</button>
+        <a href="cart.html" class="button primary" style="flex: 1.2; padding: 11px 14px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;">
+          <span>Vào giỏ & Thanh toán</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </div>
+      <div class="cart-modal-cooldown-bar"><div class="cart-modal-cooldown-fill" id="index-modal-cooldown-fill"></div></div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script>
+    function formatVND(n) {
+      return Math.round(Number(n) || 0).toLocaleString("vi-VN") + " ₫";
+    }
+    function normalizeText(value) {
+      return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
+    }
+    function filterProducts(products, filters) {
+      const query = normalizeText(filters.query ?? "");
+      const result = products.filter((p) => {
+        if (query && !normalizeText(`${p.name} ${p.brand} ${p.color} ${p.storage_gb}`).includes(query)) return false;
+        if (filters.brand && filters.brand !== "all" && p.brand !== filters.brand) return false;
+        if (filters.condition === "sale") {
+          if (!p.isFlashSale && !(p.discountPercent > 0)) return false;
+        } else if (filters.condition && filters.condition !== "all" && p.condition !== filters.condition) {
+          return false;
+        }
+        if (filters.need && filters.need !== "all" && !p.needs.includes(filters.need)) return false;
+        if (filters.budget === "under5" && p.price >= 5000000) return false;
+        if (filters.budget === "5to10" && (p.price < 5000000 || p.price > 10000000)) return false;
+        if (filters.budget === "over10" && p.price <= 10000000) return false;
+        return true;
+      });
+      if (filters.sort === "price-asc") result.sort((a, b) => a.price - b.price);
+      if (filters.sort === "price-desc") result.sort((a, b) => b.price - a.price);
+      return result;
+    }
+
+    // Danh mục sản phẩm đồng bộ từ CSDL Backend
+    const PRODUCTS = [];
+
+    function getSafeProductPhoto(p) {
+      const slug = (p.slug || '').toLowerCase();
+      if (slug.includes('iphone-16') || slug.includes('ip16')) return './images/duy/iphone-16-pro.png';
+      if (slug.includes('iphone-15') || slug.includes('ip15')) return './images/duy/iphone-15.png';
+      if (slug.includes('xiaomi-14t')) return './images/duy/xiaomi-14t.png';
+      if (slug.includes('redmi')) return './images/duy/redmi-note-14.png';
+      if (slug.includes('oppo')) return './images/duy/oppo-reno-13.png';
+      if (slug.includes('pixel')) return './images/duy/pixel-9.png';
+      return p.thumbnail_url || p.image || `./images/duy/${slug.replace('galaxy-', '')}.jpg`;
+    }
+
+    function renderFlashSaleBanner() {
+      const grid = document.getElementById("flash-sale-grid");
+      const banner = document.getElementById("flash-sale-banner");
+      if (!grid || !banner) return;
+
+      const flashDeals = currentProducts.filter(p => p.isFlashSale || p.discountPercent >= 10).slice(0, 4);
+      if (!flashDeals.length) {
+        banner.style.display = "none";
+        return;
+      }
+      banner.style.display = "block";
+
+      grid.innerHTML = flashDeals.map(p => {
+        const oldPrice = p.oldPrice || Math.round(p.price * 1.15);
+        const discountPct = p.discountPercent || Math.round(((oldPrice - p.price) / oldPrice) * 100);
+        const totalQuota = p.flashSaleStock || 15;
+        const soldCount = Math.min(totalQuota - 1, p.flashSaleSold || 6);
+        const remainingQuota = Math.max(1, totalQuota - soldCount);
+        const soldPct = Math.round((soldCount / totalQuota) * 100);
+        const imgSrc = getSafeProductPhoto(p);
+
+        return `
+          <div class="flash-deal-card">
+            <span class="sale-discount-pill">-${discountPct}%</span>
+            <a href="san-pham.html?slug=${p.slug}&id=${p.productId || p.id}" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit">
+              <img src="${imgSrc}" alt="${escapeHTML(p.name)}" style="width:58px;height:58px;object-fit:contain;border-radius:12px;background:#f8fbf8;padding:5px;border:1px solid #dfeae0;flex-shrink:0" referrerpolicy="no-referrer">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:11px;font-weight:700;color:#64786b">${escapeHTML(p.brand)} · ${p.storage_gb}GB</div>
+                <strong style="font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1c3528">${escapeHTML(p.name)}</strong>
+                <div style="margin-top:3px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px">
+                  <strong style="font-size:15px;color:#d9480f">${formatVND(p.price)}</strong>
+                  <span class="price-old-strike">${formatVND(oldPrice)}</span>
+                </div>
+              </div>
+            </a>
+            <div>
+              <div class="flash-sold-meta">
+                <span>🔥 Đã bán <strong>${soldCount}/${totalQuota}</strong> suất</span>
+                <span>Còn ${remainingQuota} suất</span>
+              </div>
+              <div class="flash-sold-track" style="margin-top:5px">
+                <div class="flash-sold-fill" style="width:${soldPct}%"></div>
+              </div>
+            </div>
+            <button type="button" class="flash-deal-btn" onclick="quickAddToCart(event, '${p.id}')">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Săn Deal vào giỏ</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Bộ đếm ngược Flash Sale thời gian thực
+    (function startFlashSaleCountdown() {
+      let remainingSec = 3 * 3600 + 45 * 60 + 19;
+      setInterval(() => {
+        remainingSec = remainingSec > 0 ? remainingSec - 1 : (4 * 3600);
+        const h = String(Math.floor(remainingSec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((remainingSec % 3600) / 60)).padStart(2, "0");
+        const s = String(remainingSec % 60).padStart(2, "0");
+        const hEl = document.getElementById("fs-hours");
+        const mEl = document.getElementById("fs-mins");
+        const sEl = document.getElementById("fs-secs");
+        if (hEl) hEl.textContent = h;
+        if (mEl) mEl.textContent = m;
+        if (sEl) sEl.textContent = s;
+      }, 1000);
+    })();
+
+    function buildCardHTML(p) {
+      const isUsed = p.condition === "used";
+      const priceFormatted = p.price.toLocaleString("vi-VN") + " ₫";
+      const oldPrice = p.oldPrice || Math.round(p.price * 1.14);
+      const discountPct = p.discountPercent || Math.max(8, Math.round(((oldPrice - p.price) / oldPrice) * 100));
+      const conditionText = isUsed
+        ? `Mã ${p.unit_code || 'DEMO'} · Pin ${p.battery_health || 92}% · Đã kiểm định`
+        : (p.chip ? `${p.chip}` : 'Chính hãng 100% · Bảo hành 12 tháng');
+      const stockClass = p.stock === 0 ? "empty-stock" : "";
+      const stockText = p.stock === 0 ? "Tạm hết hàng" : `Còn hàng (${p.stock} máy)`;
+      const themeClass = p.theme ? (p.theme.startsWith('theme-') ? p.theme : `theme-${p.theme}`) : 'theme-slate';
+      const imgSrc = getSafeProductPhoto(p);
+      const hasRealImg = Boolean(imgSrc);
+
+      return `
+        <article class="product-card">
+          <a href="san-pham.html?slug=${p.slug}&id=${p.id}" class="product-picture ${themeClass} ${hasRealImg ? 'has-real-photo' : ''}" aria-label="Xem ${p.name} ${p.storage_gb}GB">
+            <span class="badge ${isUsed ? 'used' : ''}">${isUsed ? 'Đã qua sử dụng' : (p.isFlashSale ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg> Ưu đãi Giờ Vàng' : 'Máy mới')}</span>
+            ${discountPct > 0 ? `<span class="sale-discount-pill">-${discountPct}%</span>` : ''}
+            ${hasRealImg ? `
+              <img src="${imgSrc}" alt="${p.name}" class="real-device-img" style="width:100%;height:100%;object-fit:contain;padding:12px;display:block" loading="eager" referrerpolicy="no-referrer">
+              <span class="picture-caption">ẢNH CHỤP THỰC TẾ</span>
+            ` : `
+              <div class="phone-art ${themeClass}" aria-hidden="true">
+                <div class="device device-back"><div class="camera-cluster"><i></i><i></i><i></i><b></b></div><span class="device-mark">m.</span></div>
+                <div class="device device-front"><div class="screen-wave wave-one"></div><div class="screen-wave wave-two"></div><div class="screen-wave wave-three"></div><div class="island"></div></div>
+                <div class="device-shadow"></div>
+              </div>
+              <span class="picture-caption">CHÍNH HÃNG</span>
+            `}
+          </a>
+          <div class="product-info">
+            <div class="product-brand">${p.brand}</div>
+            <a href="san-pham.html?slug=${p.slug}&id=${p.id}" class="product-title">${p.name} <span>${p.storage_gb}GB</span></a>
+            <div class="spec-chips"><span>${p.ram_gb}GB RAM</span><span>${p.color}</span></div>
+            <p class="condition-line" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${conditionText}</p>
+            <div class="product-bottom">
+              <div>
+                <strong>${priceFormatted}</strong>
+                ${oldPrice > p.price ? `<span class="price-old-strike">${oldPrice.toLocaleString("vi-VN")} ₫</span>` : '<small>Giá niêm yết</small>'}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <button type="button" class="quick-add-btn" aria-label="Thêm vào giỏ" onclick="quickAddToCart(event, '${p.id}')" title="Thêm ${escapeHTML(p.name)} vào giỏ hàng">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                </button>
+                <a class="circle-link" href="san-pham.html?slug=${p.slug}&id=${p.id}" aria-label="Chi tiết ${p.name}">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg>
+                </a>
+              </div>
+            </div>
+            <span class="stock-label ${stockClass}"><i></i>${stockText}</span>
+          </div>
+        </article>`;
+    }
+
+    let filters = {};
+    const byId = id => document.getElementById(id);
+    const mainGrid = document.querySelector(".product-grid");
+    const results = document.querySelector(".catalog-results");
+    let currentProducts = PRODUCTS;
+
+    function refresh() {
+      const found = filterProducts(currentProducts, filters);
+      document.querySelector(".result-count").innerHTML = `${found.length} lựa chọn <span>· Sản phẩm chính hãng trong kho</span>`;
+      mainGrid.innerHTML = found.map(buildCardHTML).join("");
+      renderFlashSaleBanner();
+      let empty = results.querySelector(".empty-state");
+      if (empty) empty.remove();
+      if (!found.length) {
+        empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = `<h3>Chưa có máy phù hợp</h3><p>Thử đổi thương hiệu, ngân sách hoặc xoá bớt bộ lọc.</p><button class="button secondary" type="button">Xóa bộ lọc</button>`;
+        empty.querySelector("button").onclick = resetFilters;
+        results.append(empty);
+      }
+      document.querySelectorAll(".tabs button").forEach((b, i) => {
+        const active = (filters.condition || "all") === ["all", "new", "used", "sale"][i];
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelectorAll('input[name="need"]').forEach(r => {
+        r.checked = r.value === (filters.need || "all");
+        r.closest("label").classList.toggle("selected", r.checked);
+      });
+    }
+
+    function resetFilters() {
+      filters = {};
+      byId("catalog-query").value = "";
+      byId("brand-filter").value = "all";
+      byId("budget-filter").value = "all";
+      document.querySelector(".sort-label select").value = "default";
+      refresh();
+    }
+
+    byId("catalog-query").addEventListener("input", e => { filters.query = e.target.value; refresh(); });
+    byId("brand-filter").addEventListener("change", e => { filters.brand = e.target.value; refresh(); });
+    byId("budget-filter").addEventListener("change", e => { filters.budget = e.target.value; refresh(); });
+    document.querySelector(".sort-label select").addEventListener("change", e => { filters.sort = e.target.value; refresh(); });
+    document.querySelector(".filter-title button").addEventListener("click", resetFilters);
+    document.querySelectorAll('input[name="need"]').forEach(r => r.addEventListener("change", e => { filters.need = e.target.value; refresh(); }));
+    document.querySelectorAll(".tabs button").forEach((b, i) => b.addEventListener("click", () => { filters.condition = ["all", "new", "used", "sale"][i]; refresh(); }));
+    document.querySelector(".header-search").addEventListener("submit", e => {
+      e.preventDefault();
+      filters.query = byId("global-search").value;
+      byId("catalog-query").value = filters.query;
+      refresh();
+      byId("catalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    refresh();
+
+    // Tự động đồng bộ sản phẩm từ Backend Supabase API nếu máy chủ đang chạy
+    async function syncCatalogFromApi() {
+      try {
+        const res = await fetch('/api/v1/products?limit=50');
+        if (res.ok) {
+          const body = await res.json();
+          if (body.success && body.data && Array.isArray(body.data.items)) {
+            currentProducts = body.data.items.map(p => ({
+              id: p.variantId || p.variant_id || p.id,
+              variantId: p.variantId || p.variant_id || p.id,
+              productId: p.id,
+              slug: p.slug,
+              name: p.name,
+              brand: p.brand_name || p.brand || 'Khác',
+              theme: p.theme || 'slate',
+              storage_gb: p.storage_gb || 128,
+              ram_gb: p.ram_gb || 8,
+              color: p.color || 'Tiêu chuẩn',
+              price: Number(p.price) || 0,
+              oldPrice: Number(p.oldPrice) || Math.round((Number(p.price) || 0) * 1.15),
+              discountPercent: Number(p.discountPercent) || 13,
+              isFlashSale: Boolean(p.isFlashSale),
+              flashSaleStock: Number(p.flashSaleStock) || 20,
+              flashSaleSold: Number(p.flashSaleSold) || 14,
+              condition: p.condition || 'new',
+              stock: p.stock_quantity ?? 1,
+              unit_code: p.unit_code,
+              battery_health: p.battery_health,
+              chip: p.specs?.chip || p.chip,
+              camera: p.specs?.camera || p.camera,
+              thumbnail_url: p.thumbnail_url || p.image,
+              needs: Array.isArray(p.needs) ? p.needs : ['everyday']
+            }));
+            refresh();
+          }
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    syncCatalogFromApi();
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str).replace(/[&<>'"]/g, tag => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+      }[tag] || tag));
+    }
+
+    function showCartToast(msg) {
+      let toast = document.getElementById("cart-toast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "cart-toast";
+        toast.className = "cart-toast";
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8fe57c" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>${escapeHTML(msg)}</span>
+        <a href="cart.html">Xem giỏ hàng →</a>
+      `;
+      toast.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    let _indexModalAutoCloseTimer = null;
+
+    function openIndexCartModal(p, pVariant, pPrice, pThumb, itemQtyInCart, totalQty, cartSubtotal) {
+      const modal = document.getElementById("index-cart-modal");
+      if (!modal) return;
+      
+      const preview = document.getElementById("index-cart-modal-preview");
+      if (preview) {
+        preview.innerHTML = `
+          <img src="${pThumb}" alt="${escapeHTML(p.name)}" style="width: 54px; height: 54px; object-fit: contain; border-radius: 8px; background: #fff; padding: 2px; border: 1px solid #e2e8f0; flex-shrink: 0;" referrerpolicy="no-referrer">
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-weight: 700; color: #0f172a; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHTML(p.name)}</div>
+            <div style="font-size: 12px; color: #64748b; margin: 2px 0;">${escapeHTML(pVariant)}</div>
+            <div style="font-weight: 800; color: #1b4d3e; font-size: 14.5px;">${formatVND(pPrice)} <span style="font-size:12px;color:#475569;font-weight:600">× ${itemQtyInCart}</span></div>
+          </div>
+        `;
+      }
+
+      const qtyEl = document.getElementById("index-modal-cart-qty");
+      const totalEl = document.getElementById("index-modal-cart-total");
+      if (qtyEl) qtyEl.textContent = `${totalQty} sản phẩm`;
+      if (totalEl) totalEl.textContent = formatVND(cartSubtotal);
+
+      // Reset thanh đếm ngược tự đóng Modal
+      const fill = document.getElementById("index-modal-cooldown-fill");
+      if (fill) {
+        fill.style.animation = "none";
+        void fill.offsetWidth;
+        fill.style.animation = "cartModalProgress 3.5s linear forwards";
+      }
+
+      modal.classList.add("show");
+      clearTimeout(_indexModalAutoCloseTimer);
+      _indexModalAutoCloseTimer = setTimeout(() => {
+        closeIndexCartModal();
+      }, 3500);
+    }
+
+    function closeIndexCartModal() {
+      const modal = document.getElementById("index-cart-modal");
+      if (modal) modal.classList.remove("show");
+      clearTimeout(_indexModalAutoCloseTimer);
+    }
+
+    async function quickAddToCart(e, prodId) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const btnEl = e?.currentTarget || null;
+
+      // 1. Khóa Mutex 3 lớp chống click spam liên hoàn
+      if (window.MobiCartGuard && !window.MobiCartGuard.canTrigger("quick_add_" + prodId, 850)) {
+        showCartToast("⚡ Đang đồng bộ giỏ hàng, vui lòng không bấm liên tục!");
+        return;
+      }
+
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.classList.add("is-locked-btn");
+        setTimeout(() => {
+          btnEl.disabled = false;
+          btnEl.classList.remove("is-locked-btn");
+        }, 850);
+      }
+
+      const p = currentProducts.find(x => x.id === prodId || x.slug === prodId);
+      if (!p) return;
+
+      const pName = p.name;
+      const vId = p.variantId || p.variant_id || p.id;
+      const pPrice = Number(p.price) || 0;
+      const pVariant = `${p.storage_gb}GB · ${p.color || 'Tiêu chuẩn'} ${p.condition === 'used' ? '· Máy cũ' : '· Máy mới'}`;
+      const pThumb = getSafeProductPhoto(p);
+
+      let localCart = [];
+      try { localCart = JSON.parse(localStorage.getItem('mobi_cart') || '[]'); } catch (err) {}
+      if (!Array.isArray(localCart)) localCart = [];
+
+      let itemQtyInCart = 1;
+      const existing = localCart.find(i => (i.variantId && i.variantId === vId) || i.id === vId || (i.slug && i.slug === p.slug));
+      if (existing) {
+        existing.qty = Math.min(10, (Number(existing.qty || existing.quantity) || 1) + 1);
+        itemQtyInCart = existing.qty;
+      } else {
+        localCart.push({
+          id: vId,
+          variantId: vId,
+          productId: p.id,
+          slug: p.slug,
+          name: pName,
+          variant: pVariant,
+          price: pPrice,
+          qty: 1,
+          selected: true,
+          inStock: true,
+          theme: p.theme || 'theme-slate',
+          thumbnail_url: pThumb
+        });
+      }
+      localStorage.setItem('mobi_cart', JSON.stringify(localCart));
+
+      const totalQty = localCart.reduce((sum, item) => sum + (Number(item.qty || item.quantity) || 1), 0);
+      const cartSubtotal = localCart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.qty || item.quantity) || 1)), 0);
+
+      // 2. Mở Pop-up modal xác nhận ngay lập tức (Optimistic Singleton UI)
+      openIndexCartModal(p, pVariant, pPrice, pThumb, itemQtyInCart, totalQty, cartSubtotal);
+      updateCartCountBadge();
+
+      if (window.MobiAPI && window.MobiAPI.cart) {
+        try {
+          await window.MobiAPI.cart.addItem({
+            variantId: vId,
+            quantity: 1
+          });
+        } catch (err) {
+          console.warn("MobiAPI cart add item:", err.message);
+        }
+      }
+    }
+
+    async function updateCartCountBadge() {
+      const badge = document.getElementById("header-cart-count");
+      if (!badge) return;
+
+      let totalQty = 0;
+      try {
+        const local = JSON.parse(localStorage.getItem("mobi_cart") || "[]");
+        if (Array.isArray(local)) {
+          totalQty = local.reduce((sum, item) => sum + (Number(item.qty || item.quantity) || 1), 0);
+          badge.textContent = totalQty;
+        }
+      } catch (e) {}
+
+      if (window.MobiAPI && window.MobiAPI.cart) {
+        try {
+          const serverCart = await window.MobiAPI.cart.get();
+          if (serverCart && Array.isArray(serverCart.items)) {
+            if (serverCart.items.length > 0) {
+              totalQty = serverCart.items.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+              badge.textContent = totalQty;
+            } else if (totalQty > 0) {
+              const local = JSON.parse(localStorage.getItem("mobi_cart") || "[]");
+              for (const it of local) {
+                await window.MobiAPI.cart.addItem({ variantId: it.variantId || it.id, quantity: it.qty || 1 }).catch(() => {});
+              }
+            }
+          }
+        } catch (e) {}
+      }
+    }
+
+    function updateHeaderUser() {
+      try {
+        const user = JSON.parse(localStorage.getItem("mobi_user") || "null");
+        const nameEl = document.getElementById("header-user-name");
+        const linkEl = document.getElementById("header-user-link");
+        const navDashLink = document.getElementById("nav-dashboard-link");
+
+        if (user && (user.name || user.email)) {
+          if (nameEl) nameEl.textContent = user.name || user.email.split('@')[0];
+          // Nút Profile: Luôn luôn trỏ về profile.html
+          if (linkEl) {
+            linkEl.href = "profile.html";
+            linkEl.title = `Hồ sơ cá nhân & Đơn hàng của ${user.name || user.email}`;
+          }
+
+          // Điều hướng nút Dashboard theo đúng vai trò tài khoản
+          if (navDashLink) {
+            if (user.role === "seller") {
+              navDashLink.href = "seller/dashboard.html";
+              navDashLink.innerHTML = 'Kênh người bán <span aria-hidden="true">↗</span>';
+              navDashLink.title = 'Bảng điều khiển Kênh Người Bán (Seller Center)';
+            } else if (user.role === "admin") {
+              navDashLink.href = "admin/dashboard.html";
+              navDashLink.innerHTML = 'Quản trị Admin <span aria-hidden="true">↗</span>';
+              navDashLink.title = 'Bảng điều khiển Quản Trị Hệ Thống (Admin)';
+            } else {
+              navDashLink.href = "seller/dashboard.html";
+              navDashLink.innerHTML = 'Xem khung quản trị <span aria-hidden="true">↗</span>';
+            }
+          }
+        } else {
+          if (nameEl) nameEl.textContent = "Đăng nhập";
+          if (linkEl) linkEl.href = "login.html";
+          if (navDashLink) {
+            navDashLink.href = "seller/dashboard.html";
+            navDashLink.innerHTML = 'Xem khung quản trị <span aria-hidden="true">↗</span>';
+          }
+        }
+
+        // Gọi đồng bộ nút Dashboard badge trên Header từ api.js
+        if (typeof syncGlobalAuthHeader === "function") {
+          syncGlobalAuthHeader();
+        }
+      } catch (e) {}
+    }
+
+    updateCartCountBadge();
+    updateHeaderUser();
+    window.addEventListener("storage", () => {
+      updateCartCountBadge();
+      updateHeaderUser();
+    });
+  </script>
+</body>
+
+</html>

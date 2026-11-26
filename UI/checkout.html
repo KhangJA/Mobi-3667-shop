@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanh toán — mobi.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-main">
+    <a href="index.html" class="brand">
+      <span class="brand-symbol">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="2" width="12" height="20" rx="3"></rect>
+          <line x1="10" y1="19" x2="14" y2="19"></line>
+        </svg>
+      </span>
+      mobi<span class="brand-dot">.</span>
+    </a>
+    <div class="nav-spacer"></div>
+    <div class="header-icons">
+      <a href="login.html" class="icon-link" aria-label="Tài khoản">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+      </a>
+      <a href="cart.html" class="icon-link" aria-label="Giỏ hàng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-count" id="header-cart-count">4</span>
+      </a>
+    </div>
+  </div>
+    <nav class="container main-nav" aria-label="Menu chính">
+      <a href="index.html">Khám phá</a>
+      <a href="shop.html">Gian hàng (4 Shop)</a>
+      <a href="index.html#flash-sale">Flash Sale</a>
+      <a href="trade-in.html">Thu cũ đổi mới</a>
+      <a href="vouchers.html">Mã giảm giá</a>
+      <a href="compare.html">So sánh máy</a>
+      <a href="support.html">Bảo hành &amp; Hỗ trợ</a>
+      <a href="track-orders.html">Tra cứu đơn</a>
+    </nav>
+  </header>
+
+<main class="container page-space">
+  <nav class="breadcrumbs">
+    <a href="index.html">Trang chủ</a><span>/</span>
+    <a href="cart.html">Giỏ hàng</a><span>/</span>
+    <span>Thanh toán</span>
+  </nav>
+
+  <div class="page-title">
+    <h1>Thanh toán đơn hàng</h1>
+    <span class="badge in-flow">02 / HOÀN TẤT ĐƠN HÀNG</span>
+  </div>
+
+  <form id="checkout-form" class="checkout-layout" novalidate>
+    <div>
+      <!-- Khối 1: Thông tin nhận hàng -->
+      <section class="checkout-panel">
+        <h2>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Thông tin nhận hàng
+        </h2>
+        <p class="panel-sub">Nhập chính xác thông tin người nhận để mobi. giao máy và kích hoạt bảo hành.</p>
+
+        <div class="field-grid-2">
+          <div class="form-field" id="field-ship-name">
+            <label class="field-label" for="ship-name">Họ và tên người nhận</label>
+            <div class="input-wrap">
+              <input class="input-control" type="text" id="ship-name" placeholder="Nguyễn Văn An">
+            </div>
+            <div class="field-error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Vui lòng nhập họ tên người nhận</span>
+            </div>
+          </div>
+
+          <div class="form-field" id="field-ship-phone">
+            <label class="field-label" for="ship-phone">Số điện thoại</label>
+            <div class="input-wrap">
+              <input class="input-control" type="tel" id="ship-phone" placeholder="0901 234 567">
+            </div>
+            <div class="field-error">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>Vui lòng nhập số điện thoại 10 số</span>
+            </div>
+          </div>
+        </div>
+        
+
+        <div class="form-field" id="field-ship-address">
+            <label class="field-label" for="ship-address">Địa chỉ nhận hàng</label>
+            <div class="input-wrap">
+                <input class="input-control" type="text" id="ship-address" list="address-options" placeholder="Số nhà, đường, Phường/Xã, Quận/Huyện, Tỉnh/Thành phố" autocomplete="off">
+                
+                <!-- Link datalist để trình duyệt tự kích hoạt tính năng UI Autocomplete -->
+                <datalist id="address-options"></datalist>
+            </div>
+            <div class="field-error">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <span>Vui lòng nhập địa chỉ giao hàng</span>
+            </div>
+        </div>
+
+        <div class="form-field" style="margin-bottom:0">
+          <label class="field-label" for="ship-note">Ghi chú giao hàng (tuỳ chọn)</label>
+          <textarea class="input-control" id="ship-note" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
+        </div>
+      </section>
+
+      <!-- Khối 2: Phương thức thanh toán (Visa, MoMo, Ngân hàng) -->
+      <section class="checkout-panel" style="margin-bottom:0">
+        <h2>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          Phương thức thanh toán
+        </h2>
+        <p class="panel-sub">Bản demo cục bộ: khuyên dùng COD, hoặc chọn các phương thức mô phỏng offline bên dưới (không thu tiền thật).</p>
+
+        <div class="payment-methods" role="radiogroup" aria-label="Phương thức thanh toán">
+          <label class="payment-card" data-method="visa">
+            <input type="radio" name="payment" value="visa">
+            <div class="payment-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2.5"></rect><line x1="2" y1="10" x2="22" y2="10"></line><line x1="6" y1="15" x2="10" y2="15"></line></svg>
+            </div>
+            <div>
+              <strong>Thẻ tín dụng Visa (Demo)</strong>
+              <span>Mô phỏng thẻ thanh toán</span>
+            </div>
+          </label>
+
+          <label class="payment-card momo-pay" data-method="momo">
+            <input type="radio" name="payment" value="momo">
+            <div class="payment-icon momo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"></rect><path d="M8 9h8M8 13h5"></path><circle cx="15.5" cy="15.5" r="1.5"></circle></svg>
+            </div>
+            <div>
+              <strong>Ví điện tử MoMo (Demo)</strong>
+              <span>Mô phỏng thanh toán offline</span>
+            </div>
+          </label>
+
+          <label class="payment-card napas-pay" data-method="bank">
+            <input type="radio" name="payment" value="bank">
+            <div class="payment-icon napas">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"></path></svg>
+            </div>
+            <div>
+              <strong>Chuyển khoản (Demo)</strong>
+              <span>Mô phỏng xác nhận offline</span>
+            </div>
+          </label>
+
+          <label class="payment-card cod-pay active" data-method="cod">
+            <input type="radio" name="payment" value="cod" checked>
+            <div class="payment-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            </div>
+            <div>
+              <strong>Thanh toán khi nhận hàng (COD)</strong>
+              <span>Khuyên dùng cho bản demo local</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Form 1: Thẻ tín dụng Visa -->
+        <div id="pane-visa" class="payment-detail-box d-none">
+          <!-- KHỐI CHỨA 2 PHẦN: THẺ TRỰC QUAN & FORM NHẬP (đổi tên class để không đụng .checkout-layout của page) -->
+          <div class="visa-card-layout">
+
+            <!-- 1. PHẦN THẺ VISUAL (Hiển thị giống ảnh mẫu) -->
+            <div class="card-preview-wrapper">
+              <div class="interactive-card" id="visa-preview-card">
+                <div class="card-front-view">
+                  <div class="card-top-row">
+                    <span class="card-chip"></span>
+                    <!-- Logo sẽ đổi động dựa theo số thẻ nhập vào (Visa/Mastercard...) -->
+                    <span class="card-brand-logo" id="preview-brand">VISA</span>
+                  </div>
+                  <div class="card-mid-row">
+                    <div class="card-preview-number" id="preview-number">4532 •••• •••• ••••</div>
+                  </div>
+                  <div class="card-bottom-row">
+                    <div class="card-meta">
+                      <label>TÊN CHỦ THẺ</label>
+                      <div id="preview-holder">NGUYEN VAN AN</div>
+                    </div>
+                    <div class="card-meta">
+                      <label>HẾT HẠN</label>
+                      <div id="preview-exp">08/28</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. PHẦN FORM NHẬP LIỆU CỦA BẠN (Giữ nguyên class và id cũ) -->
+            <div class="card-inputs-form">
+              <div class="form-field" id="field-card-num">
+                <label class="field-label" for="card-num">Số thẻ</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="card-num" placeholder="4532 •••• •••• ••••" maxlength="19" inputmode="numeric">
+                </div>
+                <div id="preview-bank" class="bank-hint"></div>
+                <div class="field-error">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span>Vui lòng nhập đủ 16 số thẻ</span>
+                </div>
+              </div>
+
+              <div class="form-field" id="field-card-holder">
+                <label class="field-label" for="card-holder">Tên chủ thẻ</label>
+                <div class="input-wrap">
+                  <input class="input-control" type="text" id="card-holder" placeholder="NGUYEN VAN AN" style="text-transform:uppercase">
+                </div>
+                <div class="field-error">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  <span>Vui lòng nhập tên in trên thẻ</span>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="form-field" id="field-card-exp" style="margin-bottom:0">
+                  <label class="field-label" for="card-exp">Ngày hết hạn</label>
+                  <div class="input-wrap">
+                    <input class="input-control" type="text" id="card-exp" placeholder=" (MM/YY) VD: 08/28" maxlength="5" inputmode="numeric">
+                  </div>
+                  <div class="field-error">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Nhập đúng định dạng MM/YY</span>
+                  </div>
+                </div>
+
+                <div class="form-field" id="field-card-cvv" style="margin-bottom:0">
+                  <label class="field-label" for="card-cvv">Mã bảo mật</label>
+                  <div class="input-wrap">
+                    <input class="input-control" type="password" id="card-cvv" placeholder="CVV" maxlength="4" inputmode="numeric">
+                    <svg class="p-CardCvcIcons-svg" width="30" height="20" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" fill="var(--colorIconCardCvc)" role="img" aria-label="CVC/CVV của thẻ tín dụng hoặc thẻ ghi nợ"><g opacity="0.74"><path fill-rule="evenodd" clip-rule="evenodd" d="M25.2061 0.00488281C27.3194 0.112115 29 1.85996 29 4V11.3291C28.5428 11.0304 28.0336 10.8304 27.5 10.7188V8H1.5V16C1.5 17.3807 2.61929 18.5 4 18.5H10.1104V20H4L3.79395 19.9951C1.7488 19.8913 0.108652 18.2512 0.00488281 16.2061L0 16V4C0 1.85996 1.68056 0.112115 3.79395 0.00488281L4 0H25L25.2061 0.00488281ZM4 1.5C2.61929 1.5 1.5 2.61929 1.5 4V5H27.5V4C27.5 2.61929 26.3807 1.5 25 1.5H4Z"></path><path d="M27.5 12.7988C28.3058 13.1128 28.7725 13.7946 28.7725 14.6406C28.7722 15.4002 28.2721 15.9399 27.6523 16.1699C28.1601 16.3319 28.6072 16.6732 28.8086 17.2207C28.3597 18.6222 27.1605 19.6862 25.6826 19.9404C24.8389 19.7707 24.1662 19.2842 23.834 18.5H25C25.0914 18.5 25.1816 18.4939 25.2705 18.4844C25.5434 18.7862 25.9284 18.9501 26.3623 18.9502C27.142 18.9501 27.6922 18.5297 27.6924 17.79C27.6923 17.4212 27.5473 17.1544 27.2998 16.9795C27.4281 16.6786 27.5 16.3478 27.5 16V15.0527C27.5397 14.9481 27.5625 14.8309 27.5625 14.7002C27.5625 14.5657 27.5399 14.4422 27.5 14.3311V12.7988Z"></path><path d="M15.2207 18.5V18.8301H16.8799V19.9004H12.1104V18.8301H13.9902V18.5H15.2207Z"></path><path d="M19.9307 18.5L19.5762 18.7803H22.8369V19.9004H17.8164V18.8604L18.2549 18.5H19.9307Z"></path></g><path d="M26.3822 20.01C24.9722 20.01 23.8522 19.25 23.6422 17.81L24.8722 17.58C24.9922 18.45 25.6022 18.95 26.3622 18.95C27.1422 18.95 27.6922 18.53 27.6922 17.79C27.6922 17.05 27.1122 16.72 26.2822 16.72H25.5722V15.67H26.3022C27.0622 15.67 27.5622 15.34 27.5622 14.7C27.5622 14.07 27.1022 13.68 26.3922 13.68C25.6422 13.68 25.1322 14.18 24.9822 14.92L23.8122 14.76C24.0022 13.55 24.9822 12.61 26.4322 12.61C27.8822 12.61 28.7722 13.47 28.7722 14.64C28.7722 15.4 28.2722 15.94 27.6522 16.17C28.3422 16.39 28.9222 16.94 28.9222 17.89C28.9222 19.04 27.9522 20.01 26.3822 20.01Z"></path><path d="M17.8161 18.86L19.6161 17.38C20.5961 16.58 21.4761 15.87 21.4761 14.97C21.4761 14.23 21.0161 13.7 20.2561 13.7C19.5061 13.7 19.0161 14.29 19.0161 15C19.0161 15.23 19.0561 15.46 19.1361 15.68H17.9461C17.8461 15.39 17.8161 15.2 17.8161 14.93C17.8161 13.58 18.9261 12.61 20.2861 12.61C21.7861 12.61 22.7461 13.54 22.7461 14.89C22.7461 16.16 21.7861 17.03 20.7761 17.83L19.5761 18.78H22.8361V19.9H17.8161V18.86Z"></path><path d="M14.25 12.67H15.22V18.83H16.88V19.9H12.11V18.83H13.99V14.92H12.15V13.99L12.88 13.93C13.78 13.86 14.18 13.58 14.25 12.67Z"></path></svg>
+                  </div>
+                  <div class="field-error">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span>Nhập mã bảo mật 3-4 số</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Form 2: Ví MoMo (Chế độ mô phỏng offline cho bản demo) -->
+        <div id="pane-momo" class="payment-detail-box d-none">
+          <div style="background:#fdf4f8;border:1px solid #f5cbe0;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+            <div style="width:42px;height:42px;border-radius:11px;background:#fce7f3;color:#be185d;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;font-size:18px">M</div>
+            <div>
+              <strong style="font-size:14.5px;color:#831843;display:block;margin-bottom:4px">Ví điện tử MoMo — Chế độ mô phỏng cục bộ (Demo)</strong>
+              <p style="font-size:13px;color:#64748b;margin:0;line-height:1.55">
+                Phiên bản demo không kết nối cổng thanh toán ngoài và không tạo mã QR thu tiền thật. Sau khi bấm <strong>"Xác nhận thanh toán"</strong>, hệ thống sẽ mở màn hình xác nhận mô phỏng cục bộ.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form 3: Chuyển khoản Ngân hàng (Chế độ mô phỏng offline cho bản demo) -->
+        <div id="pane-bank" class="payment-detail-box d-none">
+          <div style="background:#f3f9f4;border:1px solid #cde0ce;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+            <div style="width:42px;height:42px;border-radius:11px;background:#e3f2e6;color:#285f45;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg></div>
+            <div>
+              <strong style="font-size:14.5px;color:#1c3528;display:block;margin-bottom:4px">Chuyển khoản Ngân hàng — Chế độ mô phỏng cục bộ (Demo)</strong>
+              <p style="font-size:13px;color:#526358;margin:0;line-height:1.55">
+                Phiên bản demo hoạt động hoàn toàn offline, không gửi yêu cầu tạo mã VietQR và không yêu cầu chuyển khoản thật. Bấm <strong>"Xác nhận thanh toán"</strong> để tạo đơn và thử bước xác nhận mô phỏng.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form 4: Thanh toán khi nhận hàng (COD) -->
+        <div id="pane-cod" class="payment-detail-box">
+          <div style="background:#f8fbf8;border:1px solid #cfe0cc;border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start">
+            <div style="width:40px;height:40px;border-radius:10px;background:#dcfce7;color:#15803d;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+            <div>
+              <strong style="font-size:14.5px;color:#14241b;display:block;margin-bottom:4px">Giao hàng &amp; Đồng kiểm tận nơi (COD miễn phí)</strong>
+              <p style="font-size:13px;color:#475569;margin:0;line-height:1.55">
+                Nhân viên mobi. sẽ giao máy trực tiếp đến địa chỉ của bạn. Bạn được quyền mở hộp kiểm tra ngoại hình, số IMEI/Serial và test máy trước khi thanh toán tiền mặt hoặc quét thẻ cho shipper.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Cột phải: Tóm tắt đơn hàng (Sticky giống cart.html) -->
+    <aside class="summary-panel">
+      <h2>Tóm tắt đơn hàng</h2>
+
+      <div class="order-mini-list" id="order-mini-list"></div>
+
+      <div class="voucher-row" style="margin-top:12px">
+        <label for="checkout-voucher-input" style="font-size:12.5px;font-weight:700;color:#1c3a2e">Mã giảm giá / Ví Voucher</label>
+        <div class="voucher-input-group" style="margin-top:6px">
+          <input type="text" id="checkout-voucher-input" placeholder="Nhập mã hoặc chạm chọn bên dưới">
+          <button type="button" id="checkout-voucher-btn">Áp dụng</button>
+        </div>
+        <p class="voucher-msg" id="checkout-voucher-msg"></p>
+        <div class="voucher-ticket-list" id="checkout-voucher-wallet" style="margin-top:8px;max-height:185px"></div>
+      </div>
+
+      <div class="summary-rows">
+        <div><span id="subtotal-label">Tạm tính (4 sản phẩm)</span><span id="subtotal-value">44.800.000đ</span></div>
+        <div id="checkout-member-discount-row" style="display:none"><span id="checkout-member-label">Ưu đãi Hạng thẻ</span><span class="discount" id="checkout-member-value" style="color:#059669;font-weight:700">-0đ</span></div>
+        <div id="checkout-voucher-discount-row" style="display:none"><span id="checkout-voucher-label">Voucher giảm giá</span><span class="discount" id="checkout-voucher-value" style="color:#b45309;font-weight:700">-0đ</span></div>
+        <div><span id="checkout-shipping-label">Vận chuyển (GHTK Express)</span><span class="free" id="checkout-shipping-value">Miễn phí</span></div>
+      </div>
+
+      <div class="summary-total">
+        <span>Tổng cộng</span>
+        <strong id="total-value">44.800.000đ</strong>
+      </div>
+
+      <button type="submit" class="button primary" id="checkout-submit-btn">
+        <span>Xác nhận thanh toán</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+      </button>
+      <a href="cart.html" class="continue-shopping">← Quay lại giỏ hàng</a>
+    </aside>
+  </form>
+</main>
+
+<div class="mobile-checkout-bar">
+  <div class="total-block"><span>Tổng cộng</span><strong id="total-value-mobile">44.800.000đ</strong></div>
+  <button type="button" class="button primary" id="checkout-submit-mobile">
+    <span>Xác nhận</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+  </button>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+  // Lấy các ô input dữ liệu từ Form
+  const inputNum = document.getElementById("card-num");
+  const inputHolder = document.getElementById("card-holder");
+  const inputExp = document.getElementById("card-exp");
+  const inputCvv = document.getElementById("card-cvv");
+
+  // Lấy các khối hiển thị lỗi (Wrapper field) để bật/tắt class lỗi nếu cần
+  const fieldNum = document.getElementById("field-card-num");
+  const fieldExp = document.getElementById("field-card-exp");
+  const fieldCvv = document.getElementById("field-card-cvv");
+
+  // Lấy các phần tử trên chiếc thẻ trực quan (Visual Card Preview)
+  const previewCard = document.getElementById("visa-preview-card");
+  const previewNum = document.getElementById("preview-number");
+  const previewHolder = document.getElementById("preview-holder");
+  const previewExp = document.getElementById("preview-exp");
+  const previewBrand = document.getElementById("preview-brand");
+  
+  // Nơi hiển thị tên Ngân hàng (nằm ngay dưới ô Số thẻ theo HTML của bạn)
+  const previewBank = document.getElementById("preview-bank");
+
+  // DATABASE CHỮA CHÁY CHO FRONTEND (Mã BIN một số ngân hàng lớn tại VN)
+  const localBinDatabase = {
+    "402203": { bank: "Vietcombank", type: "DEBIT" },
+    "412975": { bank: "VietinBank", type: "CREDIT" },
+    "422075": { bank: "Techcombank", type: "DEBIT" },
+    "453271": { bank: "ACB", type: "DEBIT" },
+    "479138": { bank: "BIDV", type: "CREDIT" },
+    "519930": { bank: "VIB", type: "DEBIT" },
+    "546584": { bank: "MB Bank", type: "CREDIT" }
+  };
+
+  // HÀM CHECK LEGIT TOÁN HỌC (Thuật toán Luhn)
+  function validateLuhn(cardNumber) {
+    let sum = 0;
+    let shouldDouble = false;
+    for (let i = cardNumber.length - 1; i >= 0; i--) {
+      let digit = parseInt(cardNumber.charAt(i));
+      if (shouldDouble) {
+        digit *= 2;
+        if (digit > 9) digit -= 9;
+      }
+      sum += digit;
+      shouldDouble = !shouldDouble;
+    }
+    return (sum % 10) === 0;
+  }
+
+  // 1. Xử lý Ô Nhập Số Thẻ & Nhận Diện Thương Hiệu / Ngân Hàng
+  inputNum.addEventListener("input", function (e) {
+    let target = e.target;
+    let value = target.value.replace(/\D/g, ""); // Chỉ giữ lại số
+    
+    // Giới hạn tối đa 16 chữ số cho các dòng thẻ phổ thông
+    if (value.length > 16) {
+      value = value.substring(0, 16);
+    }
+
+    // Tự động cách khoảng mỗi 4 số cho đẹp UI
+    let formattedValue = value.match(/.{1,4}/g)?.join(" ") || "";
+    target.value = formattedValue;
+    previewNum.innerText = formattedValue || "4532 •••• •••• ••••";
+
+    // Nhận diện nhanh thương hiệu VISA / MASTER dựa trên ký tự đầu tiên
+    if (value.startsWith("4")) {
+      previewBrand.innerText = "VISA";
+      if (previewCard) previewCard.className = "interactive-card visa-bg";
+    } else if (value.startsWith("5")) {
+      previewBrand.innerText = "MASTER";
+      if (previewCard) previewCard.className = "interactive-card master-bg";
+    } else {
+      previewBrand.innerText = "CARD";
+      if (previewCard) previewCard.className = "interactive-card";
+    }
+
+    // HIỂN THỊ TÊN NGÂN HÀNG (Khi gõ đủ từ 6 số đầu)
+    if (value.length >= 6) {
+      let currentBin = value.substring(0, 6);
+      if (localBinDatabase[currentBin]) {
+        let cardInfo = localBinDatabase[currentBin];
+        previewBank.innerText = `${cardInfo.bank} (${cardInfo.type})`;
+        previewBank.style.color = "#2e7d32"; // Màu xanh lá nhẹ nhàng báo hiệu nhận diện tốt
+      } else {
+        previewBank.innerText = "Thẻ Quốc Tế (Ngoại Quốc / Chưa rõ ngân hàng)";
+        previewBank.style.color = "#555";
+      }
+    } else {
+      previewBank.innerText = ""; // Xóa chữ ngân hàng nếu người dùng xóa bớt số thẻ
+    }
+
+    // KIỂM TRA TOÀN BỘ SỐ THẺ (Khi gõ đủ hệ số 16 chữ số)
+    if (value.length === 16) {
+      if (validateLuhn(value)) {
+        // HỢP LỆ: Tắt thông báo lỗi đỏ (nếu giao diện của bạn bật lỗi bằng class .has-error hoặc tương tự)
+        fieldNum.classList.remove("has-error"); 
+        inputNum.style.borderColor = "#2e7d32"; // Đổi viền ô input thành xanh lá chuẩn
+      } else {
+        // KHÔNG HỢP LỆ (Gõ bừa số): Báo lỗi đỏ
+        fieldNum.classList.add("has-error");
+        inputNum.style.borderColor = "#d32f2f";
+        previewBank.innerText = "Số thẻ sai (Không hợp lệ)";
+        previewBank.style.color = "#d32f2f";
+      }
+    } else {
+      // Khi chưa nhập đủ hoặc đang sửa, xóa trạng thái đỏ/xanh viền
+      fieldNum.classList.remove("has-error");
+      inputNum.style.borderColor = "";
+    }
+  });
+
+  // 2. Xử lý Ô Nhập Tên Chủ Thẻ
+  inputHolder.addEventListener("input", function (e) {
+    let value = e.target.value.toUpperCase();
+    previewHolder.innerText = value || "NGUYEN VAN AN";
+  });
+
+  // 3. Xử lý Ô Nhập Ngày Hết Hạn & Kiểm tra Logic thời gian (Tháng <= 12, Năm không quá khứ)
+  inputExp.addEventListener("input", function (e) {
+    let target = e.target;
+    let value = target.value.replace(/\D/g, ""); // Chỉ giữ lại số
+    
+    // Tự động chèn dấu '/' sau khi nhập 2 số đầu (Tháng)
+    if (value.length > 2) {
+      value = value.substring(0, 2) + "/" + value.substring(2, 4);
+    }
+    target.value = value;
+    previewExp.innerText = value || "08/28";
+
+    // Kiểm tra tính hợp lệ logic khi người dùng nhập đầy đủ định dạng MM/YY (5 ký tự)
+    if (value.length === 5) {
+      let month = parseInt(value.substring(0, 2), 10);
+      let year = parseInt(value.substring(3, 5), 10) + 2000; // Quy đổi YY thành dạng số đầy đủ, ví dụ: 28 thành 2028
+
+      let currentDate = new Date();
+      let currentMonth = currentDate.getMonth() + 1; // Tháng hệ thống chạy từ 0-11 nên cần + 1
+      let currentYear = currentDate.getFullYear();
+
+      // Kiểm tra: Tháng không được quá 12 hoặc thời gian thẻ đã nằm ở quá khứ so với thời điểm hiện tại (năm 2026)
+      if (month < 1 || month > 12 || year < currentYear || (year === currentYear && month < currentMonth)) {
+        fieldExp.classList.add("has-error");
+        inputExp.style.borderColor = "#d32f2f";
+      } else {
+        fieldExp.classList.remove("has-error");
+        inputExp.style.borderColor = "#2e7d32";
+      }
+    } else {
+      fieldExp.classList.remove("has-error");
+      inputExp.style.borderColor = "";
+    }
+  });
+
+  // 4. Xử lý Ô Nhập CVV (Mã bảo mật)
+  inputCvv.addEventListener("input", function (e) {
+    let value = e.target.value.replace(/\D/g, ""); // Chỉ cho nhập số
+    e.target.value = value;
+
+    if (value.length >= 3) {
+      fieldCvv.classList.remove("has-error");
+      inputCvv.style.borderColor = "#2e7d32";
+    } else if (value.length > 0) {
+      inputCvv.style.borderColor = "";
+    }
+  });
+});
+
+
+
+</script>
+<script src="./js/api.js"></script>
+<script src="./js/mock-api/api-mock.js"></script>
+<script>
+const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2.5"></rect><line x1="10.5" y1="19" x2="13.5" y2="19"></line></svg>';
+
+// Tạo mã UID phiên thanh toán cố định ngay từ khi vào trang checkout để QR và Memo luôn đồng bộ tuyệt đối
+const checkoutSessionUID = "MOBI-" + Math.floor(10000 + Math.random() * 90000);
+
+let checkoutItems = [
+  { id: "phone-1", productId: "phone-1", name: "Phone M (Xanh Rêu)", variant: "256GB", price: 15400000, qty: 1, theme: "" },
+  { id: "phone-2", productId: "phone-2", name: "Phone S (Bạc)", variant: "128GB", price: 9800000, qty: 2, theme: "theme-lilac" },
+  { id: "phone-3", productId: "phone-3", name: "Phone X Pro", variant: "512GB · Máy cũ", price: 9800000, qty: 1, theme: "theme-sand" }
+];
+let appliedVoucher = null;
+
+try {
+  const savedItems = JSON.parse(localStorage.getItem("mobi_checkout_items"));
+  if (Array.isArray(savedItems) && savedItems.length > 0) {
+    checkoutItems = savedItems;
+  }
+  const savedVoucher = JSON.parse(localStorage.getItem("mobi_checkout_voucher"));
+  if (savedVoucher && savedVoucher.code) {
+    appliedVoucher = savedVoucher;
+  }
+} catch (e) {}
+
+// Tự động điền thông tin người nhận nếu đã đăng nhập tài khoản
+try {
+  const user = JSON.parse(localStorage.getItem("mobi_user") || "null");
+  if (user) {
+    const shipNameInp = document.getElementById("ship-name");
+    const shipPhoneInp = document.getElementById("ship-phone");
+    const shipAddrInp = document.getElementById("ship-address");
+
+    if (shipNameInp && user.name) shipNameInp.value = user.name;
+    if (shipPhoneInp && user.phone) shipPhoneInp.value = user.phone;
+    if (shipAddrInp && user.address) shipAddrInp.value = user.address;
+    
+    // Hiển thị banner tài khoản đang đặt hàng
+    const sub = document.querySelector(".panel-sub");
+    if (sub) {
+      sub.innerHTML = `Đang đặt hàng với tài khoản: <strong>${user.name}</strong> (Hạng thẻ: <strong>${user.tier || 'NORMAL'}</strong>) · Đơn hàng sẽ tự động lưu vào tài khoản của bạn!`;
+      sub.style.color = "#1c3a2e";
+      sub.style.fontWeight = "500";
+    }
+  }
+} catch (e) {}
+
+function formatVND(n) {
+  return Math.round(n).toLocaleString("vi-VN") + "đ";
+}
+
+let checkoutAvailableVouchers = [
+  { code: "MOBI50K", title: "Trợ giá 50.000đ làm quen mobi.", description: "Mọi đơn hàng từ 0đ", discountType: "FIXED", discountValue: 50000, minOrderValue: 0, isFlashVoucher: false },
+  { code: "FLASH300K", title: "Flash Sale Giảm Ngay 300.000đ", description: "Đơn từ 5.000.000đ", discountType: "FIXED", discountValue: 300000, minOrderValue: 5000000, isFlashVoucher: true },
+  { code: "MOBI10", title: "Giảm 10% tối đa 500.000đ", description: "Đơn từ 2.000.000đ", discountType: "PERCENT", discountValue: 10, maxDiscountAmount: 500000, minOrderValue: 2000000, isFlashVoucher: false },
+  { code: "MOBIPRO1M", title: "Siêu Voucher Giảm 1.000.000đ", description: "Đơn Flagship từ 18.000.000đ", discountType: "FIXED", discountValue: 1000000, minOrderValue: 18000000, isFlashVoucher: true }
+];
+
+function getMemberDiscountInfo(subtotal) {
+  try {
+    const user = JSON.parse(localStorage.getItem("mobi_user") || "null");
+    const tier = String(user?.tier || "NORMAL").toUpperCase();
+    if (tier === "VIP") return { tier, rate: 0.03, maxCap: 300000, amount: Math.min(Math.round(subtotal * 0.03), 300000) };
+    if (tier === "VVIP") return { tier, rate: 0.05, maxCap: 700000, amount: Math.min(Math.round(subtotal * 0.05), 700000) };
+    if (tier === "SVVIP") return { tier, rate: 0.10, maxCap: 1500000, amount: Math.min(Math.round(subtotal * 0.10), 1500000) };
+  } catch (e) {}
+  return { tier: "NORMAL", rate: 0, maxCap: 0, amount: 0 };
+}
+
+function renderCheckoutVoucherWallet(subtotal) {
+  const walletEl = document.getElementById("checkout-voucher-wallet");
+  if (!walletEl) return;
+  walletEl.innerHTML = checkoutAvailableVouchers.map(v => {
+    const minOrder = Number(v.minOrderValue || 0);
+    const eligible = subtotal >= minOrder && subtotal > 0;
+    const isApplied = appliedVoucher && appliedVoucher.code === v.code;
+    let est = v.discountType === "PERCENT" ? Math.round((subtotal * Number(v.discountValue)) / 100) : Number(v.discountValue);
+    if (v.maxDiscountAmount) est = Math.min(est, Number(v.maxDiscountAmount));
+    est = Math.min(est, subtotal);
+    return `
+      <div class="voucher-ticket ${v.isFlashVoucher ? 'is-flash' : ''} ${isApplied ? 'is-active' : ''} ${!eligible ? 'is-disabled' : ''}">
+        <div class="voucher-ticket-info">
+          <div class="voucher-ticket-code"><span style="display:inline-flex;align-items:center;gap:5px">${v.isFlashVoucher ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>' : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>'} ${v.code}</span></div>
+          <div class="voucher-ticket-desc"><strong>${v.title || v.code}</strong> · Giảm ${formatVND(est)}</div>
+        </div>
+        <button type="button" class="voucher-ticket-btn" ${!eligible ? 'disabled' : ''} onclick="applyCheckoutVoucherCode('${v.code}')">
+          ${isApplied ? 'Đã dùng ✓' : 'Chọn'}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+window.applyCheckoutVoucherCode = async function(code) {
+  const codeUpper = String(code || "").trim().toUpperCase();
+  if (!codeUpper) return;
+  const inp = document.getElementById("checkout-voucher-input");
+  const msg = document.getElementById("checkout-voucher-msg");
+  if (inp) inp.value = codeUpper;
+
+  const subtotal = checkoutItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.qty || i.quantity) || 1), 0);
+  if (window.MobiAPI && window.MobiAPI.cart) {
+    try {
+      const res = await window.MobiAPI.cart.validateVoucher(codeUpper, subtotal);
+      if (res && res.valid) {
+        const vCode = res.code || res.voucher?.code || codeUpper;
+        const vTypeRaw = String(res.discountType || res.voucher?.discountType || "FIXED").toUpperCase();
+        const vVal = Number(res.discountValue ?? res.voucher?.discountValue ?? 0);
+        const vDisc = Number(res.discountAmount ?? res.discount ?? 0);
+        appliedVoucher = {
+          code: vCode,
+          type: vTypeRaw === "PERCENT" ? "percent" : "fixed",
+          value: vTypeRaw === "PERCENT" ? (vVal / 100) : vVal,
+          discountAmount: vDisc
+        };
+        localStorage.setItem("mobi_checkout_voucher", JSON.stringify(appliedVoucher));
+        if (msg) { msg.className = "voucher-msg ok"; msg.textContent = "✓ Đã áp dụng mã " + vCode + " (-" + formatVND(vDisc) + ")"; }
+        renderOrder();
+        return;
+      }
+    } catch (err) {
+      if (msg) { msg.className = "voucher-msg err"; msg.textContent = err.message || "Mã không hợp lệ"; }
+      return;
+    }
+  }
+
+  const found = checkoutAvailableVouchers.find(v => v.code === codeUpper);
+  if (found && subtotal >= (found.minOrderValue || 0)) {
+    let disc = found.discountType === "PERCENT" ? Math.round((subtotal * found.discountValue) / 100) : found.discountValue;
+    if (found.maxDiscountAmount) disc = Math.min(disc, found.maxDiscountAmount);
+    appliedVoucher = { code: found.code, type: "fixed", value: disc, discountAmount: disc };
+    localStorage.setItem("mobi_checkout_voucher", JSON.stringify(appliedVoucher));
+    if (msg) { msg.className = "voucher-msg ok"; msg.textContent = "✓ Đã áp dụng mã " + found.code + " (-" + formatVND(disc) + ")"; }
+    renderOrder();
+  } else if (msg) {
+    msg.className = "voucher-msg err";
+    msg.textContent = "Mã giảm giá chưa đủ điều kiện hoặc không tồn tại";
+  }
+};
+
+document.getElementById("checkout-voucher-btn")?.addEventListener("click", () => {
+  const inp = document.getElementById("checkout-voucher-input");
+  if (inp && inp.value) window.applyCheckoutVoucherCode(inp.value);
+});
+
+function getSelectedShippingInfo(subtotal) {
+  const checked = document.querySelector('input[name="shipping_carrier"]:checked');
+  const carrier = checked ? checked.value : "GHTK Express";
+  const memberInfo = getMemberDiscountInfo(subtotal);
+  let fee = 0;
+  if (carrier === "GHN Express") {
+    fee = subtotal >= 5000000 ? 0 : 30000;
+  } else if (carrier === "Viettel Post") {
+    fee = subtotal >= 10000000 ? 0 : 25000;
+  } else if (carrier === "mobi. Now 2h") {
+    fee = (memberInfo.tier !== "NORMAL" || subtotal >= 50000000) ? 0 : 50000;
+  } else {
+    fee = 0;
+  }
+
+  // Cập nhật badge hiển thị trên từng thẻ đơn vị vận chuyển
+  document.querySelectorAll(".shipping-carrier-card").forEach(card => {
+    const cName = card.getAttribute("data-carrier");
+    card.classList.toggle("active", cName === carrier);
+    const badge = card.querySelector("[data-fee-badge]");
+    if (!badge) return;
+    let cFee = 0;
+    if (cName === "GHN Express") cFee = subtotal >= 5000000 ? 0 : 30000;
+    else if (cName === "Viettel Post") cFee = subtotal >= 10000000 ? 0 : 25000;
+    else if (cName === "mobi. Now 2h") cFee = (memberInfo.tier !== "NORMAL" || subtotal >= 50000000) ? 0 : 50000;
+    badge.textContent = cFee === 0 ? "Miễn phí" : ("+" + formatVND(cFee));
+    badge.classList.toggle("is-paid", cFee > 0);
+  });
+
+  return { carrier, fee };
+}
+
+document.querySelectorAll('input[name="shipping_carrier"]').forEach(r => {
+  r.addEventListener("change", () => renderOrder());
+});
+
+function renderOrder() {
+  const container = document.getElementById("order-mini-list");
+  let subtotal = 0, count = 0;
+  container.innerHTML = checkoutItems.map(i => {
+    const qty = Number(i.qty || i.quantity) || 1;
+    const line = (Number(i.price) || 0) * qty;
+    subtotal += line;
+    count += qty;
+    return `
+      <div class="order-mini-item">
+        <div class="item-thumb ${i.theme || ''}">${PHONE_ICON}</div>
+        <div class="mini-info"><strong>${i.name}</strong><span>${i.variant || i.storage || 'Tiêu chuẩn'} × ${qty}</span></div>
+        <div class="mini-price">${formatVND(line)}</div>
+      </div>`;
+  }).join("");
+
+  let discount = 0;
+  if (appliedVoucher) {
+    discount = appliedVoucher.type === "percent" 
+      ? (appliedVoucher.value <= 1 ? subtotal * appliedVoucher.value : (subtotal * appliedVoucher.value) / 100)
+      : (appliedVoucher.discountAmount || appliedVoucher.value);
+    discount = Math.min(Math.round(discount), subtotal);
+  }
+
+  const memberInfo = getMemberDiscountInfo(subtotal);
+  const memberDiscount = memberInfo.amount;
+  const shipInfo = getSelectedShippingInfo(subtotal);
+  const shippingFee = shipInfo.fee;
+  const total = Math.max(0, subtotal - discount - memberDiscount + shippingFee);
+
+  const shipLabelEl = document.getElementById("checkout-shipping-label");
+  const shipValEl = document.getElementById("checkout-shipping-value");
+  if (shipLabelEl) shipLabelEl.textContent = "Vận chuyển (" + shipInfo.carrier + ")";
+  if (shipValEl) {
+    shipValEl.textContent = shippingFee === 0 ? "Miễn phí" : ("+" + formatVND(shippingFee));
+    shipValEl.style.color = shippingFee === 0 ? "#285f45" : "#92400e";
+  }
+
+  const memberRow = document.getElementById("checkout-member-discount-row");
+  if (memberRow) {
+    if (memberDiscount > 0) {
+      memberRow.style.display = "flex";
+      document.getElementById("checkout-member-label").textContent = `Đặc quyền thẻ ${memberInfo.tier} (-${Math.round(memberInfo.rate * 100)}%)`;
+      document.getElementById("checkout-member-value").textContent = "-" + formatVND(memberDiscount);
+    } else {
+      memberRow.style.display = "none";
+    }
+  }
+
+  const voucherRow = document.getElementById("checkout-voucher-discount-row");
+  if (voucherRow) {
+    if (discount > 0 && appliedVoucher) {
+      voucherRow.style.display = "flex";
+      document.getElementById("checkout-voucher-label").textContent = `Voucher (${appliedVoucher.code})`;
+      document.getElementById("checkout-voucher-value").textContent = "-" + formatVND(discount);
+    } else {
+      voucherRow.style.display = "none";
+    }
+  }
+
+  renderCheckoutVoucherWallet(subtotal);
+
+  const str = formatVND(total);
+  document.getElementById("subtotal-label").textContent = `Tạm tính (${count} sản phẩm)`;
+  document.getElementById("subtotal-value").textContent = formatVND(subtotal);
+  document.getElementById("total-value").textContent = str;
+  document.getElementById("total-value-mobile").textContent = str;
+  const momoAmtEl = document.getElementById("momo-amount");
+  const bankAmtEl = document.getElementById("bank-amount");
+  if (momoAmtEl) momoAmtEl.textContent = str;
+  if (bankAmtEl) bankAmtEl.textContent = str;
+  document.getElementById("header-cart-count").textContent = count;
+
+  // Cập nhật mã tham chiếu nội bộ cho phiên checkout mô phỏng (không gọi dịch vụ QR bên ngoài)
+  const momoMemo = document.getElementById("momo-memo");
+  const bankMemo = document.getElementById("bank-memo");
+  if (momoMemo) momoMemo.textContent = checkoutSessionUID;
+  if (bankMemo) bankMemo.textContent = checkoutSessionUID;
+}
+
+// Toggle phương thức thanh toán
+const panes = {
+  visa: document.getElementById("pane-visa"),
+  momo: document.getElementById("pane-momo"),
+  bank: document.getElementById("pane-bank"),
+  cod: document.getElementById("pane-cod")
+};
+
+document.querySelectorAll('input[name="payment"]').forEach(r => {
+  r.addEventListener("change", () => {
+    document.querySelectorAll(".payment-card").forEach(c => {
+      c.classList.toggle("active", c.dataset.method === r.value);
+    });
+    Object.keys(panes).forEach(k => panes[k].classList.toggle("d-none", k !== r.value));
+  });
+});
+
+// Input mask cho thẻ Visa
+const cardNum = document.getElementById("card-num");
+const cardExp = document.getElementById("card-exp");
+const cardCvv = document.getElementById("card-cvv");
+
+cardNum.addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 16);
+  e.target.value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+  clearError("field-card-num");
+});
+cardExp.addEventListener("input", e => {
+  const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+  e.target.value = d.length >= 3 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+  clearError("field-card-exp");
+});
+cardCvv.addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+  clearError("field-card-cvv");
+});
+
+["ship-name", "ship-phone", "ship-address", "card-holder"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => clearError("field-" + id));
+});
+
+function triggerError(fieldId) {
+  const f = document.getElementById(fieldId);
+  f.classList.remove("shake");
+  void f.offsetWidth;
+  f.classList.add("is-error", "shake");
+}
+function clearError(fieldId) {
+  document.getElementById(fieldId).classList.remove("is-error", "shake");
+}
+
+function copyText(txt, btn) {
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  const old = btn.textContent;
+  btn.textContent = "Đã chép ✓";
+  setTimeout(() => { btn.textContent = old; }, 1300);
+}
+
+async function submitCheckout(e) {
+  if (e) e.preventDefault();
+  let ok = true;
+
+  const shipName = document.getElementById("ship-name").value.trim();
+  const shipPhone = document.getElementById("ship-phone").value.replace(/\s+/g, "");
+  const shipAddress = document.getElementById("ship-address").value.trim();
+  const shipNote = document.getElementById("ship-note") ? document.getElementById("ship-note").value.trim() : "";
+
+  if (shipName.length < 2) { triggerError("field-ship-name"); ok = false; }
+  if (!/^(0|\+84)[0-9]{9}$/.test(shipPhone)) { triggerError("field-ship-phone"); ok = false; }
+  if (shipAddress.length < 5) { triggerError("field-ship-address"); ok = false; }
+
+  const method = document.querySelector('input[name="payment"]:checked').value;
+  if (method === "visa") {
+    if (cardNum.value.replace(/\s+/g, "").length < 16) { triggerError("field-card-num"); ok = false; }
+    if (document.getElementById("card-holder").value.trim().length < 3) { triggerError("field-card-holder"); ok = false; }
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExp.value.trim())) { triggerError("field-card-exp"); ok = false; }
+    if (cardCvv.value.trim().length < 3) { triggerError("field-card-cvv"); ok = false; }
+  }
+
+  if (!ok) return;
+
+  const btn1 = document.getElementById("checkout-submit-btn");
+  const btn2 = document.getElementById("checkout-submit-mobile");
+  btn1.disabled = true;
+  btn2.disabled = true;
+  btn1.innerHTML = '<span class="btn-spinner"></span><span>Đang xử lý đơn hàng...</span>';
+  btn2.innerHTML = '<span class="btn-spinner"></span><span>Đang xử lý đơn hàng...</span>';
+
+  // Tính toán tổng tiền thực tế
+  let subtotalNum = checkoutItems.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.qty || item.quantity || 1))), 0);
+  let discountNum = 0;
+  if (appliedVoucher) {
+    if (appliedVoucher.type === "percent") {
+      discountNum = Math.round(subtotalNum * (appliedVoucher.value <= 1 ? appliedVoucher.value : appliedVoucher.value / 100));
+    } else {
+      discountNum = appliedVoucher.discountAmount || appliedVoucher.value;
+    }
+  }
+  const memberDiscountNum = getMemberDiscountInfo(subtotalNum).amount;
+  const selectedShip = getSelectedShippingInfo(subtotalNum);
+  const shippingCarrier = selectedShip.carrier;
+  const shippingFeeNum = selectedShip.fee;
+  const totalNum = Math.max(0, subtotalNum - discountNum - memberDiscountNum + shippingFeeNum);
+  const amountStr = formatVND(totalNum);
+
+  let orderId = checkoutSessionUID;
+  let guestLookupToken = "";
+
+  const itemsPayload = checkoutItems.map(item => ({
+    id: item.id || item.productId || 'phone-1',
+    productId: item.productId || item.id || 'phone-1',
+    variantId: item.variantId || item.id || null,
+    usedDeviceId: item.usedDeviceId || null,
+    productName: item.name || item.productName || 'Điện thoại mobi.',
+    name: item.name || item.productName || 'Điện thoại mobi.',
+    variantName: item.variant || item.variantName || 'Chuẩn',
+    variant: item.variant || item.variantName || 'Chuẩn',
+    price: Number(item.price) || 0,
+    quantity: Number(item.qty || item.quantity) || 1,
+    theme: item.theme || 'theme-sage',
+    imageUrl: item.thumbnail_url || item.image || item.imageUrl || ''
+  }));
+
+  if (window.MobiAPI && window.MobiAPI.orders) {
+    try {
+      const createdOrder = await window.MobiAPI.orders.create({
+        orderId: checkoutSessionUID,
+        id: checkoutSessionUID,
+        shippingName: shipName,
+        shippingPhone: shipPhone,
+        shippingAddress: shipAddress,
+        shippingNote: shipNote,
+        paymentMethod: method.toUpperCase(),
+        voucherCode: appliedVoucher ? appliedVoucher.code : undefined,
+        items: itemsPayload
+      });
+
+      if (createdOrder && createdOrder.id) {
+        orderId = createdOrder.id;
+        guestLookupToken = createdOrder.guestLookupToken || "";
+      }
+    } catch (err) {
+      console.warn("Backend order creation warning:", err.message);
+      if (err.status && err.status >= 400 && err.status < 500) {
+        alert("Lỗi đặt hàng: " + err.message);
+        btn1.disabled = false;
+        btn2.disabled = false;
+        btn1.innerHTML = 'Thử lại';
+        btn2.innerHTML = 'Thử lại';
+        return;
+      }
+    }
+  }
+
+  // Luôn đồng bộ vào OrderAPI (localStorage) để hiển thị tức thì trên Admin & Seller Dashboard
+  if (typeof OrderAPI !== "undefined" && OrderAPI.create) {
+    try {
+      OrderAPI.create({
+        id: orderId,
+        customer: shipName,
+        phone: shipPhone,
+        address: shipAddress,
+        method: method === "cod"
+          ? "Thanh toán khi nhận hàng (COD)"
+          : (method === "momo" ? "Ví MoMo (Mô phỏng)" : (method === "bank" ? "Chuyển khoản (Mô phỏng)" : "Thẻ tín dụng Visa (Mô phỏng)")),
+        methodCode: method.toUpperCase(),
+        items: itemsPayload.map(i => ({
+          id: i.id,
+          name: i.productName,
+          variant: i.variantName,
+          price: i.price,
+          quantity: i.quantity,
+          theme: i.theme || 'theme-sage'
+        })),
+        total: totalNum
+      });
+    } catch (e) {
+      console.warn("OrderAPI create error:", e);
+    }
+  }
+
+  // Xóa giỏ hàng và dữ liệu checkout sau khi đặt thành công
+  localStorage.removeItem("mobi_checkout_items");
+  localStorage.removeItem("mobi_checkout_voucher");
+  localStorage.removeItem("mobi_cart");
+
+  const queryParams = new URLSearchParams({
+    status: method === "cod" ? "success" : "pending",
+    id: orderId,
+    method: method,
+    amount: amountStr
+  });
+  if (guestLookupToken) {
+    queryParams.set("token", guestLookupToken);
+  }
+
+  const redirectUrl = `payment-result.html?${queryParams.toString()}`;
+  if (method === "momo" || method === "bank") {
+    showCheckoutDemoPaymentModal({
+      orderId,
+      method,
+      amountStr,
+      redirectUrl,
+      guestLookupToken
+    });
+    btn1.disabled = false;
+    btn2.disabled = false;
+    btn1.innerHTML = '<span>Đã tạo đơn mô phỏng ✓</span>';
+    btn2.innerHTML = '<span>Đã tạo đơn demo ✓</span>';
+    return;
+  }
+  window.location.href = redirectUrl;
+}
+
+document.getElementById("checkout-form").addEventListener("submit", submitCheckout);
+document.getElementById("checkout-submit-mobile").addEventListener("click", submitCheckout);
+
+function showCheckoutDemoPaymentModal({ orderId, method, amountStr, redirectUrl, guestLookupToken }) {
+  const existing = document.getElementById("checkout-qr-confirm-modal");
+  if (existing) existing.remove();
+
+  const isMomo = method === "momo";
+  const trackUrl = `track-orders.html?id=${encodeURIComponent(orderId)}${guestLookupToken ? `&token=${encodeURIComponent(guestLookupToken)}` : ""}`;
+
+  const modalHtml = `
+    <div class="cart-modal-backdrop show" id="checkout-qr-confirm-modal" style="z-index:999999">
+      <div class="cart-modal-card" style="max-width:520px;padding:26px;border-radius:22px;background:#fbfcf9;border:1.5px solid #cde0ce">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #cfe0cc">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:36px;height:36px;border-radius:10px;background:#e3f2e6;color:#285f45;display:inline-flex;align-items:center;justify-content:center;font-weight:800">✓</span>
+            <div style="text-align:left">
+              <h3 style="margin:0;font-size:17px;color:#1c3528">Thanh toán mô phỏng (Chế độ Demo)</h3>
+              <span style="font-size:12px;color:#526358">Đơn hàng <strong>${orderId}</strong> đã được tạo cục bộ</span>
+            </div>
+          </div>
+          <a href="${redirectUrl}" style="font-size:12px;color:#285f45;font-weight:700;text-decoration:underline">Mở trang mô phỏng ↗</a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:#ffffff;border:1px solid #d8e5d8;border-radius:16px;padding:16px;margin-bottom:16px;text-align:left">
+          <div style="text-align:center;background:${isMomo ? '#fdf2f8' : '#f8fbf8'};padding:14px 10px;border-radius:12px;border:1px dashed ${isMomo ? '#f472b6' : '#86efac'}">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="${isMomo ? '#be185d' : '#285f45'}" stroke-width="1.6" style="display:block;margin:0 auto 8px">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M8 12l2.5 2.5L16 9"></path>
+            </svg>
+            <strong style="display:block;font-size:11px;color:${isMomo ? '#9d174d' : '#166534'}">DEMO OFFLINE</strong>
+            <small style="display:block;margin-top:4px;font-size:10.5px;color:#64748b">Không thu tiền thật</small>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:13px">
+            <div>
+              <span style="color:#64786b;display:block;font-size:11.5px">Phương thức mô phỏng</span>
+              <strong style="color:#1c3528">${isMomo ? 'Ví MoMo (Mô phỏng local)' : 'Chuyển khoản ngân hàng (Mô phỏng local)'}</strong>
+            </div>
+            <div>
+              <span style="color:#64786b;display:block;font-size:11.5px">Giá trị đơn hàng</span>
+              <strong style="color:#d9480f;font-size:16px">${amountStr}</strong>
+            </div>
+            <div style="background:#f0fdf4;border:1px dashed #86efac;padding:8px 10px;border-radius:10px">
+              <span style="color:#166534;display:block;font-size:11px;font-weight:700">Mã đơn hàng demo:</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:3px">
+                <strong style="font-family:monospace;font-size:15px;color:#15803d">${orderId}</strong>
+                <button type="button" class="copy-btn" onclick="copyText('${orderId}', this)" style="background:#285f45;color:#fff;border:none;padding:4px 9px;border-radius:6px;font-size:11px;cursor:pointer">Sao chép</button>
+              </div>
+            </div>
+            <p style="margin:0;font-size:11.5px;color:#64748b;line-height:1.45">
+              Bản demo không tạo mã QR ngoài và không yêu cầu chuyển khoản. Bạn có thể chuyển sang trang mô phỏng để bấm xác nhận hoàn tất đơn.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px">
+          <a href="${trackUrl}" class="button secondary" style="flex:1;padding:11px;font-size:13px;text-align:center">Tra cứu đơn hàng</a>
+          <a href="${redirectUrl}" class="button primary" style="flex:1.4;padding:11px;font-size:13.5px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px">
+            <span>Mở màn hình xác nhận mô phỏng →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.insertAdjacentHTML("beforeend", modalHtml);
+}
+
+renderOrder();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const inputControl = document.getElementById("ship-address");
+  const inputWrap = inputControl.parentNode;
+  
+  // 1. Khởi tạo bảng dropdown gợi ý hiển thị
+  const suggestionBox = document.createElement("div");
+  suggestionBox.style.cssText = `
+    position: absolute; top: 100%; left: 0; width: 100%; max-height: 250px;
+    overflow-y: auto; background: #ffffff; border: 1px solid #dcdcdc; border-top: none;
+    border-radius: 0 0 6px 6px; z-index: 99999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    font-family: inherit; box-sizing: border-box;
+  `;
+  inputWrap.appendChild(suggestionBox);
+
+  // 2. KHO DATA THỰC TẾ TRÊN GG MAPS QUANH CS1 KHMT/KHTN (BÁN KÍNH < 40KM)
+  const localMapDatabase = [
+    // --- KHU VỰC GẦN TRƯỜNG (QUẬN 5, QUẬN 1, QUẬN 10, QUẬN 3, QUẬN 4) ---
+    "Demo address 1 (HCMUS CS1)",
+    "Số 225 Nguyễn Văn Cừ, Phường 4, Quận 5, TP. Hồ Chí Minh",
+    "Số 280 An Dương Vương, Phường 4, Quận 5, TP. Hồ Chí Minh",
+    "Số 100 Hùng Vương, Phường 9, Quận 5, TP. Hồ Chí Minh",
+    "Số 235 Nguyễn Văn Cừ, Phường Nguyễn Cư Trinh, Quận 1, TP. Hồ Chí Minh",
+    "Demo address 2",
+    "Số 72 Lê Thánh Tôn, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+    "Số 123 Lê Lợi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+    "Số 135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+    "Demo address 3",
+    "Số 524 Nguyễn Chí Thanh, Phường 7, Quận 10, TP. Hồ Chí Minh",
+    "Demo address 4",
+    "Số 204 Pasteur, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+    "Số 188 Cách Mạng Tháng Tám, Phường 10, Quận 3, TP. Hồ Chí Minh",
+    "Số 45 Đinh Tiên Hoàng, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh",
+    "Số 300 Bến Vân Đồn, Phường 13, Quận 4, TP. Hồ Chí Minh",
+    "Số 2 Hoàng Diệu, Phường 13, Quận 4, TP. Hồ Chí Minh",
+
+    // --- KHU VỰC TẦM TRUNG (QUẬN 7, QUẬN BÌNH THẠNH, QUẬN TÂN BÌNH, QUẬN 11, QUẬN 6, QUẬN 8) ---
+    "Số 1058 Nguyễn Văn Linh, Phường Tân Phong, Quận 7, TP. Hồ Chí Minh",
+    "Số 19 Nguyễn Hữu Thọ, Phường Tân Phong, Quận 7, TP. Hồ Chí Minh",
+    "Số 756 Nguyễn Thị Thập, Phường Tân Quy, Quận 7, TP. Hồ Chí Minh",
+    "Số 475 Điện Biên Phủ, Phường 25, Quận Bình Thạnh, TP. Hồ Chí Minh",
+    "Số 12 Xô Viết Nghệ Tĩnh, Phường 19, Quận Bình Thạnh, TP. Hồ Chí Minh",
+    "Số 208 Nguyễn Hữu Cảnh, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh",
+    "Số 60A Trường Sơn, Phường 2, Quận Tân Bình, TP. Hồ Chí Minh",
+    "Số 123 Lý Thường Kiệt, Phường 7, Quận Tân Bình, TP. Hồ Chí Minh",
+    "Số 271 Hùng Vương, Phường 9, Quận 6, TP. Hồ Chí Minh",
+    "Số 100 Kinh Dương Vương, Phường 13, Quận 6, TP. Hồ Chí Minh",
+    "Số 3 Cà Văn Thỉnh, Phường 11, Quận Tân Bình, TP. Hồ Chí Minh",
+    "Số 15 Lạc Long Quân, Phường 5, Quận 11, TP. Hồ Chí Minh",
+    "Số 102 Ông Ích Khiêm, Phường 5, Quận 11, TP. Hồ Chí Minh",
+    "Số 855 Tạ Quang Bửu, Phường 5, Quận 8, TP. Hồ Chí Minh",
+    "Số 45 Dương Bá Trạc, Phường 1, Quận 8, TP. Hồ Chí Minh",
+
+    // --- KHU VỰC NGOẠI THÀNH (< 40KM: TP. THỦ ĐỨC, BÌNH CHÁNH, HÓM MÔN, CỦ CHI, NHÀ BÈ, BÌNH DƯƠNG) ---
+    "Demo address 7", // CS2 KHTN Thủ Đức
+    "Số 1 Võ Văn Ngân, Phường Linh Chiểu, Thành phố Thủ Đức, TP. Hồ Chí Minh",
+    "Số 240 Song Hành, Phường An Phú, Thành phố Thủ Đức, TP. Hồ Chí Minh",
+    "Số 50 Đinh Đức Thiện, Xã Bình Chánh, Huyện Bình Chánh, TP. Hồ Chí Minh",
+    "Số E6/8 QL50, Xã Phong Phú, Huyện Bình Chánh, TP. Hồ Chí Minh",
+    "Số 12 Nguyễn Ảnh Thủ, Xã Bà Điểm, Huyện Hóc Môn, TP. Hồ Chí Minh",
+    "Số 5 Tô Ký, Tân Chánh Hiệp, Quận 12, TP. Hồ Chí Minh",
+    "Số 2 QL22, Thị trấn Củ Chi, Huyện Củ Chi, TP. Hồ Chí Minh",
+    "Số 1520 Nguyễn Văn Tạo, Xã Long Thới, Huyện Nhà Bè, TP. Hồ Chí Minh",
+    "Số 15 Huỳnh Tấn Phát, Thị trấn Nhà Bè, Huyện Nhà Bè, TP. Hồ Chí Minh",
+    "Số 1 Đại lộ Bình Dương, Phường Phú Hòa, Thành phố Thủ Dầu Một, Tỉnh Bình Dương",
+    "Số 10 Đại lộ Thống Nhất, Dĩ An, Thành phố Dĩ An, Tỉnh Bình Dương",
+    "Số 55 QL1K, Phường Đông Hòa, Thành phố Dĩ An, Tỉnh Bình Dương"
+  ];
+
+  // 3. Xử lý logic lọc địa chỉ khi người dùng gõ phím
+  inputControl.addEventListener("input", function () {
+    const value = this.value.trim().toLowerCase();
+    suggestionBox.innerHTML = ""; // Xóa dữ liệu cũ
+
+    if (!value) {
+      suggestionBox.style.display = "none";
+      return;
+    }
+
+    // Lọc tìm kiếm thông minh từ kho dữ liệu local
+    const matches = localMapDatabase.filter(addr => addr.toLowerCase().includes(value));
+
+    if (matches.length > 0) {
+      matches.forEach(addr => {
+        const item = document.createElement("div");
+        item.innerText = addr;
+        item.style.cssText = "padding: 10px 12px; cursor: pointer; font-size: 14px; border-bottom: 1px solid #f5f5f5; color: #333333; text-align: left;";
+        
+        // Tạo hiệu ứng đổi màu nền hover cho đẹp giống thật
+        item.addEventListener("mouseover", () => item.style.backgroundColor = "#f0f2f5");
+        item.addEventListener("mouseout", () => item.style.backgroundColor = "#ffffff");
+
+        // Khi bấm click chọn địa chỉ gợi ý
+        item.addEventListener("click", function () {
+          inputControl.value = addr; 
+          suggestionBox.style.display = "none"; 
+          inputControl.focus();
+        });
+
+        suggestionBox.appendChild(item);
+      });
+      suggestionBox.style.display = "block";
+    } else {
+      suggestionBox.style.display = "none";
+    }
+  });
+
+  // 4. Click chuột ra ngoài sẽ tự đóng bảng gợi ý
+  document.addEventListener("click", function (e) {
+    if (e.target !== inputControl && e.target !== suggestionBox) {
+      suggestionBox.style.display = "none";
+    }
+  });
+});
+</script>
+</body>
+</html>
