@@ -479,6 +479,13 @@
       if (slug.includes('redmi')) return './images/duy/redmi-note-14.png';
       if (slug.includes('oppo')) return './images/duy/oppo-reno-13.png';
       if (slug.includes('pixel')) return './images/duy/pixel-9.png';
+      if (slug === 'nova-one') return './images/duy/s25.jpg';
+      if (slug === 'orbit-pro') return './images/duy/oppo-reno-13.png';
+      if (slug === 'phone-x-pro-used') return './images/duy/iphone-16-pro.png';
+      if (slug === 'aster-note') return './images/duy/xiaomi-14t.png';
+      if (slug === 'orbit-mini-used') return './images/duy/pixel-9.png';
+      if (slug === 'nova-pro-max') return './images/duy/s25-ultra.jpg';
+      if (slug === 'luma-air') return './images/duy/redmi-note-14.png';
       return p.thumbnail_url || p.image || `./images/duy/${slug.replace('galaxy-', '')}.jpg`;
     }
 
